@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(EnfermiaTTSPlugin.class);
+        registerPlugin(EnfermiaSpeechPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

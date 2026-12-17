@@ -999,6 +999,324 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 .chips::-webkit-scrollbar{display:none}
 .modal-sheet{overscroll-behavior:contain}
 .onb{overscroll-behavior:contain}
+
+/* ===== Enfermia: rediseño visual 2026-12-17 (solo CSS) =====
+   Capa final: gana por cascada. Colores fijos "cinematográficos" solo
+   fuera del modo nocturno rojo (data-rednight); el resto usa variables. */
+
+/* --- Fondo con profundidad: halos del acento + viñeta + puntos sutiles --- */
+html:not([data-rednight="1"]) body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(90% 46% at 108% -8%, color-mix(in srgb,var(--accent) 26%,transparent), transparent 68%),
+    radial-gradient(70% 38% at -18% 6%, rgba(124,92,255,.16), transparent 70%),
+    radial-gradient(80% 42% at 50% 112%, color-mix(in srgb,var(--accent) 14%,transparent), transparent 72%),
+    radial-gradient(color-mix(in srgb,var(--text) 5%,transparent) 1px, transparent 1.4px),
+    linear-gradient(180deg, color-mix(in srgb,var(--bg) 88%,#fff) 0%, var(--bg) 34%, color-mix(in srgb,var(--bg) 92%,#000) 100%);
+  background-size:auto,auto,auto,22px 22px,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,no-repeat;
+  background-attachment:fixed;
+}
+html[data-theme="dark"]:not([data-rednight="1"]) body,
+html[data-theme="warm"]:not([data-rednight="1"]) body{
+  background-image:
+    radial-gradient(90% 46% at 108% -8%, color-mix(in srgb,var(--accent) 30%,transparent), transparent 68%),
+    radial-gradient(70% 38% at -18% 6%, rgba(124,92,255,.20), transparent 70%),
+    radial-gradient(85% 45% at 50% 115%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 72%),
+    radial-gradient(rgba(255,255,255,.045) 1px, transparent 1.4px),
+    linear-gradient(180deg, color-mix(in srgb,var(--bg) 86%,#fff) 0%, var(--bg) 36%, #000 130%);
+  background-size:auto,auto,auto,22px 22px,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,no-repeat;
+  background-attachment:fixed;
+}
+
+/* --- Barra superior de vidrio --- */
+.topbar{
+  background:color-mix(in srgb,var(--surface) 72%,transparent);
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);
+  box-shadow:0 10px 30px -18px rgba(4,12,28,.35);
+}
+.logo{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent) 45%,color-mix(in srgb,var(--accent) 62%,#000));
+  border-radius:15px;
+  box-shadow:0 10px 22px -8px var(--accent),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.brand strong{letter-spacing:-.025em}
+.icon-btn{
+  background:color-mix(in srgb,var(--surface) 82%,transparent);
+  border:1px solid color-mix(in srgb,var(--border) 70%,transparent);
+  box-shadow:0 6px 16px -8px rgba(4,12,28,.28),inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent);
+}
+.icon-btn.accent{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 68%,#000));
+  border-color:transparent;
+  box-shadow:0 12px 24px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* --- Tarjetas: vidrio suave, brillo superior, sombra profunda --- */
+.card,.bed-card,.patient-card,.prio-card,.tool-btn,.picto-btn,.score-tile{
+  background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 94%,#fff),var(--surface) 46%,color-mix(in srgb,var(--surface) 96%,var(--accent)));
+  border:1px solid color-mix(in srgb,var(--border) 72%,transparent);
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 60%,transparent) inset,0 18px 38px -22px rgba(4,12,28,.38),0 3px 10px -4px rgba(4,12,28,.10);
+}
+.card{border-radius:24px}
+.bed-card,.patient-card{border-radius:22px}
+.tool-btn{border-radius:20px}
+.tool-btn .t-ico{filter:drop-shadow(0 4px 8px rgba(4,12,28,.22))}
+.picto-btn{border-radius:22px}
+.empty{
+  border-radius:22px;border:1.5px dashed color-mix(in srgb,var(--accent) 34%,var(--border));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--accent-soft) 55%,transparent),color-mix(in srgb,var(--surface) 65%,transparent));
+}
+.axo-bubble{
+  border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+  background:linear-gradient(140deg,color-mix(in srgb,var(--accent-soft) 85%,var(--surface)),color-mix(in srgb,var(--surface) 88%,transparent));
+  box-shadow:0 14px 30px -20px var(--accent),inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent);
+}
+
+/* --- Hero de saludo cinematográfico --- */
+html:not([data-rednight="1"]) .greet-card{
+  border-radius:30px;padding:22px 20px 18px;
+  background:
+    radial-gradient(115% 150% at 96% -30%,color-mix(in srgb,var(--accent) 92%,#fff) 0%,transparent 56%),
+    radial-gradient(70% 95% at -12% 118%,rgba(124,92,255,.42),transparent 70%),
+    radial-gradient(45% 60% at 62% 128%,rgba(45,212,191,.20),transparent 72%),
+    linear-gradient(140deg,var(--hero-a),var(--hero-b) 72%);
+  box-shadow:0 30px 55px -24px color-mix(in srgb,var(--hero-b) 88%,transparent),0 6px 18px -8px rgba(4,12,28,.35),inset 0 1px 0 rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.14);
+}
+html:not([data-rednight="1"]) .greet-card::after{
+  right:-46px;top:-64px;width:190px;height:190px;
+  background:radial-gradient(circle,rgba(255,255,255,.20),transparent 68%);
+}
+html:not([data-rednight="1"]) .greet-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 32%,rgba(255,255,255,.09) 46%,transparent 60%);
+}
+.greet-title{font-size:1.72rem;letter-spacing:-.035em;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+.greet-kicker{letter-spacing:.14em}
+.clock{font-size:2.15rem;font-weight:850;letter-spacing:-.03em;text-shadow:0 3px 16px rgba(0,0,0,.32)}
+.clock small{letter-spacing:.2em}
+.hero-chip{
+  background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);padding:5px 12px;
+}
+.greet-axo{filter:drop-shadow(0 10px 18px rgba(0,0,0,.38))}
+
+/* --- Encabezados y números --- */
+.page-title{font-size:1.58rem;letter-spacing:-.038em}
+.section-title{display:flex;align-items:center;gap:8px}
+.section-title::before{
+  width:16px;height:5px;border-radius:99px;margin:0;vertical-align:0;flex:none;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent));
+  box-shadow:0 3px 8px -3px var(--accent);
+}
+.stat{
+  border-radius:18px;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 92%,#fff),var(--surface-2));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent);
+}
+.stat .n{font-size:1.45rem;letter-spacing:-.03em}
+html:not([data-rednight="1"]) .stat .n{
+  background:linear-gradient(120deg,var(--text),color-mix(in srgb,var(--accent) 72%,var(--text)));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+}
+html:not([data-rednight="1"]) .stat.ok .n{
+  background:linear-gradient(120deg,var(--ok),color-mix(in srgb,var(--ok) 55%,#2dd4bf));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+}
+.ring-wrap .ring-label{font-size:1.5rem;letter-spacing:-.03em}
+.score-tile{border-radius:18px}
+.score-tile .s-val{font-size:1.75rem;letter-spacing:-.03em}
+
+/* --- Botones --- */
+.btn{border-radius:16px;letter-spacing:-.01em}
+.btn.primary{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 84%,#fff),var(--accent) 48%,color-mix(in srgb,var(--accent) 70%,#000));
+  box-shadow:0 14px 28px -12px var(--accent),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.14);
+}
+.btn.danger{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--danger) 82%,#fff),var(--danger) 52%,color-mix(in srgb,var(--danger) 72%,#000));
+  box-shadow:0 14px 28px -12px var(--danger),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn.ok{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 82%,#fff),var(--ok) 55%,color-mix(in srgb,var(--ok) 72%,#000));
+  color:#fff;box-shadow:0 14px 28px -12px var(--ok),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn.soft{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 90%,#fff),var(--surface-2));
+  border:1px solid color-mix(in srgb,var(--border) 62%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 6px 14px -10px rgba(4,12,28,.3);
+}
+.btn.ghost{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.btn.xs{border-radius:999px}
+
+/* --- Chips, pestañas, segmentos --- */
+.chip{
+  border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 84%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 50%,transparent),0 5px 12px -8px rgba(4,12,28,.3);
+}
+.chip.active{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 72%,#000));
+  color:var(--accent-ink);border-color:transparent;
+  box-shadow:0 12px 24px -11px var(--accent),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.tabs,.seg{
+  border-radius:18px;padding:5px;
+  background:color-mix(in srgb,var(--surface-2) 82%,transparent);
+  border:1px solid color-mix(in srgb,var(--border) 55%,transparent);
+  box-shadow:inset 0 1px 3px rgba(4,12,28,.10);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.tabs button,.seg button{border-radius:13px}
+.tabs button.active,.seg button.active{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 86%,#fff),var(--accent) 58%,color-mix(in srgb,var(--accent) 74%,#000));
+  color:var(--accent-ink);
+  box-shadow:0 10px 20px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.pill{border-radius:999px;padding:3px 10px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent)}
+
+/* --- Formularios --- */
+input[type="text"],input[type="number"],input[type="time"],input[type="date"],
+input[type="datetime-local"],input[type="search"],select,textarea{
+  border-radius:15px;border:1px solid color-mix(in srgb,var(--border) 62%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 88%,transparent),var(--surface-2));
+  box-shadow:inset 0 2px 5px rgba(4,12,28,.07),inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent);
+}
+input:focus,select:focus,textarea:focus{
+  background:var(--surface);border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft),0 10px 24px -16px var(--accent);
+}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.searchbar input{border-radius:18px;box-shadow:0 12px 28px -20px rgba(4,12,28,.45),inset 0 1px 0 color-mix(in srgb,#fff 50%,transparent)}
+.switch input:checked + span{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));box-shadow:0 8px 18px -8px var(--accent)}
+
+/* --- Semáforo, alertas, progreso --- */
+.semaphore{border-radius:20px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 50%,transparent),0 14px 30px -22px rgba(4,12,28,.4)}
+.semaphore.ok{background:linear-gradient(145deg,color-mix(in srgb,var(--ok-soft) 80%,var(--surface)),var(--ok-soft));border-color:color-mix(in srgb,var(--ok) 42%,transparent)}
+.semaphore.warn{background:linear-gradient(145deg,color-mix(in srgb,var(--warn-soft) 80%,var(--surface)),var(--warn-soft));border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.semaphore.crit{background:linear-gradient(145deg,color-mix(in srgb,var(--danger-soft) 78%,var(--surface)),var(--danger-soft));border-color:var(--danger)}
+.safety-box{border-radius:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--danger-soft) 75%,var(--surface)),var(--danger-soft));box-shadow:0 16px 34px -22px var(--danger)}
+.safety-box.info{background:linear-gradient(145deg,color-mix(in srgb,var(--warn-soft) 75%,var(--surface)),var(--warn-soft));box-shadow:0 16px 34px -22px var(--warn)}
+.allergy-banner,.alert-banner{border-radius:16px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent)}
+.inf-bar{height:12px;background:color-mix(in srgb,var(--surface-2) 85%,transparent);box-shadow:inset 0 2px 4px rgba(4,12,28,.16)}
+.inf-fill{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 72%,#2dd4bf),var(--accent));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px -5px var(--accent);
+}
+.inf-fill.low{background:linear-gradient(90deg,color-mix(in srgb,var(--danger) 70%,#f59e0b),var(--danger));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px -5px var(--danger)}
+.radar-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff),var(--accent));border-radius:7px 7px 3px 3px;box-shadow:0 6px 14px -8px var(--accent)}
+.radar-bar.peak{background:linear-gradient(180deg,color-mix(in srgb,var(--danger) 78%,#fff),var(--danger));box-shadow:0 6px 14px -8px var(--danger)}
+.radar-bar.calm{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 78%,#fff),var(--ok));box-shadow:0 6px 14px -8px var(--ok)}
+.vital-tile,.balance-tile{
+  border-radius:18px;border:1px solid color-mix(in srgb,var(--border) 58%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 92%,#fff),var(--surface-2));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent);
+}
+.calc-result{
+  border-radius:20px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--accent-soft) 88%,var(--surface)),var(--surface-2));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 16px 32px -24px var(--accent);
+}
+.calc-result .cr-big{font-size:1.85rem;letter-spacing:-.035em}
+.sbar-box{
+  border-radius:20px;border:1px solid color-mix(in srgb,var(--border) 65%,transparent);
+  background:linear-gradient(170deg,color-mix(in srgb,var(--surface) 94%,#fff),var(--surface-2));
+  box-shadow:inset 0 2px 8px rgba(4,12,28,.06);
+}
+.list-row{border-bottom:1px solid color-mix(in srgb,var(--border) 48%,transparent)}
+.list-row:last-child{border-bottom:0}
+
+/* --- Navegación inferior: píldora de vidrio --- */
+.bottomnav{
+  border-radius:30px;padding:7px;
+  background:color-mix(in srgb,var(--surface) 76%,transparent);
+  backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid color-mix(in srgb,var(--border) 62%,transparent);
+  box-shadow:0 24px 48px -20px rgba(4,12,28,.48),0 4px 14px -6px rgba(4,12,28,.18),inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent);
+}
+.nav-btn{border-radius:22px;color:var(--muted)}
+.nav-btn.active{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 86%,#fff),var(--accent) 56%,color-mix(in srgb,var(--accent) 72%,#000));
+  color:var(--accent-ink);
+  box-shadow:0 14px 28px -13px var(--accent),inset 0 1px 0 rgba(255,255,255,.52);
+}
+.nav-btn .nav-badge{background:linear-gradient(145deg,color-mix(in srgb,var(--danger) 80%,#fff),var(--danger));color:#fff}
+
+/* --- Modales y toasts --- */
+.modal-backdrop{background:rgba(3,8,20,.58);backdrop-filter:blur(6px) saturate(1.3);-webkit-backdrop-filter:blur(6px) saturate(1.3)}
+.modal-sheet{
+  border-radius:32px 32px 0 0;
+  background:linear-gradient(175deg,color-mix(in srgb,var(--surface) 95%,#fff),var(--surface) 30%);
+  border-top:1px solid color-mix(in srgb,#fff 55%,transparent);
+  box-shadow:0 -26px 60px rgba(0,0,0,.38);
+}
+.modal-grip{width:46px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--muted) 42%,transparent)}
+.toast{
+  border-radius:18px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--text) 88%,var(--accent)),var(--text));
+  box-shadow:0 20px 42px -18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.code-clock{letter-spacing:-.03em;text-shadow:0 6px 24px color-mix(in srgb,var(--danger) 38%,transparent)}
+
+/* --- Modo nocturno rojo: todo sigue rojo tenue, sin brillos de color --- */
+html[data-rednight="1"] body{background:#140202}
+html[data-rednight="1"] .card,html[data-rednight="1"] .bed-card,html[data-rednight="1"] .patient-card,
+html[data-rednight="1"] .prio-card,html[data-rednight="1"] .tool-btn,html[data-rednight="1"] .picto-btn,
+html[data-rednight="1"] .score-tile,html[data-rednight="1"] .stat,html[data-rednight="1"] .vital-tile,
+html[data-rednight="1"] .balance-tile,html[data-rednight="1"] .sbar-box,html[data-rednight="1"] .modal-sheet{
+  background:var(--surface);box-shadow:none;
+}
+html[data-rednight="1"] .topbar,html[data-rednight="1"] .bottomnav{
+  background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:none;
+}
+html[data-rednight="1"] .btn.primary,html[data-rednight="1"] .chip.active,
+html[data-rednight="1"] .tabs button.active,html[data-rednight="1"] .seg button.active,
+html[data-rednight="1"] .nav-btn.active,html[data-rednight="1"] .icon-btn.accent,html[data-rednight="1"] .logo{
+  background:var(--accent);box-shadow:none;
+}
+html[data-rednight="1"] .greet-title,html[data-rednight="1"] .clock{text-shadow:none}
+html[data-rednight="1"] .toast{background:var(--surface-2);color:var(--text);box-shadow:none}
+
+/* --- Modo guantes: se reafirman tamaños táctiles grandes --- */
+html[data-gloves="1"] .btn{min-height:62px;padding:14px 18px;font-size:1.05rem;border-radius:18px}
+html[data-gloves="1"] .icon-btn{width:58px;height:58px}
+html[data-gloves="1"] .nav-btn{min-height:64px;font-size:.85rem}
+html[data-gloves="1"] .chip{min-height:48px;padding:10px 16px}
+html[data-gloves="1"] .tabs button,html[data-gloves="1"] .seg button{min-height:54px}
+html[data-gloves="1"] .tool-btn{min-height:104px;font-size:.92rem}
+html[data-gloves="1"] .picto-btn{min-height:132px;font-size:1.1rem}
+
+/* ===== Enfermia v2: FR, pulso, goteo en vivo y herramientas nuevas ===== */
+.big-tap{width:100%;min-height:190px;border-radius:28px;border:0;background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#7c3aed));color:#fff;font-size:1.35rem;font-weight:850;box-shadow:0 18px 38px -14px color-mix(in srgb,var(--accent) 75%,transparent);touch-action:manipulation;-webkit-user-select:none;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.big-tap:active{transform:scale(.98)}
+.big-tap:disabled{opacity:.45;filter:grayscale(.5)}
+.big-tap .bt-count{font-size:4.2rem;line-height:1;font-variant-numeric:tabular-nums}
+.big-tap .bt-sub{font-size:.9rem;font-weight:700;opacity:.92}
+.tap-result{text-align:center;padding:14px;border-radius:18px;background:var(--accent-soft);border:1px solid var(--border);margin-bottom:12px}
+.tap-result .tr-num{font-size:2.6rem;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.tap-result .tr-label{font-size:.8rem;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.seg-row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg-row button{flex:1;min-width:64px;padding:10px 6px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:750;touch-action:manipulation}
+.seg-row button.active{background:var(--accent);color:#fff;border-color:transparent}
+.count-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:10px 0}
+.count-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7c3aed);border-radius:99px;transition:width .2s linear}
+.face-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.face-btn{padding:10px 2px;border-radius:16px;border:1px solid var(--border);background:var(--surface);font-size:1.7rem;line-height:1.15;color:var(--text);touch-action:manipulation}
+.face-btn small{display:block;font-size:.72rem;font-weight:800;color:var(--muted)}
+.face-btn.active{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.05)}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.opt-btn{padding:14px 10px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:750;text-align:left;touch-action:manipulation}
+.opt-btn small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.opt-btn.active{border-color:var(--accent);background:var(--accent-soft)}
+.mic-big{width:118px;height:118px;border-radius:50%;border:0;background:linear-gradient(150deg,var(--accent),#7c3aed);color:#fff;font-size:3rem;box-shadow:0 16px 34px -12px color-mix(in srgb,var(--accent) 80%,transparent);touch-action:manipulation}
+.mic-big.listening{animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}50%{box-shadow:0 0 0 22px transparent}}
+@media (prefers-reduced-motion:reduce){.mic-big.listening{animation:none}}
+
 </style>
 </head>
 <body>
@@ -6409,6 +6727,1239 @@ if (state) {
 }
 
 </script>
+<script>
+/* =====================================================================
+   ENFERMIA v2 · Frecuencia respiratoria, pulso, goteo en vivo,
+   herramientas nuevas, relevo/manos libres arreglados, tutorial
+   de cámara y micrófono. Todo offline, sin dependencias.
+   ===================================================================== */
+const ENF2 = { counter: null, round: null, posTimer: null, trendAlerted: new Set(), medAlerted: new Set(), chrono: null };
+
+function enf2Ensure() {
+  enfEnsureState();
+  for (const k of ['rounds', 'positions', 'checklists', 'chronoLogs']) {
+    if (!Array.isArray(state[k])) state[k] = [];
+  }
+}
+function enf2Vibrate(ms) { try { if (navigator.vibrate && (!state.settings || state.settings.vibrate !== false)) navigator.vibrate(ms); } catch (e) {} }
+function enf2Beep(freq = 880, ms = 180) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = enf2Beep.ctx || (enf2Beep.ctx = new AC());
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = freq; o.type = 'sine';
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + ms / 1000);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + ms / 1000);
+  } catch (e) {}
+}
+function enf2PatientOptions(selectedId) {
+  const ps = sortPatients();
+  if (!ps.length) return '<option value="">Sin pacientes registrados</option>';
+  return '<option value="">Sin paciente (solo medir)</option>' + ps.map((p) =>
+    `<option value="${esc(p.id)}" ${p.id === selectedId ? 'selected' : ''}>Cama ${esc(p.bed || '—')} · ${esc(p.name)}</option>`).join('');
+}
+function enf2SaveVital(patientId, key, value) {
+  if (!patientId || !patById(patientId)) return false;
+  const v = { id: uid('vit'), patientId, at: iso() };
+  for (const k of VITAL_KEYS) v[k] = null;
+  v[key] = Math.round(value);
+  state.vitals.push(v);
+  saveState();
+  return true;
+}
+
+/* ---------- Contador por toques (FR / pulso / goteo) ---------- */
+function enf2OpenCounter(kind) {
+  enf2Ensure();
+  const conf = {
+    fr: { title: 'Frecuencia Respiratoria', icon: '🫁', tap: 'Toca por cada respiración que veas', unit: 'respiraciones por minuto', vital: 'fr' },
+    fc: { title: 'Contador de pulso', icon: '💓', tap: 'Toca por cada latido que sientas', unit: 'latidos por minuto', vital: 'fc' },
+    goteo: { title: 'Goteo en vivo', icon: '💧', tap: 'Toca por cada gota que caiga', unit: 'gotas por minuto', vital: null }
+  }[kind];
+  ENF2.counter = { kind, seconds: 60, count: 0, running: false, done: false, timer: null, endsAt: 0, patientId: '', factor: 20, indicated: '' };
+  openModal({
+    title: conf.title, sub: 'Cuenta tocando la pantalla, sin mirar el reloj',
+    html: `${axoBubble(conf.tap + '. Al terminar el tiempo se bloquea solo y te doy el resultado por minuto.')}
+      <div class="tap-result" style="margin-top:12px">
+        <div class="tr-label">${esc(conf.unit)}</div>
+        <div class="tr-num" id="enf2Result">—</div>
+        <div class="small muted" id="enf2Interp">Elige el tiempo y empieza a contar.</div>
+      </div>
+      <div class="field"><label>Paciente (opcional, para guardar)</label>
+        <select id="enf2Patient">${enf2PatientOptions('')}</select></div>
+      ${kind === 'goteo' ? `<div class="field"><label>Factor del equipo (gotas por ml)</label>
+        <div class="seg-row" id="enf2Factor">${[10, 15, 20, 60].map((f) => `<button type="button" data-enf2-factor="${f}" class="${f === 20 ? 'active' : ''}">${f}</button>`).join('')}</div></div>
+      <div class="field"><label>Velocidad indicada (gotas/min, opcional)</label>
+        <input id="enf2Indicated" type="number" inputmode="decimal" min="0" placeholder="Ej. 28"></div>` : ''}
+      <div class="field"><label>Tiempo de conteo</label>
+        <div class="seg-row" id="enf2Times">${[15, 30, 60].map((s) => `<button type="button" data-enf2-seconds="${s}" class="${s === 60 ? 'active' : ''}">${s} s</button>`).join('')}
+        <button type="button" data-enf2-seconds="custom">Personalizado</button></div></div>
+      <div class="field" id="enf2CustomWrap" style="display:none"><label>Minutos personalizados</label>
+        <input id="enf2CustomMin" type="number" inputmode="decimal" min="0.1" step="0.5" placeholder="Ej. 2"></div>
+      <div class="count-bar"><i id="enf2Bar" style="width:100%"></i></div>
+      <div class="between small muted"><span id="enf2Clock">Listo</span><span id="enf2CountLabel">Conteo: 0</span></div>
+      <button type="button" class="big-tap" id="enf2Tap" style="margin-top:10px">
+        <span style="font-size:2rem">${conf.icon}</span>
+        <span class="bt-count" id="enf2BigCount">0</span>
+        <span class="bt-sub" id="enf2TapLabel">Toca aquí para empezar</span>
+      </button>
+      <div class="btn-group" style="margin-top:12px">
+        <button type="button" class="btn soft" data-enf2="counter-reset">↺ Restablecer</button>
+        <button type="button" class="btn primary" data-enf2="counter-save" id="enf2Save" disabled>Guardar en signos</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>`
+  });
+  const tap = $('#enf2Tap');
+  if (tap) tap.addEventListener('click', enf2CounterTap);
+}
+function enf2CounterSetSeconds(s) {
+  const c = ENF2.counter; if (!c || c.running) return;
+  c.seconds = s; c.count = 0; c.done = false;
+  document.querySelectorAll('#enf2Times button').forEach((b) => b.classList.toggle('active', Number(b.dataset.enf2Seconds) === s));
+  enf2CounterRefresh();
+}
+function enf2CounterRefresh() {
+  const c = ENF2.counter; if (!c) return;
+  const big = $('#enf2BigCount'), label = $('#enf2CountLabel'), clock = $('#enf2Clock');
+  if (big) big.textContent = c.count;
+  if (label) label.textContent = 'Conteo: ' + c.count;
+  if (clock && !c.running && !c.done) clock.textContent = 'Tiempo: ' + c.seconds + ' s';
+}
+function enf2CounterTap() {
+  const c = ENF2.counter; if (!c || c.done) return;
+  if (!c.running) {
+    const custom = $('#enf2CustomWrap');
+    if (custom && custom.style.display !== 'none') {
+      const mins = num($('#enf2CustomMin') && $('#enf2CustomMin').value, NaN);
+      if (!Number.isFinite(mins) || mins <= 0) { toast('Escribe los minutos personalizados primero.', 'warn'); return; }
+      c.seconds = Math.round(mins * 60);
+    }
+    c.running = true; c.count = 0; c.endsAt = Date.now() + c.seconds * 1000;
+    const lbl = $('#enf2TapLabel'); if (lbl) lbl.textContent = '¡Contando! Toca por cada uno';
+    const res = $('#enf2Result'); if (res) res.textContent = '…';
+    c.timer = setInterval(enf2CounterTick, 100);
+  }
+  c.count++;
+  enf2Vibrate(25);
+  enf2CounterRefresh();
+}
+function enf2CounterTick() {
+  const c = ENF2.counter; if (!c) return;
+  const left = Math.max(0, c.endsAt - Date.now());
+  const bar = $('#enf2Bar'), clock = $('#enf2Clock');
+  if (bar) bar.style.width = (left / (c.seconds * 1000) * 100) + '%';
+  if (clock) clock.textContent = 'Quedan ' + Math.ceil(left / 1000) + ' s';
+  if (left <= 0) enf2CounterFinish();
+}
+function enf2Interp(kind, perMin, patientId) {
+  const p = patientId ? patById(patientId) : null;
+  const age = p ? enfAge(p) : null;
+  if (kind === 'fr') {
+    let lo = 12, hi = 20, who = 'adulto';
+    if (age != null && age < 1) { lo = 30; hi = 60; who = 'bebé'; }
+    else if (age != null && age < 6) { lo = 20; hi = 30; who = 'niño pequeño'; }
+    else if (age != null && age < 13) { lo = 16; hi = 24; who = 'niño'; }
+    if (perMin < lo) return `Lenta para ${who} (referencia ${lo}–${hi}). Valora al paciente y avisa si hay síntomas.`;
+    if (perMin > hi) return `Rápida para ${who} (referencia ${lo}–${hi}). Valora al paciente y avisa si hay síntomas.`;
+    return `Dentro de lo esperado para ${who} (referencia ${lo}–${hi}).`;
+  }
+  if (kind === 'fc') {
+    if (perMin < 60) return 'Pulso lento (referencia adulto 60–100). Valora síntomas.';
+    if (perMin > 100) return 'Pulso rápido (referencia adulto 60–100). Valora síntomas.';
+    return 'Dentro de lo esperado en adulto (60–100).';
+  }
+  return '';
+}
+function enf2CounterFinish() {
+  const c = ENF2.counter; if (!c) return;
+  clearInterval(c.timer); c.running = false; c.done = true;
+  const tap = $('#enf2Tap'); if (tap) tap.disabled = true;
+  const lbl = $('#enf2TapLabel'); if (lbl) lbl.textContent = 'Tiempo terminado · ya no registra toques';
+  const clock = $('#enf2Clock'); if (clock) clock.textContent = 'Terminado';
+  enf2Vibrate([120, 60, 120]); enf2Beep(880, 220); setTimeout(() => enf2Beep(1174, 260), 240);
+  const perMin = Math.round(c.count * 60 / c.seconds);
+  c.perMin = perMin;
+  const res = $('#enf2Result'); if (res) res.textContent = perMin;
+  const patientId = ($('#enf2Patient') || {}).value || '';
+  let interp = enf2Interp(c.kind, perMin, patientId);
+  if (c.kind === 'goteo') {
+    const mlh = Math.round(perMin * 60 / c.factor);
+    interp = `Equivale a unos ${mlh} ml/h con factor ${c.factor}.`;
+    const ind = num(($('#enf2Indicated') || {}).value, NaN);
+    if (Number.isFinite(ind) && ind > 0) {
+      const diff = perMin - ind;
+      interp += Math.abs(diff) <= Math.max(2, ind * 0.1)
+        ? ` Va a la velocidad indicada (${ind} gotas/min). ✓`
+        : diff > 0 ? ` Va ${diff} gotas/min más rápido que lo indicado (${ind}). Ajusta la llave.` : ` Va ${Math.abs(diff)} gotas/min más lento que lo indicado (${ind}). Revisa la vía y ajusta.`;
+    }
+  }
+  const el = $('#enf2Interp'); if (el) el.textContent = interp;
+  const save = $('#enf2Save'); if (save && c.kind !== 'goteo') save.disabled = false;
+  toast('Conteo terminado: ' + perMin + ' por minuto.', 'ok', 5000);
+}
+function enf2CounterReset() {
+  const c = ENF2.counter; if (!c) return;
+  clearInterval(c.timer);
+  c.count = 0; c.running = false; c.done = false; c.perMin = null;
+  const tap = $('#enf2Tap'); if (tap) tap.disabled = false;
+  const lbl = $('#enf2TapLabel'); if (lbl) lbl.textContent = 'Toca aquí para empezar';
+  const res = $('#enf2Result'); if (res) res.textContent = '—';
+  const interp = $('#enf2Interp'); if (interp) interp.textContent = 'Elige el tiempo y empieza a contar.';
+  const bar = $('#enf2Bar'); if (bar) bar.style.width = '100%';
+  const save = $('#enf2Save'); if (save) save.disabled = true;
+  enf2CounterRefresh();
+}
+
+/* ---------- Dolor con caritas + FLACC ---------- */
+const ENF2_FACES = [['😀', 0], ['🙂', 2], ['😐', 4], ['🙁', 6], ['😣', 8], ['😭', 10]];
+const ENF2_FLACC = [
+  ['Cara', ['Sin gesto especial', 'Muecas de vez en cuando', 'Mandíbula apretada, temblor de barbilla']],
+  ['Piernas', ['Relajadas', 'Inquietas, tensas', 'Patea o las encoge']],
+  ['Actividad', ['Tranquilo, acostado', 'Se retuerce, se mueve', 'Arqueado, rígido o sacudidas']],
+  ['Llanto', ['No llora', 'Quejidos, gimotea', 'Llora fuerte, grita']],
+  ['Consuelo', ['Contento, relajado', 'Se calma con caricias/voz', 'Difícil de consolar']]
+];
+function enf2OpenPain() {
+  enf2Ensure();
+  ENF2.pain = { face: null, flacc: [null, null, null, null, null] };
+  openModal({
+    title: 'Dolor con caritas y FLACC', sub: 'Complemento del EVA para niños y quien no puede hablar',
+    html: `${axoBubble('Muéstrale las caritas y toca la que más se parece a cómo se siente. Si no puede decirlo, usa FLACC observando su cuerpo.')}
+      <div class="field" style="margin-top:12px"><label>Paciente</label><select id="enf2PainPatient">${enf2PatientOptions('')}</select></div>
+      <div class="face-row">${ENF2_FACES.map(([f, v]) => `<button type="button" class="face-btn" data-enf2-face="${v}">${f}<small>${v}</small></button>`).join('')}</div>
+      <div class="hint" id="enf2FaceLabel">Sin elegir todavía.</div>
+      <h3 style="margin:16px 0 4px">FLACC (observar, 0–2 por renglón)</h3>
+      ${ENF2_FLACC.map(([name, opts], i) => `<div class="field"><label>${name}</label>
+        <div class="seg-row">${opts.map((o, v) => `<button type="button" data-enf2-flacc="${i}:${v}" title="${esc(o)}">${v} · ${esc(o.split(',')[0])}</button>`).join('')}</div></div>`).join('')}
+      <div class="tap-result"><div class="tr-label">FLACC total</div><div class="tr-num" id="enf2FlaccTotal">—</div>
+      <div class="small muted" id="enf2FlaccInterp">Completa los 5 renglones.</div></div>
+      <div class="btn-group">
+        <button type="button" class="btn primary" data-enf2="pain-save">Guardar dolor</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>`
+  });
+}
+function enf2FlaccScore() {
+  const f = ENF2.pain.flacc;
+  return f.some((x) => x == null) ? null : f.reduce((a, b) => a + b, 0);
+}
+
+/* ---------- AVPU + pupilas ---------- */
+function enf2OpenAvpu() {
+  enf2Ensure();
+  ENF2.avpu = { level: null, pupils: null, react: null };
+  const levels = [['A', 'Alerta', 'Despierto y orientado'], ['V', 'Voz', 'Responde solo a la voz'], ['P', 'Dolor', 'Responde solo al dolor'], ['U', 'No responde', 'Sin respuesta']];
+  openModal({
+    title: 'Valoración rápida AVPU + pupilas', sub: 'Conciencia en segundos',
+    html: `${axoBubble('Toca cómo responde tu paciente y cómo están sus pupilas. Si es P o U, avisa de inmediato.')}
+      <div class="field" style="margin-top:12px"><label>Paciente</label><select id="enf2AvpuPatient">${enf2PatientOptions('')}</select></div>
+      <div class="opt-grid">${levels.map(([k, t, s]) => `<button type="button" class="opt-btn" data-enf2-avpu="${k}"><strong style="font-size:1.3rem">${k}</strong> · ${t}<small>${s}</small></button>`).join('')}</div>
+      <div class="field"><label>Pupilas</label><div class="seg-row">
+        ${['Iguales', 'Desiguales', 'Puntiformes', 'Dilatadas'].map((x) => `<button type="button" data-enf2-pupils="${x}">${x}</button>`).join('')}</div></div>
+      <div class="field"><label>Reacción a la luz</label><div class="seg-row">
+        ${['Reactivas', 'Lentas', 'No reactivas'].map((x) => `<button type="button" data-enf2-react="${x}">${x}</button>`).join('')}</div></div>
+      <div class="hint" id="enf2AvpuHint">Elige el nivel AVPU.</div>
+      <div class="btn-group" style="margin-top:12px">
+        <button type="button" class="btn primary" data-enf2="avpu-save">Guardar valoración</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>`
+  });
+}
+
+/* ---------- Modo ronda rápida ---------- */
+function enf2OpenRound() {
+  enf2Ensure();
+  const ps = sortPatients();
+  if (!ps.length) { toast('No hay pacientes registrados para la ronda.', 'warn'); return; }
+  ENF2.round = { ids: ps.map((p) => p.id), idx: 0, marks: {} };
+  enf2RoundRender();
+}
+function enf2RoundRender() {
+  const r = ENF2.round;
+  if (r.idx >= r.ids.length) {
+    const rows = r.ids.map((id) => { const p = patById(id); return { p, mark: r.marks[id] || 'sin marcar' }; });
+    const counts = { bien: 0, revisar: 0, urgente: 0 };
+    rows.forEach(({ mark }) => { if (counts[mark] != null) counts[mark]++; });
+    openModal({
+      title: 'Resumen de la ronda', sub: 'Así quedó tu vuelta',
+      html: `${axoBubble(`Ronda terminada: ${counts.bien} bien, ${counts.revisar} por revisar y ${counts.urgente} urgente(s).`)}
+        <div class="stack" style="margin-top:12px">${rows.map(({ p, mark }) => `<div class="card tight between"><span>Cama ${esc(p ? p.bed || '—' : '—')} · ${esc(p ? p.name : '')}</span><strong>${mark === 'bien' ? '🟢 Bien' : mark === 'revisar' ? '🟡 Revisar' : mark === 'urgente' ? '🔴 Urgente' : '—'}</strong></div>`).join('')}</div>
+        <div class="btn-group" style="margin-top:12px">
+          <button type="button" class="btn primary" data-enf2="round-save">Guardar en bitácora</button>
+          <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+        </div>`
+    });
+    return;
+  }
+  const p = patById(r.ids[r.idx]);
+  const lv = p ? enfPatientLevel(p) : null;
+  openModal({
+    title: 'Ronda rápida', sub: `Paciente ${r.idx + 1} de ${r.ids.length}`,
+    html: `<div class="tap-result"><div class="tr-label">Cama ${esc(p ? p.bed || '—' : '—')}</div>
+      <div style="font-size:1.5rem;font-weight:850">${esc(p ? p.name : '')}</div>
+      <div class="small muted">${esc(p ? p.dx || 'Sin diagnóstico registrado' : '')}${lv ? ' · Semáforo: ' + lv : ''}</div></div>
+      <div class="opt-grid" style="grid-template-columns:1fr">
+        <button type="button" class="opt-btn" data-enf2-round="bien" style="text-align:center;font-size:1.15rem">🟢 Bien</button>
+        <button type="button" class="opt-btn" data-enf2-round="revisar" style="text-align:center;font-size:1.15rem">🟡 Revisar</button>
+        <button type="button" class="opt-btn" data-enf2-round="urgente" style="text-align:center;font-size:1.15rem">🔴 Urgente</button>
+      </div>
+      <div class="btn-group"><button type="button" class="btn ghost" data-action="modal-close">Terminar ronda</button></div>`
+  });
+}
+
+/* ---------- Balance de un toque ---------- */
+const ENF2_BALANCE = [
+  ['in', 'Vía oral', '🥛 Vaso de agua', 240], ['in', 'Vía oral', '☕ Taza', 200],
+  ['in', 'Vía oral', '🧃 Jugo / gelatina', 150], ['in', 'Nutrición', '🍲 Sopa / dieta líquida', 300],
+  ['out', 'Diuresis', '🚽 Orina (cómodo)', 300], ['out', 'Diuresis', '🛏️ Orina (pañal aprox.)', 200],
+  ['out', 'Drenaje', '🩹 Drenaje', 100], ['out', 'Vómito', '🤢 Vómito', 200]
+];
+function enf2OpenBalance() {
+  enf2Ensure();
+  openModal({
+    title: 'Balance de un toque', sub: 'Ingresos y egresos comunes sin teclear',
+    html: `${axoBubble('Toca lo que tomó o lo que salió y lo sumo al balance del paciente. Las cantidades son aproximadas; ajusta con la personalizada si mediste exacto.')}
+      <div class="field" style="margin-top:12px"><label>Paciente</label><select id="enf2BalPatient">${enf2PatientOptions('')}</select></div>
+      <div class="opt-grid">${ENF2_BALANCE.map(([type, cat, label, ml], i) =>
+        `<button type="button" class="opt-btn" data-enf2-balance="${i}">${label}<small>${type === 'in' ? 'Ingreso' : 'Egreso'} · ${ml} ml</small></button>`).join('')}</div>
+      <div class="field"><label>Cantidad personalizada (ml)</label>
+        <input id="enf2BalCustom" type="number" inputmode="decimal" min="1" placeholder="Ej. 450"></div>
+      <div class="btn-group">
+        <button type="button" class="btn soft" data-enf2="balance-custom-in">+ Ingreso</button>
+        <button type="button" class="btn soft" data-enf2="balance-custom-out">− Egreso</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>
+      <div class="hint" id="enf2BalStatus" style="margin-top:8px"></div>`
+  });
+}
+function enf2BalanceAdd(type, category, amount) {
+  const pid = ($('#enf2BalPatient') || {}).value || '';
+  if (!pid || !patById(pid)) { toast('Elige primero el paciente.', 'warn'); return; }
+  state.fluids.push({ id: uid('fl'), patientId: pid, at: iso(), type, category, amount: Math.round(amount), note: 'Balance de un toque' });
+  saveState();
+  enf2Vibrate(40);
+  const t = fluidTotals(pid, startOfDay(Date.now()), Math.min(Date.now(), endOfDay(Date.now())));
+  const st = $('#enf2BalStatus');
+  if (st) st.textContent = `Registrado ${type === 'in' ? 'ingreso' : 'egreso'} de ${Math.round(amount)} ml. Balance de hoy: ingresos ${t.in} ml · egresos ${t.out} ml · neto ${t.net} ml.`;
+  toast('Balance actualizado.', 'ok', 2200);
+}
+
+/* ---------- Reloj de cambio de posición ---------- */
+function enf2OpenPosition() {
+  enf2Ensure();
+  openModal({
+    title: 'Cambio de posición', sub: 'Cada 2 horas para cuidar la piel',
+    html: `${axoBubble('Registra el lado y revisa la piel. Te aviso en 2 horas mientras la app esté abierta.')}
+      <div class="field" style="margin-top:12px"><label>Paciente</label><select id="enf2PosPatient">${enf2PatientOptions('')}</select></div>
+      <div class="opt-grid">
+        <button type="button" class="opt-btn" data-enf2-pos="izquierdo" style="text-align:center">⬅️ Lado izquierdo</button>
+        <button type="button" class="opt-btn" data-enf2-pos="derecho" style="text-align:center">➡️ Lado derecho</button>
+        <button type="button" class="opt-btn" data-enf2-pos="boca arriba" style="text-align:center">🛏️ Boca arriba</button>
+        <button type="button" class="opt-btn" data-enf2-pos="sentado" style="text-align:center">🪑 Sentado / semi-Fowler</button>
+      </div>
+      <div class="field"><label>Piel al revisar</label><div class="seg-row" id="enf2Skin">
+        ${['Íntegra', 'Enrojecida', 'Con lesión'].map((x, i) => `<button type="button" data-enf2-skin="${x}" class="${i === 0 ? 'active' : ''}">${x}</button>`).join('')}</div></div>
+      <div class="hint" id="enf2PosStatus"></div>
+      <div class="btn-group" style="margin-top:12px"><button type="button" class="btn ghost" data-action="modal-close">Cerrar</button></div>`
+  });
+  ENF2.skin = 'Íntegra';
+}
+
+/* ---------- Axo tendencia ---------- */
+function enf2TrendText(pid) {
+  const vs = vitalsOf(pid).slice(-4);
+  if (vs.length < 3) return null;
+  const out = [];
+  for (const key of ['fc', 'fr', 'temp', 'spo2', 'sys', 'glu']) {
+    const vals = vs.map((v) => v[key]).filter((x) => x != null);
+    if (vals.length < 3) continue;
+    const first = vals[0], last = vals[vals.length - 1];
+    const rising = vals.every((x, i) => i === 0 || x >= vals[i - 1]) && last > first;
+    const falling = vals.every((x, i) => i === 0 || x <= vals[i - 1]) && last < first;
+    const span = Math.abs(last - first);
+    const minSpan = { fc: 10, fr: 4, temp: 0.5, spo2: 2, sys: 15, glu: 30 }[key];
+    if ((rising || falling) && span >= minSpan) {
+      out.push(`${VITALS[key].short} va ${rising ? 'subiendo' : 'bajando'}: ${vals.join(' → ')} ${VITALS[key].unit} en ${vals.length} tomas.`);
+    }
+  }
+  return out.length ? out : null;
+}
+function enf2OpenTrend() {
+  enf2Ensure();
+  const rows = sortPatients().map((p) => ({ p, trends: enf2TrendText(p.id) })).filter((r) => r.trends);
+  openModal({
+    title: 'Axo tendencia', sub: 'Signos que se mueven en varias tomas seguidas',
+    html: rows.length
+      ? `${axoBubble('Ojo con estas tendencias, Kevin. No es diagnóstico: es para que valores al paciente a tiempo.', 'alert')}
+        <div class="stack" style="margin-top:12px">${rows.map(({ p, trends }) =>
+          `<div class="card tight"><strong>Cama ${esc(p.bed || '—')} · ${esc(p.name)}</strong>${trends.map((t) => `<div class="small" style="margin-top:4px">📈 ${esc(t)}</div>`).join('')}</div>`).join('')}</div>`
+      : axoBubble('Por ahora ningún signo va subiendo o bajando de forma seguida en tus pacientes. Sigue tomando signos y yo vigilo la tendencia.'),
+
+  });
+}
+
+/* ---------- Cronómetro de convulsión / procedimiento ---------- */
+function enf2OpenChrono() {
+  enf2Ensure();
+  ENF2.chrono = { running: false, startedAt: 0, elapsed: 0, timer: null, kind: 'Convulsión' };
+  openModal({
+    title: 'Cronómetro de evento', sub: 'Convulsión o procedimiento, con registro',
+    html: `${axoBubble('Inicia al empezar el evento y detén al terminar. Si es convulsión mayor de 5 minutos, avisa de inmediato.')}
+      <div class="field" style="margin-top:12px"><label>Paciente</label><select id="enf2ChronoPatient">${enf2PatientOptions('')}</select></div>
+      <div class="seg-row" id="enf2ChronoKind">${['Convulsión', 'Procedimiento', 'Otro evento'].map((k, i) =>
+        `<button type="button" data-enf2-chrono-kind="${k}" class="${i === 0 ? 'active' : ''}">${k}</button>`).join('')}</div>
+      <div class="tap-result"><div class="tr-label">Duración</div><div class="tr-num" id="enf2ChronoTime">00:00</div>
+      <div class="small muted" id="enf2ChronoHint">Listo para iniciar.</div></div>
+      <div class="btn-group">
+        <button type="button" class="btn primary" data-enf2="chrono-toggle" id="enf2ChronoBtn">▶ Iniciar</button>
+        <button type="button" class="btn soft" data-enf2="chrono-save" id="enf2ChronoSave" disabled>Guardar registro</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>`
+  });
+}
+function enf2ChronoFmt(ms) {
+  const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+/* ---------- Checklist ingreso / traslado / egreso ---------- */
+const ENF2_CHECKLISTS = {
+  ingreso: ['Identificar al paciente (pulsera y cama)', 'Alergias preguntadas y registradas', 'Signos vitales de ingreso', 'Acceso venoso revisado', 'Riesgo de caídas y úlceras valorado', 'Pertenencias registradas', 'Avisar al médico de ingreso'],
+  traslado: ['Confirmar destino y hora', 'Signos vitales antes de salir', 'Expediente y estudios completos', 'Oxígeno y monitor si aplica', 'Relevo verbal a quien recibe', 'Pertenencias con el paciente'],
+  egreso: ['Indicaciones de alta explicadas', 'Medicamentos de casa claros', 'Signos vitales de egreso', 'Retiro de acceso venoso', 'Pertenencias entregadas', 'Cita de control anotada']
+};
+function enf2OpenChecklist() {
+  enf2Ensure();
+  ENF2.check = { kind: 'ingreso', done: {} };
+  enf2ChecklistRender();
+}
+function enf2ChecklistRender() {
+  const c = ENF2.check;
+  const items = ENF2_CHECKLISTS[c.kind];
+  const doneCount = items.filter((_, i) => c.done[i]).length;
+  openModal({
+    title: 'Checklist rápido', sub: 'Ingreso, traslado y egreso sin olvidar pasos',
+    html: `<div class="field"><label>Paciente</label><select id="enf2CheckPatient">${enf2PatientOptions(ENF2.checkPatient || '')}</select></div>
+      <div class="seg-row">${[['ingreso', 'Ingreso'], ['traslado', 'Traslado'], ['egreso', 'Egreso']].map(([k, t]) =>
+        `<button type="button" data-enf2-check-kind="${k}" class="${c.kind === k ? 'active' : ''}">${t}</button>`).join('')}</div>
+      <div class="count-bar"><i style="width:${items.length ? doneCount / items.length * 100 : 0}%"></i></div>
+      <div class="stack">${items.map((t, i) =>
+        `<button type="button" class="opt-btn" data-enf2-check-item="${i}" style="${c.done[i] ? 'opacity:.65' : ''}">${c.done[i] ? '✅' : '⬜'} ${esc(t)}</button>`).join('')}</div>
+      <div class="hint" style="margin-top:8px">${doneCount} de ${items.length} pasos.</div>
+      <div class="btn-group" style="margin-top:12px">
+        <button type="button" class="btn primary" data-enf2="check-save">Guardar en bitácora</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>`
+  });
+}
+
+/* ---------- Decodificador QR en JS puro (respaldo sin BarcodeDetector) ----------
+   Pensado para los códigos que genera la propia app (byte, nivel M, v1–v6),
+   de frente y con buena luz. Si no logra leer, queda el respaldo de texto. */
+const ENF2_QR = (() => {
+  const BLOCKS = { 1: [10, 1, 16], 2: [16, 1, 28], 3: [26, 1, 44], 4: [18, 2, 64], 5: [24, 2, 86], 6: [16, 4, 108] };
+  const ALIGN = { 2: 18, 3: 22, 4: 26, 5: 30, 6: 34 };
+  // GF(256) para Reed-Solomon
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+  const div = (a, b) => a ? EXP[(LOG[a] - LOG[b] + 255) % 255] : 0;
+  function rsCorrect(msg, nsym) {
+    const synd = [];
+    for (let i = 0; i < nsym; i++) {
+      let s = 0;
+      for (let j = 0; j < msg.length; j++) s = mul(s, EXP[i]) ^ msg[j];
+      synd.push(s);
+    }
+    if (synd.every((s) => s === 0)) return msg;
+    // Berlekamp-Massey
+    let errLoc = [1], oldLoc = [1];
+    for (let i = 0; i < nsym; i++) {
+      let delta = synd[i];
+      for (let j = 1; j < errLoc.length; j++) delta ^= mul(errLoc[errLoc.length - 1 - j], synd[i - j]);
+      oldLoc.push(0);
+      if (delta !== 0) {
+        if (oldLoc.length > errLoc.length) {
+          const newLoc = oldLoc.map((c) => mul(c, delta));
+          oldLoc = errLoc.map((c) => div(c, delta));
+          errLoc = newLoc;
+        }
+        const scale = div(delta, 1);
+        for (let j = 0; j < oldLoc.length; j++) {
+          errLoc[errLoc.length - 1 - j] ^= mul(scale, oldLoc[oldLoc.length - 1 - j]);
+        }
+      }
+    }
+    while (errLoc.length && errLoc[0] === 0) errLoc.shift();
+    const errs = errLoc.length - 1;
+    if (errs <= 0 || errs * 2 > nsym) return null;
+    // Posiciones (Chien)
+    const errPos = [];
+    for (let i = 0; i < msg.length; i++) {
+      let sum = 0;
+      for (let j = 0; j < errLoc.length; j++) sum ^= mul(errLoc[j], EXP[(i * (errLoc.length - 1 - j)) % 255]);
+      if (sum === 0) errPos.push(msg.length - 1 - i);
+    }
+    if (errPos.length !== errs) return null;
+    // Magnitudes (Forney)
+    const coefPos = errPos.map((p) => msg.length - 1 - p);
+    let errEval = [0];
+    for (let i = 0; i < synd.length; i++) {
+      let s = synd[i];
+      for (let j = 1; j <= i && j < errLoc.length; j++) s ^= mul(errLoc[errLoc.length - 1 - j], synd[i - j]);
+      errEval.push(s);
+    }
+    const out = msg.slice();
+    for (let i = 0; i < coefPos.length; i++) {
+      const xi = EXP[coefPos[i] % 255];
+      let numE = 0;
+      for (let j = 0; j < errEval.length; j++) numE ^= mul(errEval[j], EXP[(coefPos[i] * (errEval.length - 1 - j)) % 255]);
+      let den = 1;
+      for (let j = 0; j < coefPos.length; j++) {
+        if (j === i) continue;
+        den = mul(den, 1 ^ mul(xi, EXP[(255 - coefPos[j]) % 255]));
+      }
+      if (!den) return null;
+      out[errPos[i]] ^= div(numE, den);
+    }
+    // Verificar
+    for (let i = 0; i < nsym; i++) {
+      let s = 0;
+      for (let j = 0; j < out.length; j++) s = mul(s, EXP[i]) ^ out[j];
+      if (s !== 0) return null;
+    }
+    return out;
+  }
+  function binarize(img) {
+    const { width: w, height: h, data } = img;
+    const gray = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) gray[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+    const bin = new Uint8Array(w * h);
+    const block = 16;
+    for (let by = 0; by < h; by += block) for (let bx = 0; bx < w; bx += block) {
+      let sum = 0, n = 0, mn = 255, mx = 0;
+      for (let y = by; y < Math.min(by + block, h); y++) for (let xx = bx; xx < Math.min(bx + block, w); xx++) {
+        const g = gray[y * w + xx]; sum += g; n++; if (g < mn) mn = g; if (g > mx) mx = g;
+      }
+      const thr = (mx - mn < 24) ? (mn - 1) : sum / n;
+      for (let y = by; y < Math.min(by + block, h); y++) for (let xx = bx; xx < Math.min(bx + block, w); xx++) {
+        bin[y * w + xx] = gray[y * w + xx] < thr ? 1 : 0;
+      }
+    }
+    return { bin, w, h };
+  }
+  function findFinders(bin, w, h) {
+    const cands = [];
+    for (let y = 0; y < h; y += 2) {
+      let run = 0, runs = [];
+      for (let xx = 0; xx <= w; xx++) {
+        const v = xx < w ? bin[y * w + xx] : 0;
+        if (runs.length % 2 === 0 ? v === 1 : v === 0) run++;
+        else { runs.push(run); run = 1; if (runs.length > 5) runs.shift(); }
+        if (runs.length === 5) {
+          const total = runs.reduce((a, b) => a + b, 0);
+          const mod = total / 7;
+          if (mod > 1.5 && Math.abs(runs[0] - mod) < mod * 0.6 && Math.abs(runs[1] - mod) < mod * 0.6 &&
+              Math.abs(runs[2] - mod * 3) < mod * 0.9 && Math.abs(runs[3] - mod) < mod * 0.6 && Math.abs(runs[4] - mod) < mod * 0.6) {
+            const cx = xx - runs[4] - runs[3] - runs[2] / 2;
+            cands.push({ x: cx, y, mod });
+          }
+        }
+      }
+    }
+    // Agrupar candidatos cercanos
+    const clusters = [];
+    for (const c of cands) {
+      let found = null;
+      for (const cl of clusters) {
+        if (Math.abs(cl.x - c.x) < cl.mod * 2 && Math.abs(cl.y - c.y) < cl.mod * 3) { found = cl; break; }
+      }
+      if (found) { found.x = (found.x * found.n + c.x) / (found.n + 1); found.y = (found.y * found.n + c.y) / (found.n + 1); found.mod = (found.mod * found.n + c.mod) / (found.n + 1); found.n++; }
+      else clusters.push({ ...c, n: 1 });
+    }
+    return clusters.filter((c) => c.n >= 2).sort((a, b) => b.n - a.n);
+  }
+  function decode(img) {
+    try {
+      const { bin, w, h } = binarize(img);
+      const finders = findFinders(bin, w, h);
+      if (finders.length < 3) return null;
+      // Elegir el trío que forma esquina: el de mayor área con módulos parecidos
+      let best = null;
+      for (let i = 0; i < Math.min(finders.length, 8); i++)
+        for (let j = 0; j < Math.min(finders.length, 8); j++)
+          for (let k = 0; k < Math.min(finders.length, 8); k++) {
+            if (i === j || j === k || i === k) continue;
+            const a = finders[i], b = finders[j], c = finders[k];
+            const mods = [a.mod, b.mod, c.mod];
+            if (Math.max(...mods) / Math.min(...mods) > 1.6) continue;
+            const area = Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) / 2;
+            if (!best || area > best.area) best = { a, b, c, area };
+          }
+      if (!best) return null;
+      // a = esquina (superior izquierda), b/c = otros dos; orientar por producto cruz
+      let { a, b, c } = best;
+      // La esquina es el punto con ángulo recto: probar cada uno
+      const pts = [a, b, c];
+      let corner = null, p1 = null, p2 = null, bestScore = 1e18;
+      for (let i = 0; i < 3; i++) {
+        const o = pts[i], u = pts[(i + 1) % 3], v = pts[(i + 2) % 3];
+        const d1 = Math.hypot(u.x - o.x, u.y - o.y), d2 = Math.hypot(v.x - o.x, v.y - o.y);
+        const score = Math.abs(d1 - d2);
+        if (score < bestScore) { bestScore = score; corner = o; p1 = u; p2 = v; }
+      }
+      const cross = (p1.x - corner.x) * (p2.y - corner.y) - (p1.y - corner.y) * (p2.x - corner.x);
+      const tr = cross > 0 ? p1 : p2;   // superior derecha
+      const bl = cross > 0 ? p2 : p1;   // inferior izquierda
+      const mod = (corner.mod + tr.mod + bl.mod) / 3;
+      const dist = (Math.hypot(tr.x - corner.x, tr.y - corner.y) + Math.hypot(bl.x - corner.x, bl.y - corner.y)) / 2;
+      let dim = Math.round(dist / mod) + 7;
+      dim = Math.max(21, Math.min(41, dim));
+      dim = 21 + Math.round((dim - 21) / 4) * 4;
+      const version = (dim - 17) / 4;
+      if (!BLOCKS[version]) return null;
+      // Transformación perspectiva con 4 esquinas estimadas
+      const br = { x: tr.x + (bl.x - corner.x), y: tr.y + (bl.y - corner.y) };
+      const src = [
+        { x: 3.5, y: 3.5, X: corner.x, Y: corner.y },
+        { x: dim - 3.5, y: 3.5, X: tr.x, Y: tr.y },
+        { x: dim - 3.5, y: dim - 3.5, X: br.x, Y: br.y },
+        { x: 3.5, y: dim - 3.5, X: bl.x, Y: bl.y }
+      ];
+      // Resolver homografía 8x8
+      const A = [], Bv = [];
+      for (const s of src) {
+        A.push([s.x, s.y, 1, 0, 0, 0, -s.x * s.X, -s.y * s.X]); Bv.push(s.X);
+        A.push([0, 0, 0, s.x, s.y, 1, -s.x * s.Y, -s.y * s.Y]); Bv.push(s.Y);
+      }
+      for (let i = 0; i < 8; i++) {
+        let piv = i;
+        for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[piv][i])) piv = r;
+        [A[i], A[piv]] = [A[piv], A[i]]; [Bv[i], Bv[piv]] = [Bv[piv], Bv[i]];
+        if (Math.abs(A[i][i]) < 1e-9) return null;
+        for (let r = 0; r < 8; r++) {
+          if (r === i) continue;
+          const f = A[r][i] / A[i][i];
+          for (let cc = i; cc < 8; cc++) A[r][cc] -= f * A[i][cc];
+          Bv[r] -= f * Bv[i];
+        }
+      }
+      const Hm = Bv.map((v, i) => v / A[i][i]);
+      const grid = [];
+      for (let y = 0; y < dim; y++) {
+        grid.push([]);
+        for (let xx = 0; xx < dim; xx++) {
+          const px = xx + 0.5, py = y + 0.5;
+          const den = Hm[6] * px + Hm[7] * py + 1;
+          const X = Math.round((Hm[0] * px + Hm[1] * py + Hm[2]) / den);
+          const Y = Math.round((Hm[3] * px + Hm[4] * py + Hm[5]) / den);
+          grid[y].push(X >= 0 && X < w && Y >= 0 && Y < h ? bin[Y * w + X] : 0);
+        }
+      }
+      return decodeGrid(grid, dim, version);
+    } catch (e) { return null; }
+  }
+  function decodeGrid(g, dim, version) {
+    // Información de formato (primera copia)
+    let fmt = 0;
+    const pos1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+    pos1.forEach(([r, c], i) => { if (g[r][c]) fmt |= (1 << i); });
+    fmt ^= 0x5412;
+    const data5 = fmt >> 10;
+    const ecBits = data5 >> 3, mask = data5 & 7;
+    if (ecBits !== 0) return null; // solo nivel M (00), el que genera la app
+    const reserved = (r, c) => {
+      if (r < 9 && c < 9) return true;
+      if (r < 9 && c >= dim - 8) return true;
+      if (r >= dim - 8 && c < 9) return true;
+      if (r === 6 || c === 6) return true;
+      const al = ALIGN[version];
+      if (al && Math.abs(r - al) <= 2 && Math.abs(c - al) <= 2) return true;
+      return false;
+    };
+    const maskFn = [
+      (r, c) => (r + c) % 2 === 0, (r) => r % 2 === 0, (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0, (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+      (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+    ][mask];
+    const bits = [];
+    let upward = true;
+    for (let col = dim - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < dim; i++) {
+        const r = upward ? dim - 1 - i : i;
+        for (const c of [col, col - 1]) {
+          if (reserved(r, c)) continue;
+          let bit = g[r][c];
+          if (maskFn(r, c)) bit ^= 1;
+          bits.push(bit);
+        }
+      }
+      upward = !upward;
+    }
+    const [nsym, nblocks, dataTotal] = BLOCKS[version];
+    const totalCw = dataTotal + nsym * nblocks;
+    const codewords = [];
+    for (let i = 0; i < totalCw; i++) {
+      let byte = 0;
+      for (let j = 0; j < 8; j++) byte = (byte << 1) | (bits[i * 8 + j] || 0);
+      codewords.push(byte);
+    }
+    // Desentrelazar bloques (todos del mismo tamaño en M v1–v6)
+    const perBlock = dataTotal / nblocks;
+    const dataBytes = [];
+    for (let b = 0; b < nblocks; b++) {
+      const block = [];
+      for (let i = 0; i < perBlock; i++) block.push(codewords[i * nblocks + b]);
+      for (let i = 0; i < nsym; i++) block.push(codewords[dataTotal + i * nblocks + b]);
+      const fixed = rsCorrect(block, nsym);
+      if (!fixed) return null;
+      dataBytes.push(...fixed.slice(0, perBlock));
+    }
+    // Leer segmentos (modo byte)
+    let pos = 0;
+    const read = (n) => { let v = 0; for (let i = 0; i < n; i++) { const byte = dataBytes[Math.floor(pos / 8)] || 0; v = (v << 1) | ((byte >> (7 - pos % 8)) & 1); pos++; } return v; };
+    let out = '';
+    while (pos + 4 <= dataBytes.length * 8) {
+      const mode = read(4);
+      if (mode === 0) break;
+      if (mode !== 4) return null; // solo byte
+      const len = read(version >= 10 ? 16 : 8);
+      const bytes = [];
+      for (let i = 0; i < len; i++) bytes.push(read(8));
+      out += new TextDecoder().decode(new Uint8Array(bytes));
+    }
+    return out || null;
+  }
+  return { decode };
+})();
+
+/* ---------- Recibir relevo arreglado ---------- */
+const _enf2OpenReceive = enfOpenReceive;
+enfOpenReceive = function () {
+  ENF.scanParts = {};
+  openModal({
+    title: 'Recibir relevo por QR', sub: 'Escanea las partes o pega el texto',
+    html: `${axoBubble('La cámara solo se usa para leer los códigos del relevo de tu compañera. Nada se graba ni sale de este teléfono. Si no quieres dar permiso, pega el texto abajo.')}
+      <div class="btn-group" style="margin-top:12px">
+        <button type="button" class="btn primary" data-enf2="receive-camera">📷 Activar cámara</button>
+        <label class="btn soft" style="cursor:pointer">🖼️ Leer foto del código<input type="file" id="enf2QrPhoto" accept="image/*" style="display:none"></label>
+      </div>
+      <video id="enfScanVideo" playsinline muted style="width:100%;border-radius:14px;margin-top:12px;background:#000;aspect-ratio:4/3;object-fit:cover;display:none"></video>
+      <canvas id="enf2ScanCanvas" style="display:none"></canvas>
+      <div class="hint" id="enfScanStatus" style="margin-top:8px">Toca “Activar cámara” y concede el permiso cuando Android lo pida.</div>
+      <form data-form="enf-receive" style="margin-top:12px">
+        <div class="field"><label>O pega aquí el texto del relevo</label><textarea name="payload" rows="4" placeholder="ENF1|… (una o varias partes, una por línea)"></textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn soft" data-action="modal-close">Cancelar</button>
+          <button type="submit" class="btn primary">Importar relevo</button>
+        </div>
+      </form>`
+  });
+  const photo = $('#enf2QrPhoto');
+  if (photo) photo.addEventListener('change', () => {
+    const file = photo.files && photo.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const canvas = $('#enf2ScanCanvas');
+      const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const text = ENF2_QR.decode(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      const status = $('#enfScanStatus');
+      if (text && enfCollectPart(text)) return;
+      if (status) status.textContent = 'No pude leer el código en esa foto. Acércate, con buena luz y de frente, o pega el texto.';
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+};
+async function enf2StartScan() {
+  const status = $('#enfScanStatus');
+  const video = $('#enfScanVideo');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (status) status.textContent = 'Este dispositivo no permite abrir la cámara desde la app. Usa “Leer foto del código” o pega el texto.';
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    ENF.scanStream = stream;
+    if (!video) { enfStopScan(); return; }
+    video.style.display = 'block';
+    video.srcObject = stream;
+    await video.play();
+    if (status) status.textContent = 'Buscando códigos… mantén el teléfono firme y de frente.';
+    const hasDetector = 'BarcodeDetector' in window;
+    const detector = hasDetector ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null;
+    const canvas = $('#enf2ScanCanvas');
+    ENF.scanTimer = setInterval(async () => {
+      try {
+        if (detector) {
+          const codes = await detector.detect(video);
+          for (const code of codes) if (enfCollectPart(code.rawValue || '')) return;
+        } else if (video.videoWidth) {
+          const scale = Math.min(1, 720 / video.videoWidth);
+          canvas.width = Math.round(video.videoWidth * scale);
+          canvas.height = Math.round(video.videoHeight * scale);
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const text = ENF2_QR.decode(ctx.getImageData(0, 0, canvas.width, canvas.height));
+          if (text) enfCollectPart(text);
+        }
+      } catch (e) { /* sigue intentando */ }
+    }, 400);
+  } catch (e) {
+    if (status) status.textContent = e && e.name === 'NotAllowedError'
+      ? 'Permiso de cámara denegado. Actívalo en Ajustes del teléfono → Apps → Enfermia → Permisos, o pega el texto del relevo abajo.'
+      : 'No se pudo abrir la cámara. Usa “Leer foto del código” o pega el texto del relevo abajo.';
+  }
+}
+
+/* ---------- Manos libres arreglado: botón, permiso y voz ---------- */
+function enf2NativeSpeech() {
+  try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.EnfermiaSpeech) || null; } catch (e) { return null; }
+}
+const _enf2VoiceCommand = enfVoiceCommand;
+enfVoiceCommand = function () {
+  openModal({
+    title: 'Manos libres por voz', sub: 'Primero toca el micrófono',
+    html: `${axoBubble('Toca el botón grande del micrófono y concede el permiso. Solo escucho tu comando en ese momento; nada se guarda ni sale de la app, salvo que el reconocimiento de Android use su servicio de voz.')}
+      <div style="text-align:center;margin:18px 0 8px">
+        <button type="button" class="mic-big" id="enf2MicBtn" data-enf2="mic-start" aria-label="Activar micrófono">🎙️</button>
+        <div class="small muted" id="enfVoiceStatus" style="margin-top:12px">Toca el micrófono para hablar.</div>
+      </div>
+      <div class="hint">Comandos: “aplicar [medicamento] cama [número]”, “podcast de relevo”, “código de paro”, “infusiones”, “frecuencia respiratoria”.</div>
+      <div class="form-actions"><button type="button" class="btn soft" data-action="modal-close">Cancelar</button></div>`
+  });
+};
+async function enf2MicStart() {
+  const status = $('#enfVoiceStatus');
+  const btn = $('#enf2MicBtn');
+  const setStatus = (t) => { if (status) status.textContent = t; };
+  const native = enf2NativeSpeech();
+  if (native) {
+    try {
+      setStatus('Pidiendo permiso de micrófono…');
+      if (native.requestPermission) {
+        const perm = await native.requestPermission();
+        if (perm && perm.granted === false) {
+          setStatus('Permiso de micrófono denegado. Actívalo en Ajustes del teléfono → Apps → Enfermia → Permisos.');
+          return;
+        }
+      }
+      if (btn) btn.classList.add('listening');
+      setStatus('Escuchando… di tu comando.');
+      const res = await native.start({ lang: 'es-MX' });
+      if (btn) btn.classList.remove('listening');
+      const said = (res && res.text) || '';
+      if (!said) { setStatus('No te escuché. Toca el micrófono otra vez, cerca de tu boca.'); return; }
+      setStatus('Escuché: “' + said + '”');
+      setTimeout(() => enf2HandleVoice(said), 450);
+    } catch (e) {
+      if (btn) btn.classList.remove('listening');
+      setStatus('No se pudo escuchar: ' + ((e && e.message) || 'revisa el permiso de micrófono') + '. Toca el micrófono para reintentar.');
+    }
+    return;
+  }
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Rec) {
+    setStatus('Este dispositivo no trae reconocimiento de voz en la app. Actualiza el APK o usa los botones grandes del modo guantes.');
+    return;
+  }
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      setStatus('Pidiendo permiso de micrófono…');
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((t) => t.stop());
+    }
+  } catch (e) {
+    setStatus('Permiso de micrófono denegado. Actívalo en los ajustes del navegador o del teléfono y vuelve a tocar el micrófono.');
+    return;
+  }
+  try {
+    const rec = new Rec();
+    ENF.recog = rec;
+    rec.lang = 'es-MX'; rec.interimResults = false; rec.maxAlternatives = 1;
+    if (btn) btn.classList.add('listening');
+    setStatus('Escuchando… di tu comando.');
+    rec.onresult = (ev) => {
+      const said = ev.results[0][0].transcript || '';
+      setStatus('Escuché: “' + said + '”');
+      setTimeout(() => enf2HandleVoice(said), 450);
+    };
+    rec.onerror = () => { if (btn) btn.classList.remove('listening'); setStatus('No te escuché bien. Toca el micrófono otra vez, cerca de tu boca.'); };
+    rec.onend = () => { if (btn) btn.classList.remove('listening'); };
+    rec.start();
+  } catch (e) {
+    if (btn) btn.classList.remove('listening');
+    setStatus('No se pudo iniciar el micrófono. Revisa el permiso y reintenta.');
+  }
+}
+function enf2HandleVoice(saidRaw) {
+  const said = normText(saidRaw);
+  if (/frecuencia respiratoria|respiraciones/.test(said)) { closeModal(); enf2OpenCounter('fr'); return; }
+  if (/pulso|latidos/.test(said)) { closeModal(); enf2OpenCounter('fc'); return; }
+  enfHandleVoice(saidRaw);
+}
+
+/* ---------- Tutorial: cámara y micrófono ---------- */
+if (Array.isArray(ONB_STEPS) && !ONB_STEPS.includes('t-camera')) {
+  const doneIdx = ONB_STEPS.indexOf('done');
+  ONB_STEPS.splice(doneIdx < 0 ? ONB_STEPS.length : doneIdx, 0, 't-camera', 't-mic');
+}
+const _enf2OnbSlide = onbSlideHTML;
+onbSlideHTML = function (key) {
+  if (key === 't-camera' || key === 't-mic') {
+    const isCam = key === 't-camera';
+    return `
+    <div class="onb-hero">
+      <p class="onb-kicker">Tutorial · Permisos</p>
+      <h1 class="onb-title">${isCam ? '📷 La cámara es para el relevo por QR' : '🎙️ El micrófono es para manos libres'}</h1>
+      <p class="onb-sub">${isCam
+        ? 'Enfermia usa la cámara solo cuando tocas “Recibir relevo”, para leer los códigos QR de tu compañera y pasar los pacientes entre teléfonos sin internet. No graba video ni fotos, y nada sale de tu teléfono. Si no quieres dar el permiso, puedes pegar el texto del relevo.'
+        : 'Enfermia usa el micrófono solo cuando tocas el botón grande de manos libres, para escuchar tu comando, por ejemplo “aplicar paracetamol cama 3”. Nada se guarda en la app. Si no quieres dar el permiso, todo sigue funcionando con botones.'}</p>
+    </div>
+    <div style="text-align:center;margin-top:14px">
+      <button type="button" class="btn primary" data-enf2-perm="${isCam ? 'camera' : 'mic'}" style="min-height:54px;padding:12px 22px">
+        ${isCam ? '📷 Conceder permiso de cámara' : '🎙️ Conceder permiso de micrófono'}</button>
+      <div class="hint" id="enf2PermStatus" style="margin-top:10px">Puedes concederlo ahora o después, cuando uses la función.</div>
+    </div>`;
+  }
+  return _enf2OnbSlide(key);
+};
+async function enf2RequestPerm(kind) {
+  const status = $('#enf2PermStatus');
+  const setStatus = (t) => { if (status) status.textContent = t; };
+  try {
+    if (kind === 'mic') {
+      const native = enf2NativeSpeech();
+      if (native && native.requestPermission) {
+        const perm = await native.requestPermission();
+        setStatus(perm && perm.granted === false ? 'Permiso denegado. Puedes activarlo luego en Ajustes del teléfono.' : '¡Permiso de micrófono concedido! 🎙️');
+        return;
+      }
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus('Este dispositivo pedirá el permiso cuando uses la función por primera vez.');
+      return;
+    }
+    const stream = await navigator.mediaDevices.getUserMedia(kind === 'camera' ? { video: { facingMode: 'environment' } } : { audio: true });
+    stream.getTracks().forEach((t) => t.stop());
+    setStatus(kind === 'camera' ? '¡Permiso de cámara concedido! 📷' : '¡Permiso de micrófono concedido! 🎙️');
+  } catch (e) {
+    setStatus('Permiso denegado por ahora. No pasa nada: puedes activarlo luego en Ajustes del teléfono → Apps → Enfermia → Permisos.');
+  }
+}
+
+/* ---------- Herramientas nuevas en la vista ---------- */
+const _enf2ViewTools = viewTools;
+viewTools = function () {
+  let html = _enf2ViewTools();
+  const extra = `
+    <button type="button" class="tool-btn" data-enf2="open-fr"><span class="t-ico">🫁</span>Frecuencia Respiratoria</button>
+    <button type="button" class="tool-btn" data-enf2="open-fc"><span class="t-ico">💓</span>Contador de pulso</button>
+    <button type="button" class="tool-btn" data-enf2="open-goteo"><span class="t-ico">💧</span>Goteo en vivo</button>
+    <button type="button" class="tool-btn" data-enf2="open-pain"><span class="t-ico">😣</span>Dolor caritas / FLACC</button>
+    <button type="button" class="tool-btn" data-enf2="open-avpu"><span class="t-ico">👁️</span>AVPU + pupilas</button>
+    <button type="button" class="tool-btn" data-enf2="open-round"><span class="t-ico">🚶</span>Ronda rápida</button>
+    <button type="button" class="tool-btn" data-enf2="open-balance"><span class="t-ico">🥛</span>Balance de un toque</button>
+    <button type="button" class="tool-btn" data-enf2="open-position"><span class="t-ico">🛏️</span>Cambio de posición</button>
+    <button type="button" class="tool-btn" data-enf2="open-trend"><span class="t-ico">📈</span>Axo tendencia</button>
+    <button type="button" class="tool-btn" data-enf2="open-chrono"><span class="t-ico">⏱️</span>Cronómetro de evento</button>
+    <button type="button" class="tool-btn" data-enf2="open-checklist"><span class="t-ico">✅</span>Checklist</button>`;
+  html = html.replace('<button type="button" class="tool-btn" data-action="enf-audit">', extra + '<button type="button" class="tool-btn" data-action="enf-audit">');
+  return html;
+};
+
+/* ---------- Avisos periódicos: medicamentos y posición ---------- */
+function enf2PeriodicCheck() {
+  if (!state) return;
+  enf2Ensure();
+  const now = Date.now();
+  for (const t of state.tasks) {
+    if (t.status !== 'pending' || t.prn || !t.scheduledAt) continue;
+    const due = toMs(t.scheduledAt);
+    const mins = Math.round((due - now) / 60000);
+    const key = t.id + ':' + t.scheduledAt;
+    if (mins <= 5 && mins >= -30 && !ENF2.medAlerted.has(key)) {
+      ENF2.medAlerted.add(key);
+      const p = patById(t.patientId);
+      enf2Vibrate([90, 50, 90]);
+      toast(`💊 ${mins < 0 ? 'Vencida hace ' + Math.abs(mins) + ' min' : mins === 0 ? 'Es hora' : 'En ' + mins + ' min'}: ${t.name}${p ? ' · cama ' + (p.bed || '—') : ''}.`, mins < 0 ? 'danger' : 'warn', 7000);
+    }
+  }
+  for (const pos of state.positions) {
+    if (pos.done || !pos.nextAt) continue;
+    if (toMs(pos.nextAt) <= now) {
+      pos.done = true;
+      const p = patById(pos.patientId);
+      enf2Vibrate([120, 60, 120]);
+      toast(`🛏️ Cambio de posición${p ? ' de cama ' + (p.bed || '—') + ' (' + p.name + ')' : ''}: ya pasaron 2 horas. Revisa la piel.`, 'warn', 8000);
+      saveState();
+    }
+  }
+}
+setInterval(enf2PeriodicCheck, 60000);
+setTimeout(enf2PeriodicCheck, 4000);
+
+/* ---------- Delegación de clics del módulo v2 ---------- */
+document.addEventListener('click', (ev) => {
+  const permBtn = ev.target.closest('[data-enf2-perm]');
+  if (permBtn) { enf2RequestPerm(permBtn.dataset.enf2Perm); return; }
+  const secBtn = ev.target.closest('[data-enf2-seconds]');
+  if (secBtn) {
+    const v = secBtn.dataset.enf2Seconds;
+    const wrap = $('#enf2CustomWrap');
+    if (v === 'custom') {
+      document.querySelectorAll('#enf2Times button').forEach((b) => b.classList.toggle('active', b === secBtn));
+      if (wrap) wrap.style.display = 'block';
+      const inp = $('#enf2CustomMin'); if (inp) inp.focus();
+    } else {
+      if (wrap) wrap.style.display = 'none';
+      enf2CounterSetSeconds(Number(v));
+    }
+    return;
+  }
+  const factorBtn = ev.target.closest('[data-enf2-factor]');
+  if (factorBtn && ENF2.counter) {
+    ENF2.counter.factor = Number(factorBtn.dataset.enf2Factor);
+    document.querySelectorAll('#enf2Factor button').forEach((b) => b.classList.toggle('active', b === factorBtn));
+    return;
+  }
+  const faceBtn = ev.target.closest('[data-enf2-face]');
+  if (faceBtn && ENF2.pain) {
+    ENF2.pain.face = Number(faceBtn.dataset.enf2Face);
+    document.querySelectorAll('.face-btn').forEach((b) => b.classList.toggle('active', b === faceBtn));
+    const lbl = $('#enf2FaceLabel');
+    if (lbl) lbl.textContent = 'Dolor elegido: ' + ENF2.pain.face + ' de 10.';
+    enf2Vibrate(30);
+    return;
+  }
+  const flaccBtn = ev.target.closest('[data-enf2-flacc]');
+  if (flaccBtn && ENF2.pain) {
+    const [i, v] = flaccBtn.dataset.enf2Flacc.split(':').map(Number);
+    ENF2.pain.flacc[i] = v;
+    flaccBtn.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === flaccBtn));
+    const total = enf2FlaccScore();
+    const el = $('#enf2FlaccTotal'), interp = $('#enf2FlaccInterp');
+    if (el) el.textContent = total == null ? '—' : total;
+    if (interp) interp.textContent = total == null ? 'Completa los 5 renglones.'
+      : total === 0 ? 'Sin dolor observado.' : total <= 3 ? 'Dolor leve.' : total <= 6 ? 'Dolor moderado.' : 'Dolor intenso: valora y avisa.';
+    return;
+  }
+  const avpuBtn = ev.target.closest('[data-enf2-avpu]');
+  if (avpuBtn && ENF2.avpu) {
+    ENF2.avpu.level = avpuBtn.dataset.enf2Avpu;
+    document.querySelectorAll('[data-enf2-avpu]').forEach((b) => b.classList.toggle('active', b === avpuBtn));
+    const hint = $('#enf2AvpuHint');
+    if (hint) hint.textContent = (ENF2.avpu.level === 'P' || ENF2.avpu.level === 'U')
+      ? '⚠️ Nivel ' + ENF2.avpu.level + ': avisa de inmediato y valora vía aérea.'
+      : 'Nivel ' + ENF2.avpu.level + ' registrado. Elige pupilas y guarda.';
+    if (ENF2.avpu.level === 'P' || ENF2.avpu.level === 'U') enf2Vibrate([120, 60, 120]);
+    return;
+  }
+  const pupBtn = ev.target.closest('[data-enf2-pupils]');
+  if (pupBtn && ENF2.avpu) {
+    ENF2.avpu.pupils = pupBtn.dataset.enf2Pupils;
+    document.querySelectorAll('[data-enf2-pupils]').forEach((b) => b.classList.toggle('active', b === pupBtn));
+    return;
+  }
+  const reactBtn = ev.target.closest('[data-enf2-react]');
+  if (reactBtn && ENF2.avpu) {
+    ENF2.avpu.react = reactBtn.dataset.enf2React;
+    document.querySelectorAll('[data-enf2-react]').forEach((b) => b.classList.toggle('active', b === reactBtn));
+    return;
+  }
+  const roundBtn = ev.target.closest('[data-enf2-round]');
+  if (roundBtn && ENF2.round) {
+    ENF2.round.marks[ENF2.round.ids[ENF2.round.idx]] = roundBtn.dataset.enf2Round;
+    enf2Vibrate(40);
+    ENF2.round.idx++;
+    enf2RoundRender();
+    return;
+  }
+  const balBtn = ev.target.closest('[data-enf2-balance]');
+  if (balBtn) {
+    const [type, cat, , ml] = ENF2_BALANCE[Number(balBtn.dataset.enf2Balance)];
+    enf2BalanceAdd(type, cat, ml);
+    return;
+  }
+  const skinBtn = ev.target.closest('[data-enf2-skin]');
+  if (skinBtn) {
+    ENF2.skin = skinBtn.dataset.enf2Skin;
+    document.querySelectorAll('#enf2Skin button').forEach((b) => b.classList.toggle('active', b === skinBtn));
+    return;
+  }
+  const posBtn = ev.target.closest('[data-enf2-pos]');
+  if (posBtn) {
+    const pid = ($('#enf2PosPatient') || {}).value || '';
+    if (!pid || !patById(pid)) { toast('Elige primero el paciente.', 'warn'); return; }
+    const side = posBtn.dataset.enf2Pos;
+    const nextAt = iso(Date.now() + 2 * 60 * 60 * 1000);
+    state.positions.push({ id: uid('pos'), patientId: pid, side, skin: ENF2.skin || 'Íntegra', at: iso(), nextAt, done: false });
+    saveState();
+    enfAudit('posicion', `Cambio de posición a ${side}, piel ${ENF2.skin || 'Íntegra'}. Próximo en 2 horas.`, pid);
+    enf2Vibrate(60);
+    const st = $('#enf2PosStatus');
+    if (st) st.textContent = `Registrado: ${side}, piel ${ENF2.skin || 'Íntegra'}. Te aviso en 2 horas si la app sigue abierta.`;
+    toast('Cambio de posición registrado.', 'ok');
+    return;
+  }
+  const kindBtn = ev.target.closest('[data-enf2-chrono-kind]');
+  if (kindBtn && ENF2.chrono) {
+    ENF2.chrono.kind = kindBtn.dataset.enf2ChronoKind;
+    document.querySelectorAll('#enf2ChronoKind button').forEach((b) => b.classList.toggle('active', b === kindBtn));
+    return;
+  }
+  const checkKind = ev.target.closest('[data-enf2-check-kind]');
+  if (checkKind && ENF2.check) {
+    ENF2.checkPatient = ($('#enf2CheckPatient') || {}).value || '';
+    ENF2.check = { kind: checkKind.dataset.enf2CheckKind, done: {} };
+    enf2ChecklistRender();
+    return;
+  }
+  const checkItem = ev.target.closest('[data-enf2-check-item]');
+  if (checkItem && ENF2.check) {
+    ENF2.checkPatient = ($('#enf2CheckPatient') || {}).value || '';
+    const i = Number(checkItem.dataset.enf2CheckItem);
+    ENF2.check.done[i] = !ENF2.check.done[i];
+    enf2Vibrate(30);
+    enf2ChecklistRender();
+    return;
+  }
+  const btn = ev.target.closest('[data-enf2]');
+  if (!btn) return;
+  const action = btn.dataset.enf2;
+  if (action === 'open-fr') enf2OpenCounter('fr');
+  else if (action === 'open-fc') enf2OpenCounter('fc');
+  else if (action === 'open-goteo') enf2OpenCounter('goteo');
+  else if (action === 'open-pain') enf2OpenPain();
+  else if (action === 'open-avpu') enf2OpenAvpu();
+  else if (action === 'open-round') enf2OpenRound();
+  else if (action === 'open-balance') enf2OpenBalance();
+  else if (action === 'open-position') enf2OpenPosition();
+  else if (action === 'open-trend') enf2OpenTrend();
+  else if (action === 'open-chrono') enf2OpenChrono();
+  else if (action === 'open-checklist') enf2OpenChecklist();
+  else if (action === 'receive-camera') enf2StartScan();
+  else if (action === 'mic-start') enf2MicStart();
+  else if (action === 'counter-reset') enf2CounterReset();
+  else if (action === 'counter-save') {
+    const c = ENF2.counter;
+    if (!c || c.perMin == null) return;
+    const pid = ($('#enf2Patient') || {}).value || '';
+    if (!pid) { toast('Elige el paciente para guardar el resultado.', 'warn'); return; }
+    const key = c.kind === 'fr' ? 'fr' : 'fc';
+    if (enf2SaveVital(pid, key, c.perMin)) {
+      toast(`Guardado en signos vitales: ${key === 'fr' ? 'FR' : 'FC'} ${c.perMin} por minuto.`, 'ok');
+      const trends = enf2TrendText(pid);
+      if (trends) setTimeout(() => toast('📈 Axo tendencia: ' + trends[0], 'warn', 7000), 600);
+      closeModal(); render(false);
+    }
+  }
+  else if (action === 'pain-save') {
+    const pid = ($('#enf2PainPatient') || {}).value || '';
+    if (!pid || !patById(pid)) { toast('Elige primero el paciente.', 'warn'); return; }
+    const flacc = enf2FlaccScore();
+    if (ENF2.pain.face == null && flacc == null) { toast('Elige una carita o completa el FLACC.', 'warn'); return; }
+    const score = ENF2.pain.face != null ? ENF2.pain.face : flacc;
+    state.assessments.push({ id: uid('as'), patientId: pid, at: iso(), type: 'eva', score, detail: { caritas: ENF2.pain.face, flacc } });
+    const v = { id: uid('vit'), patientId: pid, at: iso() };
+    for (const k of VITAL_KEYS) v[k] = null;
+    v.pain = score;
+    state.vitals.push(v);
+    saveState();
+    toast(`Dolor guardado: ${score} de 10${flacc != null ? ' (FLACC ' + flacc + ')' : ''}.`, 'ok');
+    closeModal(); render(false);
+  }
+  else if (action === 'avpu-save') {
+    const pid = ($('#enf2AvpuPatient') || {}).value || '';
+    if (!pid || !patById(pid)) { toast('Elige primero el paciente.', 'warn'); return; }
+    if (!ENF2.avpu.level) { toast('Elige el nivel AVPU.', 'warn'); return; }
+    const scoreMap = { A: 15, V: 13, P: 8, U: 3 };
+    state.assessments.push({ id: uid('as'), patientId: pid, at: iso(), type: 'avpu', score: scoreMap[ENF2.avpu.level],
+      detail: { avpu: ENF2.avpu.level, pupilas: ENF2.avpu.pupils || '', reaccion: ENF2.avpu.react || '' } });
+    saveState();
+    enfAudit('avpu', `AVPU ${ENF2.avpu.level}, pupilas ${ENF2.avpu.pupils || 'sin dato'}, reacción ${ENF2.avpu.react || 'sin dato'}.`, pid);
+    toast(`AVPU ${ENF2.avpu.level} guardado.`, ENF2.avpu.level === 'P' || ENF2.avpu.level === 'U' ? 'danger' : 'ok');
+    closeModal(); render(false);
+  }
+  else if (action === 'round-save') {
+    const r = ENF2.round;
+    const text = r.ids.map((id) => { const p = patById(id); return `Cama ${p ? p.bed || '—' : '—'} ${p ? p.name : ''}: ${r.marks[id] || 'sin marcar'}`; }).join('; ');
+    state.rounds.push({ id: uid('round'), at: iso(), marks: { ...r.marks } });
+    saveState();
+    enfAudit('ronda', 'Ronda rápida: ' + text);
+    toast('Ronda guardada en bitácora.', 'ok');
+    closeModal();
+  }
+  else if (action === 'balance-custom-in' || action === 'balance-custom-out') {
+    const amount = num(($('#enf2BalCustom') || {}).value, NaN);
+    if (!Number.isFinite(amount) || amount <= 0) { toast('Escribe la cantidad en ml.', 'warn'); return; }
+    enf2BalanceAdd(action.endsWith('-in') ? 'in' : 'out', action.endsWith('-in') ? 'Vía oral' : 'Diuresis', amount);
+  }
+  else if (action === 'chrono-toggle') {
+    const ch = ENF2.chrono;
+    if (!ch.running) {
+      ch.running = true; ch.startedAt = Date.now() - ch.elapsed;
+      btn.textContent = '⏸ Detener';
+      const hint = $('#enf2ChronoHint'); if (hint) hint.textContent = ch.kind + ' en curso…';
+      ch.timer = setInterval(() => {
+        ch.elapsed = Date.now() - ch.startedAt;
+        const el = $('#enf2ChronoTime'); if (el) el.textContent = enf2ChronoFmt(ch.elapsed);
+        if (ch.kind === 'Convulsión' && ch.elapsed >= 5 * 60 * 1000 && !ch.alerted5) {
+          ch.alerted5 = true; enf2Vibrate([150, 80, 150]); enf2Beep(660, 300);
+          const h2 = $('#enf2ChronoHint'); if (h2) h2.textContent = '⚠️ 5 minutos: avisa de inmediato y sigue el protocolo.';
+        }
+      }, 250);
+    } else {
+      ch.running = false; clearInterval(ch.timer);
+      btn.textContent = '▶ Continuar';
+      const save = $('#enf2ChronoSave'); if (save) save.disabled = false;
+      const hint = $('#enf2ChronoHint'); if (hint) hint.textContent = 'Duración: ' + enf2ChronoFmt(ch.elapsed) + '. Guarda el registro.';
+    }
+  }
+  else if (action === 'chrono-save') {
+    const ch = ENF2.chrono;
+    const pid = ($('#enf2ChronoPatient') || {}).value || '';
+    const dur = enf2ChronoFmt(ch.elapsed);
+    state.chronoLogs.push({ id: uid('chrono'), patientId: pid || null, kind: ch.kind, durationMs: ch.elapsed, at: iso() });
+    saveState();
+    enfAudit('cronometro', `${ch.kind} con duración ${dur}.`, pid || null);
+    toast(`Registro guardado: ${ch.kind} de ${dur}.`, 'ok');
+    closeModal();
+  }
+  else if (action === 'check-save') {
+    const c = ENF2.check;
+    const pid = ($('#enf2CheckPatient') || {}).value || '';
+    const items = ENF2_CHECKLISTS[c.kind];
+    const doneItems = items.filter((_, i) => c.done[i]);
+    state.checklists.push({ id: uid('check'), patientId: pid || null, kind: c.kind, done: doneItems, total: items.length, at: iso() });
+    saveState();
+    enfAudit('checklist', `Checklist de ${c.kind}: ${doneItems.length}/${items.length} pasos.`, pid || null);
+    toast(`Checklist de ${c.kind} guardado (${doneItems.length}/${items.length}).`, 'ok');
+    closeModal();
+  }
+});
+
+/* Detener contadores al cerrar el modal */
+const _enf2CloseModal = closeModal;
+closeModal = function () {
+  if (ENF2.counter && ENF2.counter.timer) clearInterval(ENF2.counter.timer);
+  if (ENF2.chrono && ENF2.chrono.timer) clearInterval(ENF2.chrono.timer);
+  _enf2CloseModal();
+};
+</script>
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
