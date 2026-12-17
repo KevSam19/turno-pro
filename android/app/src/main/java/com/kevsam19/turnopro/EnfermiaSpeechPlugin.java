@@ -149,7 +149,7 @@ public class EnfermiaSpeechPlugin extends Plugin {
             intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getContext().getPackageName());
 
             pendingCall = call;
-            saveCall(call);
+            bridge.saveCall(call);
             try {
                 recognizer.startListening(intent);
             } catch (Exception e) {
@@ -200,7 +200,7 @@ public class EnfermiaSpeechPlugin extends Plugin {
         pendingCall = null;
         destroyRecognizer();
         if (call != null) {
-            releaseCall(call);
+            bridge.releaseCall(call);
             call.resolve(ret);
         }
     }
@@ -210,7 +210,7 @@ public class EnfermiaSpeechPlugin extends Plugin {
         pendingCall = null;
         destroyRecognizer();
         if (call != null) {
-            releaseCall(call);
+            bridge.releaseCall(call);
             call.reject(message, code);
         }
     }
@@ -284,7 +284,7 @@ public class EnfermiaSpeechPlugin extends Plugin {
         pendingCall = null;
         destroyRecognizer();
         if (call != null) {
-            releaseCall(call);
+            bridge.releaseCall(call);
             call.reject("Se canceló la escucha.", "CANCELLED");
         }
         super.handleOnDestroy();
