@@ -2097,6 +2097,151 @@ function signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(Math.r
 function fmtMl(n) { return (Math.round(n * 10) / 10).toLocaleString('es-MX') + ' ml'; }
 
 /* ------------------------------ Avisos, sonido y vibración ------------------------------ */
+function axoSVG(size = 54, mood = 'ok') {
+  const uid = 'axo' + Math.random().toString(36).slice(2,7);
+  const eyes = {
+    ok: `
+      <g class="axo-eyes">
+        <ellipse cx="44" cy="56" rx="5.2" ry="5.8" fill="#263238"/>
+        <ellipse cx="76" cy="56" rx="5.2" ry="5.8" fill="#263238"/>
+        <circle cx="46" cy="54" r="1.8" fill="#fff"/><circle cx="78" cy="54" r="1.8" fill="#fff"/>
+        <circle cx="42.8" cy="58.2" r=".9" fill="#fff" opacity=".7"/><circle cx="74.8" cy="58.2" r=".9" fill="#fff" opacity=".7"/>
+      </g>
+      <path d="M50 71q10 9 20 0" stroke="#7a2f52" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+    alert: `
+      <g class="axo-eyes">
+        <circle cx="44" cy="56" r="5.4" fill="#263238"/><circle cx="76" cy="56" r="5.4" fill="#263238"/>
+        <circle cx="45.8" cy="54.2" r="1.7" fill="#fff"/><circle cx="77.8" cy="54.2" r="1.7" fill="#fff"/>
+        <path d="M36 47l10-3" stroke="#7a2f52" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M84 47l-10-3" stroke="#7a2f52" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="60" cy="74" rx="4.5" ry="3.5" fill="#7a2f52"/>`,
+    happy: `
+      <g class="axo-eyes">
+        <path d="M38 58q6-7 12 0" stroke="#263238" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M70 58q6-7 12 0" stroke="#263238" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M48 69q12 12 24 0" stroke="#7a2f52" stroke-width="3.2" fill="#ff8fb5" stroke-linecap="round"/>`,
+    sleep: `
+      <g class="axo-eyes">
+        <path d="M38 57q6 4 12 0" stroke="#263238" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M70 57q6 4 12 0" stroke="#263238" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M52 73q8 4 16 0" stroke="#7a2f52" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="84" y="38" font-size="14" fill="#7fb7ff" font-weight="700">z</text>
+      <text x="93" y="28" font-size="10" fill="#7fb7ff" font-weight="700">z</text>`,
+    think: `
+      <g class="axo-eyes">
+        <ellipse cx="42" cy="56" rx="5" ry="5.6" fill="#263238"/>
+        <ellipse cx="76" cy="56" rx="5" ry="5.6" fill="#263238"/>
+        <circle cx="44.2" cy="54.2" r="1.8" fill="#fff"/><circle cx="78.2" cy="54.2" r="1.8" fill="#fff"/>
+      </g>
+      <path d="M53 73q7 0 14 0" stroke="#7a2f52" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="90" cy="40" r="4" fill="#fff" stroke="#d7e3f0"/><circle cx="98" cy="32" r="2.8" fill="#fff" stroke="#d7e3f0"/>`
+  };
+  const face = eyes[mood] || eyes.ok;
+  const blushOpacity = mood === 'alert' ? '.55' : '.75';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Axo, el ajolote enfermero" class="axo-svg mood-${mood}">
+    <defs>
+      <radialGradient id="${uid}bg" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ffe3ef"/><stop offset="100%" stop-color="#f3a6c6"/>
+      </radialGradient>
+      <radialGradient id="${uid}belly" cx="40%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fff3f8"/><stop offset="100%" stop-color="#ffd6e6"/>
+      </radialGradient>
+      <filter id="${uid}glow" x="-10%" y="-10%" width="130%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#e87aa8" flood-opacity=".35"/>
+      </filter>
+    </defs>
+    <g filter="url(#${uid}glow)">
+      <g class="axo-gills">
+        <g stroke="#ef7fb0" stroke-width="6.5" stroke-linecap="round">
+          <path d="M28 44 12 34"/><path d="M26 58 8 58"/><path d="M28 72 13 82"/>
+          <path d="M92 44l16-10"/><path d="M94 58h18"/><path d="M92 72l15 10"/>
+        </g>
+        <g fill="#ffb4d1">
+          <circle cx="12" cy="34" r="3.2"/><circle cx="8" cy="58" r="3.2"/><circle cx="13" cy="82" r="3.2"/>
+          <circle cx="108" cy="34" r="3.2"/><circle cx="112" cy="58" r="3.2"/><circle cx="107" cy="82" r="3.2"/>
+        </g>
+      </g>
+      <ellipse cx="60" cy="64" rx="37" ry="33" fill="url(#${uid}bg)"/>
+      <ellipse cx="60" cy="74" rx="23" ry="17" fill="url(#${uid}belly)"/>
+      <circle cx="34" cy="68" r="6.2" fill="#ffb3cd" opacity="${blushOpacity}"/>
+      <circle cx="86" cy="68" r="6.2" fill="#ffb3cd" opacity="${blushOpacity}"/>
+      ${face}
+      <g class="axo-cap">
+        <path d="M36 40q24-20 48 0l-4 11q-20-10-40 0z" fill="#ffffff" stroke="#dbe6f2" stroke-width="1.5"/>
+        <path d="M36 40q24 8 48 0" fill="none" stroke="#dbe6f2" stroke-width="1.5"/>
+        <path d="M60 25v13M53.5 31.5h13" stroke="#e5484d" stroke-width="4.2" stroke-linecap="round"/>
+      </g>
+      <g class="axo-stetho">
+        <path d="M42 88c-6 8 2 20 18 20s24-12 18-20" stroke="#118a7e" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+        <circle cx="78" cy="90" r="5.8" fill="#1aa89a"/><circle cx="78" cy="90" r="3.5" fill="#bff7ee"/>
+        <circle cx="78" cy="90" r="1.6" fill="#1aa89a"/>
+      </g>
+    </g>
+  </svg>`;
+}
+function axoBubble(text, mood = 'ok') {
+  return `<div class="axo-bubble mood-${mood}" data-axo-mood="${mood}"><span class="axo-wrap">${axoSVG(56, mood)}</span><div class="axo-txt"><strong>Axo:</strong> ${esc(text)}</div></div>`;
+}
+
+/* ---------- Sonidos de Axo (WebAudio, sin archivos) ---------- */
+const AXO_SND = { ctx: null };
+function axoAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!AXO_SND.ctx) AXO_SND.ctx = new AC();
+    if (AXO_SND.ctx.state === 'suspended') AXO_SND.ctx.resume().catch(() => {});
+    return AXO_SND.ctx;
+  } catch (e) { return null; }
+}
+function axoSound(kind = 'tap') {
+  try {
+    if (state && state.settings && state.settings.sound === false && kind !== 'test') return;
+  } catch (e) {}
+  const ctx = axoAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime + 0.01;
+  const tone = (freq, start, dur, type='sine', vol=0.12, slide=null) => {
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, now + start);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + start + dur);
+    g.gain.setValueAtTime(0.0001, now + start);
+    g.gain.linearRampToValueAtTime(vol, now + start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now + start); o.stop(now + start + dur + 0.03);
+  };
+  const noise = (start, dur, vol=0.04) => {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i=0;i<data.length;i++) data[i] = (Math.random()*2-1) * (1 - i/data.length);
+    const src = ctx.createBufferSource(); const g = ctx.createGain();
+    src.buffer = buf; g.gain.setValueAtTime(vol, now+start); g.gain.exponentialRampToValueAtTime(0.0001, now+start+dur);
+    src.connect(g); g.connect(ctx.destination); src.start(now+start);
+  };
+  const seqs = {
+    tap: () => { tone(520,0,.06,'sine',.07,420); },
+    pop: () => { tone(420,0,.05,'sine',.06,760); tone(760,.04,.07,'sine',.05,520); },
+    ok: () => { tone(523,.0,.12,'sine',.11); tone(659,.1,.12,'sine',.11); tone(784,.2,.22,'sine',.12); },
+    success: () => { tone(660,.0,.1,'sine',.1); tone(880,.1,.12,'sine',.1); tone(1174,.22,.28,'sine',.1); },
+    alert: () => { tone(340,.0,.16,'triangle',.13,220); tone(300,.2,.22,'triangle',.12,180); },
+    warn: () => { tone(520,.0,.1,'triangle',.1); tone(420,.14,.18,'triangle',.1); },
+    notify: () => { tone(880,.0,.08,'sine',.09); tone(1174,.1,.16,'sine',.08); },
+    send: () => { tone(440,.0,.06,'sine',.07,660); noise(.02,.06,.025); },
+    toggle: () => { tone(600,.0,.05,'sine',.07,500); },
+    error: () => { tone(180,.0,.18,'sawtooth',.05,120); tone(140,.12,.2,'sawtooth',.04,100); },
+    bubble: () => { tone(300,.0,.08,'sine',.06,900); tone(500,.06,.1,'sine',.04,300); }
+  };
+  (seqs[kind] || seqs.tap)();
+}
+function axoHaptic(pattern = 12) {
+  try { if (navigator.vibrate && (!state || !state.settings || state.settings.vibrate !== false)) navigator.vibrate(pattern); } catch(e) {}
+}
+
+
 function toast(msg, type = '', ms = 3200) {
   const root = $('#toasts'); if (!root) return;
   const el = document.createElement('div');
@@ -4147,7 +4292,7 @@ function handleAction(action, el) {
       if (p) openPrint(patientPrintHTML(p, Date.now()));
       break;
     }
-        case 'test-alert':
+    case 'test-alert':
       ensureAudio(); playBeeps('test'); vibrate('test'); axoSound('success'); axoHaptic([30,40,30]);
       toast('Aviso de prueba. ' + (state.settings.sound ? 'Sonido activado.' : 'Sonido desactivado en ajustes.') + (state.settings.vibrate ? ' Vibración activada.' : ' Vibración desactivada.'), 'info', 4000);
       return;
@@ -4166,14 +4311,50 @@ function handleAction(action, el) {
         axoSound('ok');
       })();
       return;
+    case 'axo-greet': {
+      const msg = ['¡Hola! Soy Axo, tu ajolote asistente. 🫧','Listo para cuidar el turno contigo.','Hidratado, atento y sin olvidarme de ningún horario.','Tip: toca una tarjeta para ver detalles.'][Math.floor(Math.random()*4)];
+      toast(msg, 'info', 3200);
+      axoSound('hello'); axoHaptic([18,30,18]);
+      const logo = document.getElementById('axoLogo');
+      if (logo) { logo.classList.remove('celebrate'); void logo.offsetWidth; logo.classList.add('celebrate'); setTimeout(()=>logo.classList.remove('celebrate'), 700); }
+      return;
+    }
+  }
+}
+
+'use strict';
+
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+function refreshFluidCategory() {
+  const sel = $('#fluidType');
+  if (sel) updateFluidCategories(sel);
+}
+function updateFluidCategories(select) {
+  const form = select.closest('form');
+  if (!form) return;
   const cat = form.querySelector('[name="category"]');
   if (!cat) return;
   const list = select.value === 'out' ? OUT_CATEGORIES : IN_CATEGORIES;
   cat.innerHTML = list.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
 }
-
-'use strict';
-
 /* ------------------------------ Formularios y hojas modales ------------------------------ */
 function openPatientPicker() {
   const ps = sortPatients();
@@ -5127,149 +5308,6 @@ else init();
    ===================================================================== */
 const ENF = { qrTimer: null, qrFrames: [], qrIdx: 0, scanStream: null, scanTimer: null, scanParts: {}, code: null, sim: null, simTimer: null, infAlerted: new Set(), recog: null };
 
-function axoSVG(size = 54, mood = 'ok') {
-  const uid = 'axo' + Math.random().toString(36).slice(2,7);
-  const eyes = {
-    ok: `
-      <g class="axo-eyes">
-        <ellipse cx="44" cy="56" rx="5.2" ry="5.8" fill="#263238"/>
-        <ellipse cx="76" cy="56" rx="5.2" ry="5.8" fill="#263238"/>
-        <circle cx="46" cy="54" r="1.8" fill="#fff"/><circle cx="78" cy="54" r="1.8" fill="#fff"/>
-        <circle cx="42.8" cy="58.2" r=".9" fill="#fff" opacity=".7"/><circle cx="74.8" cy="58.2" r=".9" fill="#fff" opacity=".7"/>
-      </g>
-      <path d="M50 71q10 9 20 0" stroke="#7a2f52" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
-    alert: `
-      <g class="axo-eyes">
-        <circle cx="44" cy="56" r="5.4" fill="#263238"/><circle cx="76" cy="56" r="5.4" fill="#263238"/>
-        <circle cx="45.8" cy="54.2" r="1.7" fill="#fff"/><circle cx="77.8" cy="54.2" r="1.7" fill="#fff"/>
-        <path d="M36 47l10-3" stroke="#7a2f52" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M84 47l-10-3" stroke="#7a2f52" stroke-width="2.2" stroke-linecap="round"/>
-      </g>
-      <ellipse cx="60" cy="74" rx="4.5" ry="3.5" fill="#7a2f52"/>`,
-    happy: `
-      <g class="axo-eyes">
-        <path d="M38 58q6-7 12 0" stroke="#263238" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        <path d="M70 58q6-7 12 0" stroke="#263238" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      </g>
-      <path d="M48 69q12 12 24 0" stroke="#7a2f52" stroke-width="3.2" fill="#ff8fb5" stroke-linecap="round"/>`,
-    sleep: `
-      <g class="axo-eyes">
-        <path d="M38 57q6 4 12 0" stroke="#263238" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M70 57q6 4 12 0" stroke="#263238" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </g>
-      <path d="M52 73q8 4 16 0" stroke="#7a2f52" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <text x="84" y="38" font-size="14" fill="#7fb7ff" font-weight="700">z</text>
-      <text x="93" y="28" font-size="10" fill="#7fb7ff" font-weight="700">z</text>`,
-    think: `
-      <g class="axo-eyes">
-        <ellipse cx="42" cy="56" rx="5" ry="5.6" fill="#263238"/>
-        <ellipse cx="76" cy="56" rx="5" ry="5.6" fill="#263238"/>
-        <circle cx="44.2" cy="54.2" r="1.8" fill="#fff"/><circle cx="78.2" cy="54.2" r="1.8" fill="#fff"/>
-      </g>
-      <path d="M53 73q7 0 14 0" stroke="#7a2f52" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="90" cy="40" r="4" fill="#fff" stroke="#d7e3f0"/><circle cx="98" cy="32" r="2.8" fill="#fff" stroke="#d7e3f0"/>`
-  };
-  const face = eyes[mood] || eyes.ok;
-  const blushOpacity = mood === 'alert' ? '.55' : '.75';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Axo, el ajolote enfermero" class="axo-svg mood-${mood}">
-    <defs>
-      <radialGradient id="${uid}bg" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#ffe3ef"/><stop offset="100%" stop-color="#f3a6c6"/>
-      </radialGradient>
-      <radialGradient id="${uid}belly" cx="40%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#fff3f8"/><stop offset="100%" stop-color="#ffd6e6"/>
-      </radialGradient>
-      <filter id="${uid}glow" x="-10%" y="-10%" width="130%" height="140%">
-        <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#e87aa8" flood-opacity=".35"/>
-      </filter>
-    </defs>
-    <g filter="url(#${uid}glow)">
-      <g class="axo-gills">
-        <g stroke="#ef7fb0" stroke-width="6.5" stroke-linecap="round">
-          <path d="M28 44 12 34"/><path d="M26 58 8 58"/><path d="M28 72 13 82"/>
-          <path d="M92 44l16-10"/><path d="M94 58h18"/><path d="M92 72l15 10"/>
-        </g>
-        <g fill="#ffb4d1">
-          <circle cx="12" cy="34" r="3.2"/><circle cx="8" cy="58" r="3.2"/><circle cx="13" cy="82" r="3.2"/>
-          <circle cx="108" cy="34" r="3.2"/><circle cx="112" cy="58" r="3.2"/><circle cx="107" cy="82" r="3.2"/>
-        </g>
-      </g>
-      <ellipse cx="60" cy="64" rx="37" ry="33" fill="url(#${uid}bg)"/>
-      <ellipse cx="60" cy="74" rx="23" ry="17" fill="url(#${uid}belly)"/>
-      <circle cx="34" cy="68" r="6.2" fill="#ffb3cd" opacity="${blushOpacity}"/>
-      <circle cx="86" cy="68" r="6.2" fill="#ffb3cd" opacity="${blushOpacity}"/>
-      ${face}
-      <g class="axo-cap">
-        <path d="M36 40q24-20 48 0l-4 11q-20-10-40 0z" fill="#ffffff" stroke="#dbe6f2" stroke-width="1.5"/>
-        <path d="M36 40q24 8 48 0" fill="none" stroke="#dbe6f2" stroke-width="1.5"/>
-        <path d="M60 25v13M53.5 31.5h13" stroke="#e5484d" stroke-width="4.2" stroke-linecap="round"/>
-      </g>
-      <g class="axo-stetho">
-        <path d="M42 88c-6 8 2 20 18 20s24-12 18-20" stroke="#118a7e" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-        <circle cx="78" cy="90" r="5.8" fill="#1aa89a"/><circle cx="78" cy="90" r="3.5" fill="#bff7ee"/>
-        <circle cx="78" cy="90" r="1.6" fill="#1aa89a"/>
-      </g>
-    </g>
-  </svg>`;
-}
-function axoBubble(text, mood = 'ok') {
-  return `<div class="axo-bubble mood-${mood}" data-axo-mood="${mood}"><span class="axo-wrap">${axoSVG(56, mood)}</span><div class="axo-txt"><strong>Axo:</strong> ${esc(text)}</div></div>`;
-}
-
-/* ---------- Sonidos de Axo (WebAudio, sin archivos) ---------- */
-const AXO_SND = { ctx: null };
-function axoAudio() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!AXO_SND.ctx) AXO_SND.ctx = new AC();
-    if (AXO_SND.ctx.state === 'suspended') AXO_SND.ctx.resume().catch(() => {});
-    return AXO_SND.ctx;
-  } catch (e) { return null; }
-}
-function axoSound(kind = 'tap') {
-  try {
-    if (state && state.settings && state.settings.sound === false && kind !== 'test') return;
-  } catch (e) {}
-  const ctx = axoAudio();
-  if (!ctx) return;
-  const now = ctx.currentTime + 0.01;
-  const tone = (freq, start, dur, type='sine', vol=0.12, slide=null) => {
-    const o = ctx.createOscillator(); const g = ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, now + start);
-    if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + start + dur);
-    g.gain.setValueAtTime(0.0001, now + start);
-    g.gain.linearRampToValueAtTime(vol, now + start + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(now + start); o.stop(now + start + dur + 0.03);
-  };
-  const noise = (start, dur, vol=0.04) => {
-    const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i=0;i<data.length;i++) data[i] = (Math.random()*2-1) * (1 - i/data.length);
-    const src = ctx.createBufferSource(); const g = ctx.createGain();
-    src.buffer = buf; g.gain.setValueAtTime(vol, now+start); g.gain.exponentialRampToValueAtTime(0.0001, now+start+dur);
-    src.connect(g); g.connect(ctx.destination); src.start(now+start);
-  };
-  const seqs = {
-    tap: () => { tone(520,0,.06,'sine',.07,420); },
-    pop: () => { tone(420,0,.05,'sine',.06,760); tone(760,.04,.07,'sine',.05,520); },
-    ok: () => { tone(523,.0,.12,'sine',.11); tone(659,.1,.12,'sine',.11); tone(784,.2,.22,'sine',.12); },
-    success: () => { tone(660,.0,.1,'sine',.1); tone(880,.1,.12,'sine',.1); tone(1174,.22,.28,'sine',.1); },
-    alert: () => { tone(340,.0,.16,'triangle',.13,220); tone(300,.2,.22,'triangle',.12,180); },
-    warn: () => { tone(520,.0,.1,'triangle',.1); tone(420,.14,.18,'triangle',.1); },
-    notify: () => { tone(880,.0,.08,'sine',.09); tone(1174,.1,.16,'sine',.08); },
-    send: () => { tone(440,.0,.06,'sine',.07,660); noise(.02,.06,.025); },
-    toggle: () => { tone(600,.0,.05,'sine',.07,500); },
-    error: () => { tone(180,.0,.18,'sawtooth',.05,120); tone(140,.12,.2,'sawtooth',.04,100); },
-    bubble: () => { tone(300,.0,.08,'sine',.06,900); tone(500,.06,.1,'sine',.04,300); }
-  };
-  (seqs[kind] || seqs.tap)();
-}
-function axoHaptic(pattern = 12) {
-  try { if (navigator.vibrate && (!state || !state.settings || state.settings.vibrate !== false)) navigator.vibrate(pattern); } catch(e) {}
-}
 
 function enfEnsureState() {
   if (!state) return;
