@@ -14,3 +14,6 @@ Cada cambio en `main` compila automáticamente el APK con GitHub Actions (Capaci
 - La firma usa los secretos del repositorio (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). El keystore de respaldo está en la carpeta `android-signing/` del chat (no se sube al repo).
 - Los datos siguen siendo locales de cada teléfono; para respaldarlos usa Ajustes → Exportar respaldo.
 
+## Primer uso
+Al abrir por primera vez la app inicia limpia (sin pacientes ni datos de ejemplo) y muestra una bienvenida animada: elección de apariencia (tema y color), nombre del usuario y un mini tutorial por las secciones. El tutorial se puede repetir desde Ajustes → Ayuda. Los datos de ejemplo solo se cargan si se piden desde Ajustes.
+
