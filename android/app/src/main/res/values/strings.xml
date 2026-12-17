@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Turno Pro</string>
-    <string name="title_activity_main">Turno Pro</string>
+    <string name="app_name">Enfermia</string>
+    <string name="title_activity_main">Enfermia</string>
     <string name="package_name">com.kevsam19.turnopro</string>
     <string name="custom_url_scheme">com.kevsam19.turnopro</string>
 </resources>
