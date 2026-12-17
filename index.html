@@ -5579,8 +5579,13 @@ function enfImportHandover(payloadB64) {
 
 
 /* ---------- Manos libres y podcast de relevo ---------- */
+function enfNativeTTS() {
+  try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.EnfermiaTTS) || null; } catch (e) { return null; }
+}
 function enfSpeak(text) {
-  if (!('speechSynthesis' in window)) { toast('Este navegador no puede leer en voz alta (speechSynthesis no disponible).', 'warn', 6000); return false; }
+  const native = enfNativeTTS();
+  if (native) { native.speak({ text: String(text) }).catch(() => {}); return true; }
+  if (!('speechSynthesis' in window)) { toast('Este navegador no puede leer en voz alta. Abre Enfermia en Chrome o usa el APK actualizado.', 'warn', 6000); return false; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'es-MX';
@@ -6238,7 +6243,7 @@ handleAction = function (action, el) {
     case 'enf-qr-copy': copyText(ENF.qrFrames.join('\n')).then((ok) => toast(ok ? 'Texto del relevo copiado. Pégalo en “Recibir relevo” del otro teléfono.' : 'No se pudo copiar.', ok ? 'ok' : 'danger', 6000)); return;
     case 'enf-voice': enfVoiceCommand(); return;
     case 'enf-podcast': enfPodcast(); return;
-    case 'enf-stop-voice': if ('speechSynthesis' in window) speechSynthesis.cancel(); toast('Voz detenida.', 'info'); return;
+    case 'enf-stop-voice': { const n = enfNativeTTS(); if (n) n.stop().catch(() => {}); if ('speechSynthesis' in window) speechSynthesis.cancel(); toast('Voz detenida.', 'info'); return; }
     case 'enf-code': enfOpenCode(); return;
     case 'enf-code-toggle': enfCodeToggle(); return;
     case 'enf-code-adrenaline': {
