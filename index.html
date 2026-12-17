@@ -2,16 +2,16 @@
 <html lang="es" data-theme="light" data-scale="normal">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b6bcb">
-<meta name="description" content="Turno Pro: asistente clínico de enfermería móvil, offline y local. Indicaciones, signos vitales, balance hídrico, escalas, calculadoras y entrega SBAR.">
-<title>Turno Pro · Asistente Clínico de Enfermería</title>
+<meta name="description" content="Enfermia: asistente clínico de enfermería móvil, offline y local. Indicaciones, signos vitales, balance hídrico, escalas, calculadoras y entrega SBAR.">
+<title>Enfermia · Asistente Clínico de Enfermería</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Turno Pro">
+<meta name="apple-mobile-web-app-title" content="Enfermia">
 <style>
 :root{
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -872,19 +872,145 @@ input.onb-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4
   .onb-swatches .swatch{width:29px;height:29px}
 }
 
+
+/* ===== Enfermia: Axo, semáforo, herramientas, modos especiales ===== */
+.axo-wrap{display:inline-grid;place-items:center;flex:none}
+.axo-bubble{display:flex;gap:10px;align-items:center;background:var(--accent-soft);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+.axo-bubble .axo-txt{font-size:.86rem;line-height:1.4}
+.greet-axo{position:absolute;right:10px;bottom:6px;z-index:1;opacity:.95;pointer-events:none}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;border-radius:14px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);font-size:.76rem;font-weight:700;color:var(--text);min-height:78px}
+.tool-btn .t-ico{font-size:1.45rem;line-height:1}
+.tool-btn:active{transform:scale(.96)}
+.semaphore{border-radius:14px;padding:12px;border:1px solid var(--border)}
+.semaphore.ok{background:var(--ok-soft)} .semaphore.warn{background:var(--warn-soft)} .semaphore.crit{background:var(--danger-soft);border-color:var(--danger)}
+.score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.score-tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 6px;text-align:center}
+.score-tile .s-name{font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.score-tile .s-val{font-size:1.5rem;font-weight:850;line-height:1.1}
+.score-tile .s-note{font-size:.66rem;color:var(--muted);line-height:1.25}
+.bed-card.sem-crit{border-color:var(--danger);background:linear-gradient(140deg,var(--surface) 45%,var(--danger-soft))}
+.bed-card.sem-warn{border-color:var(--warn)}
+.patient-card.sem-crit{border-color:var(--danger)}
+.radar-bars{display:flex;align-items:flex-end;gap:4px;height:86px;margin-top:8px}
+.radar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.radar-bar{width:100%;border-radius:6px 6px 2px 2px;background:var(--accent);min-height:4px}
+.radar-bar.peak{background:var(--danger)} .radar-bar.calm{background:var(--ok)}
+.radar-lab{font-size:.6rem;color:var(--muted);white-space:nowrap}
+.picto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picto-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:16px;border:2px solid var(--border);background:var(--surface);font-size:.95rem;font-weight:750;min-height:104px;color:var(--text)}
+.picto-btn .p-ico{font-size:2.3rem;line-height:1}
+.picto-btn:active{transform:scale(.95);border-color:var(--accent)}
+.qr-box{display:grid;place-items:center;padding:14px;background:#fff;border-radius:14px;border:1px solid var(--border)}
+.qr-box canvas{width:min(78vw,320px);height:auto;image-rendering:pixelated}
+.code-clock{font-size:3.4rem;font-weight:850;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.code-flash{transition:background .1s ease}
+.code-flash.beat{background:var(--danger-soft)}
+.inf-bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.inf-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .5s linear}
+.inf-fill.low{background:var(--danger)}
+.safety-box{border:2px solid var(--danger);background:var(--danger-soft);border-radius:14px;padding:12px}
+.safety-box.info{border-color:var(--warn);background:var(--warn-soft)}
+html[data-rednight="1"]{--bg:#140202;--surface:#1f0505;--surface-2:#2b0808;--text:#ffb3ab;--muted:#c47a72;--border:#4a1212;--accent:#ff5a4e;--accent-ink:#2b0505;--accent-soft:rgba(255,90,78,.16);--danger:#ff7a6e;--danger-soft:rgba(255,90,78,.18);--warn:#ff9d7a;--warn-soft:rgba(255,157,122,.16);--ok:#ff8f7a;--ok-soft:rgba(255,143,122,.14);--info:#ffa08f;--info-soft:rgba(255,160,143,.14);--prio-grave:#ff6b5e;--prio-vigilancia:#ff9d7a;--prio-estable:#ffb3ab;--shadow:none}
+html[data-rednight="1"] body{background:#140202}
+html[data-gloves="1"]{font-size:19px}
+html[data-gloves="1"] .btn{min-height:62px;padding:14px 18px;font-size:1.05rem;border-radius:16px}
+html[data-gloves="1"] .icon-btn{width:58px;height:58px}
+html[data-gloves="1"] input,html[data-gloves="1"] select,html[data-gloves="1"] textarea{min-height:58px;font-size:1.05rem}
+html[data-gloves="1"] .nav-btn{min-height:64px;font-size:.85rem}
+html[data-gloves="1"] .chip{min-height:48px;padding:10px 16px}
+html[data-gloves="1"] .tabs button{min-height:54px}
+html[data-gloves="1"] .tool-btn{min-height:104px;font-size:.92rem}
+html[data-gloves="1"] .picto-btn{min-height:132px;font-size:1.1rem}
+.onb-mark svg{width:34px;height:34px}
+.od-cloud>svg{width:118px;height:118px}
+.logo svg{display:block}
+
+/* ===== Enfermia: animaciones extra ===== */
+@keyframes axoFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes axoBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.92) translateY(10px)}60%{opacity:1;transform:scale(1.02) translateY(-2px)}100%{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes staggerUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 9px rgba(229,72,77,0)}}
+@keyframes warnWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-1.2deg)}40%{transform:rotate(1.2deg)}60%{transform:rotate(-.8deg)}80%{transform:rotate(.8deg)}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes dropFall{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(.96)}60%{transform:scale(1.1)}}
+@keyframes ringBell{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@keyframes confettiPop{0%{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes progressStripe{from{background-position:0 0}to{background-position:28px 0}}
+.axo-wrap svg,.greet-axo svg,.onb-mark svg,.od-cloud>svg,.logo svg{animation:axoFloat 3.2s ease-in-out infinite;transform-origin:50% 60%}
+.axo-bubble{animation:popIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.view.view-enter > *{animation:staggerUp .5s cubic-bezier(.2,.8,.2,1) both}
+.view.view-enter > *:nth-child(2){animation-delay:.05s}
+.view.view-enter > *:nth-child(3){animation-delay:.1s}
+.view.view-enter > *:nth-child(4){animation-delay:.15s}
+.view.view-enter > *:nth-child(5){animation-delay:.2s}
+.view.view-enter > *:nth-child(6){animation-delay:.25s}
+.view.view-enter > *:nth-child(7){animation-delay:.3s}
+.view.view-enter > *:nth-child(n+8){animation-delay:.35s}
+.bed-card,.patient-card{animation:staggerUp .45s cubic-bezier(.2,.8,.2,1) both}
+.bed-card:nth-child(2),.patient-card:nth-child(2){animation-delay:.04s}
+.bed-card:nth-child(3),.patient-card:nth-child(3){animation-delay:.08s}
+.bed-card:nth-child(4),.patient-card:nth-child(4){animation-delay:.12s}
+.bed-card:nth-child(5),.patient-card:nth-child(5){animation-delay:.16s}
+.bed-card:nth-child(6),.patient-card:nth-child(6){animation-delay:.2s}
+.btn:active,.icon-btn:active,.chip:active,.nav-btn:active,.bed-card:active,.patient-card:active,.tool-btn:active,.picto-btn:active{transform:scale(.96)}
+.btn,.icon-btn,.chip,.nav-btn,.tool-btn,.picto-btn{transition:transform .12s cubic-bezier(.2,.8,.3,1.4),background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.nav-btn.active svg,.nav-btn.active .nav-ico{animation:popIn .35s cubic-bezier(.2,.9,.3,1.4) both}
+.modal-sheet{animation:sheetUp .3s cubic-bezier(.2,.9,.25,1.05)}
+.toast{animation:toastIn .3s cubic-bezier(.2,.9,.3,1.25)}
+.semaphore.danger,.prio-card.critical{animation:glowPulse 1.8s ease-in-out infinite}
+.semaphore.warn{animation:warnWiggle .6s ease both}
+.alert-dot.pulse{animation:heartBeat 1.1s ease-in-out infinite}
+.picto-btn{animation:popIn .4s cubic-bezier(.2,.9,.3,1.2) both}
+.picto-btn:nth-child(2){animation-delay:.03s}.picto-btn:nth-child(3){animation-delay:.06s}
+.picto-btn:nth-child(4){animation-delay:.09s}.picto-btn:nth-child(5){animation-delay:.12s}
+.picto-btn:nth-child(6){animation-delay:.15s}.picto-btn:nth-child(7){animation-delay:.18s}
+.picto-btn:nth-child(8){animation-delay:.21s}.picto-btn:nth-child(9){animation-delay:.24s}
+.picto-btn:nth-child(10){animation-delay:.27s}.picto-btn:nth-child(11){animation-delay:.3s}
+.picto-btn:nth-child(12){animation-delay:.33s}
+.tool-btn{animation:staggerUp .45s cubic-bezier(.2,.8,.2,1) both}
+.tool-btn:nth-child(2){animation-delay:.04s}.tool-btn:nth-child(3){animation-delay:.08s}
+.tool-btn:nth-child(4){animation-delay:.12s}.tool-btn:nth-child(5){animation-delay:.16s}
+.tool-btn:nth-child(6){animation-delay:.2s}.tool-btn:nth-child(7){animation-delay:.24s}
+.tool-btn:nth-child(8){animation-delay:.28s}.tool-btn:nth-child(n+9){animation-delay:.32s}
+.inf-bar>i,.bar>i{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+input:focus,select:focus,textarea:focus{transition:border-color .15s ease,box-shadow .2s ease}
+.od-check{animation:confettiPop .55s cubic-bezier(.2,.9,.3,1.4) both}
+html[data-nightred="1"] .axo-wrap svg,html[data-nightred="1"] .greet-axo svg{animation-duration:5s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+/* ===== Enfermia: carcasa de app (sin scroll de página) ===== */
+html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
+#app{height:100%;height:100dvh;min-height:0;overflow:hidden}
+.topbar{flex:none;position:relative}
+.view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.view::-webkit-scrollbar{display:none}
+.tabs{top:0}
+.chips{scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.modal-sheet{overscroll-behavior:contain}
+.onb{overscroll-behavior:contain}
 </style>
 </head>
 <body>
-<noscript><div style="padding:20px;font-family:sans-serif">Turno Pro necesita JavaScript para funcionar. Actívalo en tu navegador.</div></noscript>
+<noscript><div style="padding:20px;font-family:sans-serif">Enfermia necesita JavaScript para funcionar. Actívalo en tu navegador.</div></noscript>
 
 <div id="app">
   <header class="topbar">
     <div class="brand">
       <span class="logo" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 120 120" width="32" height="32" role="img" aria-label="Axo, el ajolote enfermero"><g stroke="#e56b9f" stroke-width="5" stroke-linecap="round"><path d="M28 52 L14 44"/><path d="M27 62 L12 62"/><path d="M28 72 L15 80"/><path d="M92 52 L106 44"/><path d="M93 62 L108 62"/><path d="M92 72 L105 80"/></g><ellipse cx="60" cy="66" rx="34" ry="30" fill="#f7a8c4"/><ellipse cx="60" cy="78" rx="20" ry="15" fill="#ffd3e4"/><path d="M38 44 Q60 26 82 44 L82 36 Q60 22 38 36 Z" fill="#ffffff" stroke="#d7e3ee"/><path d="M60 29 v10 M55 34 h10" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="62" r="4" fill="#263238"/><circle cx="72" cy="62" r="4" fill="#263238"/><circle cx="49.5" cy="60.5" r="1.3" fill="#fff"/><circle cx="73.5" cy="60.5" r="1.3" fill="#fff"/><path d="M52 74 Q60 80 68 74" fill="none" stroke="#8a3b5c" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="72" r="5" fill="#f28bb4" opacity=".65"/><circle cx="80" cy="72" r="5" fill="#f28bb4" opacity=".65"/><path d="M44 88 Q60 104 76 88" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="90" r="5" fill="#0f766e"/><circle cx="76" cy="90" r="2" fill="#99f6e4"/></svg>
       </span>
       <div>
-        <strong>Turno Pro</strong>
+        <strong>Enfermia</strong>
         <small>Asistente Clínico de Enfermería</small>
       </div>
     </div>
@@ -933,12 +1059,12 @@ input.onb-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4
 'use strict';
 
 /* =====================================================================
-   Turno Pro · Asistente Clínico de Enfermería
+   Enfermia · Asistente Clínico de Enfermería
    App de un solo archivo: sin dependencias externas, datos 100% locales.
    ===================================================================== */
 
 const STORAGE_KEY = 'turnopro.v1';
-const APP_VERSION = 1;
+const APP_VERSION = 2;
 
 /* ------------------------------ Utilidades ------------------------------ */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1193,11 +1319,11 @@ function defaultSettings() {
   return {
     theme: 'auto', accent: '#0b6bcb', scale: 'normal',
     sound: true, vibrate: true, nurseName: '',
-    earlyMin: 10, graceMin: 5, onboarded: false
+    earlyMin: 10, graceMin: 5, onboarded: false, redNight: false, gloves: false
   };
 }
 function emptyState() {
-  return { version: APP_VERSION, settings: defaultSettings(), patients: [], tasks: [], vitals: [], fluids: [], assessments: [] };
+  return { version: APP_VERSION, settings: defaultSettings(), patients: [], tasks: [], vitals: [], fluids: [], assessments: [], infusions: [], notes: [], protocols: [], pictoEvents: [], audit: [], codeLogs: [] };
 }
 function normalizeSettings(raw) {
   const d = defaultSettings(), s = raw && typeof raw === 'object' ? raw : {};
@@ -1209,14 +1335,16 @@ function normalizeSettings(raw) {
     nurseName: String(s.nurseName || '').slice(0, 80),
     earlyMin: clamp(Number.isFinite(num(s.earlyMin)) ? Math.round(num(s.earlyMin)) : d.earlyMin, 0, 120),
     graceMin: clamp(Number.isFinite(num(s.graceMin)) ? Math.round(num(s.graceMin)) : d.graceMin, 0, 60),
-    onboarded: s.onboarded === true
+    onboarded: s.onboarded === true,
+    redNight: s.redNight === true,
+    gloves: s.gloves === true
   };
 }
 function numOrNull(v) { if (v === '' || v == null) return null; const n = num(v); return Number.isFinite(n) ? n : null; }
 const str = (v, max) => String(v ?? '').slice(0, max);
 
 function normalizeState(raw, strict = false) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('El archivo no contiene un respaldo válido de Turno Pro.');
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('El archivo no contiene un respaldo válido de Enfermia.');
   const out = emptyState();
   out.settings = normalizeSettings(Object.assign({}, defaultSettings(), raw.settings || {}));
   const arr = (k) => {
@@ -1302,6 +1430,40 @@ function normalizeState(raw, strict = false) {
     }
     return { id: str(a.id || uid('as'), 60), patientId: String(a.patientId), at: validIso(a.at) ? a.at : iso(), type: a.type, score, detail: def.single ? {} : detail };
   });
+
+  // Enfermia: colecciones nuevas (ausentes en respaldos de Turno Pro = [])
+  const arrOpt = (k) => (Array.isArray(raw[k]) ? raw[k] : []);
+  out.infusions = arrOpt('infusions').filter((i) => i && typeof i === 'object' && pids.has(String(i.patientId))).map((i) => ({
+    id: str(i.id || uid('inf'), 60), patientId: String(i.patientId), solution: str(i.solution, 160),
+    volumeMl: num(i.volumeMl, 0), rateMlH: num(i.rateMlH, 0),
+    startedAt: validIso(i.startedAt) ? i.startedAt : iso(),
+    status: i.status === 'finished' ? 'finished' : 'active',
+    finishedAt: validIso(i.finishedAt) ? i.finishedAt : null
+  }));
+  out.notes = arrOpt('notes').filter((n) => n && typeof n === 'object' && pids.has(String(n.patientId))).map((n) => ({
+    id: str(n.id || uid('note'), 60), patientId: String(n.patientId),
+    at: validIso(n.at) ? n.at : iso(), text: str(n.text, 8000)
+  }));
+  out.protocols = arrOpt('protocols').filter((pr) => pr && typeof pr === 'object').map((pr) => ({
+    id: str(pr.id || uid('pro'), 60), title: str(pr.title, 120),
+    keyword: str(pr.keyword, 80), body: str(pr.body, 4000),
+    at: validIso(pr.at) ? pr.at : iso()
+  }));
+  out.pictoEvents = arrOpt('pictoEvents').filter((e) => e && typeof e === 'object' && pids.has(String(e.patientId))).map((e) => ({
+    id: str(e.id || uid('pic'), 60), patientId: String(e.patientId),
+    at: validIso(e.at) ? e.at : iso(), label: str(e.label, 80)
+  }));
+  out.audit = arrOpt('audit').filter((e) => e && typeof e === 'object').slice(-2000).map((e) => ({
+    id: str(e.id || uid('aud'), 60), at: validIso(e.at) ? e.at : iso(),
+    type: str(e.type, 40), text: str(e.text, 800),
+    patientId: e.patientId ? String(e.patientId) : null,
+    prev: str(e.prev, 80), hash: str(e.hash, 80)
+  }));
+  out.codeLogs = arrOpt('codeLogs').filter((c) => c && typeof c === 'object').slice(-50).map((c) => ({
+    id: str(c.id || uid('code'), 60), at: validIso(c.at) ? c.at : iso(),
+    durationMs: num(c.durationMs, 0), adrenaline: num(c.adrenaline, 0),
+    shocks: num(c.shocks, 0), text: str(c.text, 8000)
+  }));
   return out;
 }
 
@@ -2727,7 +2889,7 @@ function buildSBAR(nowMs = Date.now()) {
   L.push('  - Confirmar indicaciones PRN según valoración del paciente.');
   L.push('  - Revisar signos vitales alterados y documentar evolución.');
   L.push('');
-  L.push('Reporte generado automáticamente por Turno Pro. Revisar y completar según juicio clínico.');
+  L.push('Reporte generado automáticamente por Enfermia. Revisar y completar según juicio clínico.');
   return L.join('\n');
 }
 
@@ -2815,7 +2977,7 @@ function patientPrintHTML(p, nowMs = Date.now()) {
   <h2>Escalas y valoraciones</h2>
   ${scaleRows ? `<table><thead><tr><th>Escala</th><th>Puntaje</th><th>Interpretación</th><th>Fecha / desglose</th></tr></thead><tbody>${scaleRows}</tbody></table>` : '<div class="pr-meta">Sin valoraciones registradas.</div>'}
   <div class="pr-sign"><div>Enfermero(a) responsable</div><div>Fecha y hora de elaboración</div></div>
-  <div class="pr-foot">Generado con Turno Pro el ${esc(fmtDateTime(nowMs))} · Documento de apoyo para el cambio de guardia; no sustituye el expediente clínico oficial. Verificar datos con el paciente y la indicación médica vigente.</div>`;
+  <div class="pr-foot">Generado con Enfermia el ${esc(fmtDateTime(nowMs))} · Documento de apoyo para el cambio de guardia; no sustituye el expediente clínico oficial. Verificar datos con el paciente y la indicación médica vigente.</div>`;
 }
 
 'use strict';
@@ -2901,7 +3063,7 @@ function viewSettings() {
 
   <div class="card stack" style="gap:6px">
     <div class="section-title">Acerca de</div>
-    <div class="small"><strong>Turno Pro · Asistente Clínico de Enfermería</strong> · versión ${APP_VERSION}. Funciona sin conexión y los datos viven solo en tu navegador. Es una herramienta de apoyo: no sustituye el juicio clínico ni las indicaciones médicas.</div>
+    <div class="small"><strong>Enfermia · Asistente Clínico de Enfermería</strong> · versión ${APP_VERSION}. Funciona sin conexión y los datos viven solo en tu navegador. Es una herramienta de apoyo: no sustituye el juicio clínico ni las indicaciones médicas.</div>
   </div>`;
 }
 
@@ -2937,7 +3099,7 @@ function onbLookHTML() {
   </div>
   <div class="onb-phone" aria-hidden="true">
     <span class="op-glow"></span>
-    <span class="op-orb">${ONB_CLOUD}</span>
+    <span class="op-orb"><svg viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="Axo, el ajolote enfermero"><g stroke="#e56b9f" stroke-width="5" stroke-linecap="round"><path d="M28 52 L14 44"/><path d="M27 62 L12 62"/><path d="M28 72 L15 80"/><path d="M92 52 L106 44"/><path d="M93 62 L108 62"/><path d="M92 72 L105 80"/></g><ellipse cx="60" cy="66" rx="34" ry="30" fill="#f7a8c4"/><ellipse cx="60" cy="78" rx="20" ry="15" fill="#ffd3e4"/><path d="M38 44 Q60 26 82 44 L82 36 Q60 22 38 36 Z" fill="#ffffff" stroke="#d7e3ee"/><path d="M60 29 v10 M55 34 h10" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="62" r="4" fill="#263238"/><circle cx="72" cy="62" r="4" fill="#263238"/><circle cx="49.5" cy="60.5" r="1.3" fill="#fff"/><circle cx="73.5" cy="60.5" r="1.3" fill="#fff"/><path d="M52 74 Q60 80 68 74" fill="none" stroke="#8a3b5c" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="72" r="5" fill="#f28bb4" opacity=".65"/><circle cx="80" cy="72" r="5" fill="#f28bb4" opacity=".65"/><path d="M44 88 Q60 104 76 88" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="90" r="5" fill="#0f766e"/><circle cx="76" cy="90" r="2" fill="#99f6e4"/></svg></span>
     <span class="op-bar w1"></span><span class="op-bar w2"></span>
     <div class="op-row"><span class="op-dot"></span><span class="op-line"></span><span class="op-pill"></span></div>
     <div class="op-row"><span class="op-dot d2"></span><span class="op-line short"></span><span class="op-pill p2"></span></div>
@@ -3053,7 +3215,7 @@ function onbDoneHTML() {
   const nm = (onb.name || '').trim();
   return `
   <div class="onb-done">
-    <div class="od-cloud" aria-hidden="true">${ONB_CLOUD}<i class="od-spark s1"></i><i class="od-spark s2"></i><i class="od-spark s3"></i><span class="od-check">✓</span></div>
+    <div class="od-cloud" aria-hidden="true"><svg viewBox="0 0 120 120" width="118" height="118" role="img" aria-label="Axo, el ajolote enfermero"><g stroke="#e56b9f" stroke-width="5" stroke-linecap="round"><path d="M28 52 L14 44"/><path d="M27 62 L12 62"/><path d="M28 72 L15 80"/><path d="M92 52 L106 44"/><path d="M93 62 L108 62"/><path d="M92 72 L105 80"/></g><ellipse cx="60" cy="66" rx="34" ry="30" fill="#f7a8c4"/><ellipse cx="60" cy="78" rx="20" ry="15" fill="#ffd3e4"/><path d="M38 44 Q60 26 82 44 L82 36 Q60 22 38 36 Z" fill="#ffffff" stroke="#d7e3ee"/><path d="M60 29 v10 M55 34 h10" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="62" r="4" fill="#263238"/><circle cx="72" cy="62" r="4" fill="#263238"/><circle cx="49.5" cy="60.5" r="1.3" fill="#fff"/><circle cx="73.5" cy="60.5" r="1.3" fill="#fff"/><path d="M52 74 Q60 80 68 74" fill="none" stroke="#8a3b5c" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="72" r="5" fill="#f28bb4" opacity=".65"/><circle cx="80" cy="72" r="5" fill="#f28bb4" opacity=".65"/><path d="M44 88 Q60 104 76 88" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="90" r="5" fill="#0f766e"/><circle cx="76" cy="90" r="2" fill="#99f6e4"/></svg><i class="od-spark s1"></i><i class="od-spark s2"></i><i class="od-spark s3"></i><span class="od-check">✓</span></div>
     <p class="onb-kicker">Todo listo</p>
     <h1 class="onb-title">¡Bienvenido(a), ${esc(nm || 'colega')}!</h1>
     <p class="onb-sub">Tu espacio empieza limpio, sin pacientes ni datos de ejemplo. Crea tu primer paciente para comenzar: los recordatorios se activan solos.</p>
@@ -3079,10 +3241,10 @@ function onboardingHTML() {
   else if (key === 'done') body = onbDoneHTML();
   else body = onbSlideHTML(key);
   const showSkip = onb.step >= 2 && key !== 'done';
-  return `<div class="onb${onb.replay ? ' replay' : ''}" role="dialog" aria-modal="true" aria-label="Configuración inicial de Turno Pro">
+  return `<div class="onb${onb.replay ? ' replay' : ''}" role="dialog" aria-modal="true" aria-label="Configuración inicial de Enfermia">
     <div class="onb-bg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i></div>
     <header class="onb-head">
-      <div class="onb-brand"><span class="onb-mark">${ONB_CLOUD}</span><span class="onb-bname"><strong>Turno Pro</strong><small>${onb.replay ? 'Tutorial' : 'Bienvenido(a)'}</small></span></div>
+      <div class="onb-brand"><span class="onb-mark"><svg viewBox="0 0 120 120" width="34" height="34" role="img" aria-label="Axo, el ajolote enfermero"><g stroke="#e56b9f" stroke-width="5" stroke-linecap="round"><path d="M28 52 L14 44"/><path d="M27 62 L12 62"/><path d="M28 72 L15 80"/><path d="M92 52 L106 44"/><path d="M93 62 L108 62"/><path d="M92 72 L105 80"/></g><ellipse cx="60" cy="66" rx="34" ry="30" fill="#f7a8c4"/><ellipse cx="60" cy="78" rx="20" ry="15" fill="#ffd3e4"/><path d="M38 44 Q60 26 82 44 L82 36 Q60 22 38 36 Z" fill="#ffffff" stroke="#d7e3ee"/><path d="M60 29 v10 M55 34 h10" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="62" r="4" fill="#263238"/><circle cx="72" cy="62" r="4" fill="#263238"/><circle cx="49.5" cy="60.5" r="1.3" fill="#fff"/><circle cx="73.5" cy="60.5" r="1.3" fill="#fff"/><path d="M52 74 Q60 80 68 74" fill="none" stroke="#8a3b5c" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="72" r="5" fill="#f28bb4" opacity=".65"/><circle cx="80" cy="72" r="5" fill="#f28bb4" opacity=".65"/><path d="M44 88 Q60 104 76 88" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="90" r="5" fill="#0f766e"/><circle cx="76" cy="90" r="2" fill="#99f6e4"/></svg></span><span class="onb-bname"><strong>Enfermia</strong><small>${onb.replay ? 'Tutorial' : 'Bienvenido(a)'}</small></span></div>
       ${showSkip ? `<button type="button" class="onb-skip" data-onb="skip">Saltar tutorial</button>` : ''}
     </header>
     <div class="onb-bars" aria-hidden="true">${ONB_STEPS.map((_, i) => `<span class="${i < onb.step ? 'done' : i === onb.step ? 'cur' : ''}"></span>`).join('')}</div>
@@ -3178,7 +3340,7 @@ function finishOnboarding() {
   ui.patientId = null;
   applyAppearance();
   render(true);
-  setTimeout(() => toast(nm ? `¡Bienvenido(a), ${nm}!` : '¡Bienvenido(a) a Turno Pro!', 'ok'), 280);
+  setTimeout(() => toast(nm ? `¡Bienvenido(a), ${nm}!` : '¡Bienvenido(a) a Enfermia!', 'ok'), 280);
 }
 
 document.addEventListener('click', (e) => {
@@ -3401,13 +3563,13 @@ function postponeTask(id, minutes) {
 /* ------------------------------ Respaldos ------------------------------ */
 function exportBackup() {
   try {
-    const payload = { app: 'Turno Pro', version: APP_VERSION, exportedAt: iso(), data: state };
+    const payload = { app: 'Enfermia', version: APP_VERSION, exportedAt: iso(), data: state };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const d = new Date();
     const a = document.createElement('a');
     a.href = url;
-    a.download = `turno-pro-respaldo-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.json`;
+    a.download = `enfermia-respaldo-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -4576,6 +4738,1669 @@ function init() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+
+</script>
+<script>
+
+/* =====================================================================
+   ENFERMIA · actualización con Axo (módulo agregado, todo offline)
+   Se integra envolviendo funciones existentes sin romper datos previos.
+   ===================================================================== */
+const ENF = { qrTimer: null, qrFrames: [], qrIdx: 0, scanStream: null, scanTimer: null, scanParts: {}, code: null, sim: null, simTimer: null, infAlerted: new Set(), recog: null };
+
+function axoSVG(size = 54, mood = 'ok') {
+  const eye = mood === 'alert'
+    ? '<circle cx="42" cy="52" r="4.6" fill="#263238"/><circle cx="78" cy="52" r="4.6" fill="#263238"/><path d="M50 74q10-6 20 0" stroke="#263238" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="42" cy="52" r="4.6" fill="#263238"/><circle cx="78" cy="52" r="4.6" fill="#263238"/><circle cx="43.6" cy="50.4" r="1.5" fill="#fff"/><circle cx="79.6" cy="50.4" r="1.5" fill="#fff"/><path d="M50 70q10 8 20 0" stroke="#263238" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Axo, el ajolote enfermero">
+    <g stroke="#f28bb4" stroke-width="7" stroke-linecap="round">
+      <path d="M28 44 12 34"/><path d="M26 58 8 58"/><path d="M28 72 13 82"/>
+      <path d="M92 44l16-10"/><path d="M94 58h18"/><path d="M92 72l15 10"/>
+    </g>
+    <ellipse cx="60" cy="62" rx="38" ry="34" fill="#ffd3e4"/>
+    <ellipse cx="60" cy="72" rx="24" ry="18" fill="#ffe7f1"/>
+    <circle cx="34" cy="66" r="6" fill="#ffb3cd"/><circle cx="86" cy="66" r="6" fill="#ffb3cd"/>
+    ${eye}
+    <path d="M38 34q22-16 44 0l-4 12q-18-9-36 0z" fill="#ffffff" stroke="#d9e3f0"/>
+    <path d="M60 22v12M54 28h12" stroke="#e0245e" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M38 88q-4 16 12 18M82 88q4 16-12 18" stroke="#0b6bcb" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="108" r="6" fill="#0b6bcb"/><circle cx="60" cy="108" r="2.6" fill="#bfe0ff"/>
+  </svg>`;
+}
+function axoBubble(text, mood = 'ok') {
+  return `<div class="axo-bubble"><span class="axo-wrap">${axoSVG(52, mood)}</span><div class="axo-txt"><strong>Axo:</strong> ${esc(text)}</div></div>`;
+}
+
+function enfEnsureState() {
+  if (!state) return;
+  for (const k of ['infusions', 'notes', 'protocols', 'pictoEvents', 'audit', 'codeLogs']) {
+    if (!Array.isArray(state[k])) state[k] = [];
+  }
+  if (state.settings.redNight == null) state.settings.redNight = false;
+  if (state.settings.gloves == null) state.settings.gloves = false;
+}
+function enfApplyModes() {
+  if (!state) return;
+  enfEnsureState();
+  const root = document.documentElement;
+  root.dataset.rednight = state.settings.redNight ? '1' : '0';
+  root.dataset.gloves = state.settings.gloves ? '1' : '0';
+  if (state.settings.redNight) {
+    root.style.setProperty('--accent', '#ff5a4e');
+    root.style.setProperty('--accent-ink', '#2b0505');
+    root.style.setProperty('--accent-soft', 'rgba(255,90,78,.16)');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = '#140202';
+  }
+}
+
+/* ---------- Bitácora encadenada (hash) ---------- */
+async function enfHash(text) {
+  try {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) { /* respaldo abajo */ }
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < text.length; i++) { h1 = Math.imul(h1 ^ text.charCodeAt(i), 0x01000193) >>> 0; h2 = Math.imul(h2 + text.charCodeAt(i), 31) >>> 0; }
+  return 'fnv' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+let enfAuditQueue = Promise.resolve();
+function enfAudit(type, text, patientId = null) {
+  enfEnsureState();
+  enfAuditQueue = enfAuditQueue.then(async () => {
+    const prev = state.audit.length ? state.audit[state.audit.length - 1].hash : 'INICIO';
+    const entry = { id: uid('aud'), at: iso(), type, text: String(text).slice(0, 800), patientId, prev, hash: '' };
+    entry.hash = await enfHash([prev, entry.at, entry.type, entry.text, entry.patientId || ''].join('|'));
+    state.audit.push(entry);
+    if (state.audit.length > 2000) state.audit = state.audit.slice(-2000);
+    saveState();
+  }).catch(() => {});
+  return enfAuditQueue;
+}
+async function enfVerifyAudit() {
+  enfEnsureState();
+  let prev = 'INICIO';
+  for (let i = 0; i < state.audit.length; i++) {
+    const e = state.audit[i];
+    if (e.prev !== prev) return { ok: false, at: i, msg: `La cadena se rompe en el registro ${i + 1} (enlace previo distinto).` };
+    const h = await enfHash([e.prev, e.at, e.type, e.text, e.patientId || ''].join('|'));
+    if (h !== e.hash) return { ok: false, at: i, msg: `El registro ${i + 1} no coincide con su sello: pudo haber sido editado.` };
+    prev = e.hash;
+  }
+  return { ok: true, msg: `Cadena íntegra: ${state.audit.length} registro(s) verificados sin alteraciones.` };
+}
+
+/* ---------- Semáforo de deterioro: NEWS2, qSOFA, MEWS, PEWS ---------- */
+function enfAge(p) { const a = num(p && p.age, NaN); return Number.isFinite(a) ? a : null; }
+function enfScores(p, v) {
+  if (!v) return null;
+  const age = enfAge(p);
+  const gcsA = latestAssessment(p.id, 'glasgow');
+  const gcs = gcsA ? gcsA.score : null;
+  const missing = [];
+  // NEWS2 (escala 1 de SpO2, aire ambiente y alerta si no hay dato)
+  let news = 0, newsParts = [];
+  const add = (label, pts) => { news += pts; if (pts) newsParts.push(`${label} +${pts}`); };
+  if (v.fr != null) add('FR', v.fr <= 8 || v.fr >= 25 ? 3 : (v.fr >= 21 ? 2 : (v.fr >= 9 && v.fr <= 11 ? 1 : 0)));
+  else missing.push('FR');
+  if (v.spo2 != null) add('SpO₂', v.spo2 <= 91 ? 3 : v.spo2 <= 93 ? 2 : v.spo2 <= 95 ? 1 : 0);
+  else missing.push('SpO₂');
+  if (v.sys != null) add('TA sist.', v.sys <= 90 || v.sys >= 220 ? 3 : v.sys <= 100 ? 2 : v.sys <= 110 ? 1 : 0);
+  else missing.push('TA');
+  if (v.fc != null) add('FC', v.fc <= 40 || v.fc >= 131 ? 3 : v.fc >= 111 ? 2 : (v.fc >= 91 || (v.fc >= 41 && v.fc <= 50)) ? 1 : 0);
+  else missing.push('FC');
+  if (gcs != null) add('Conciencia', gcs < 15 ? 3 : 0); else missing.push('conciencia (se asume alerta)');
+  if (v.temp != null) add('Temp.', v.temp <= 35 ? 3 : v.temp >= 39.1 ? 2 : (v.temp <= 36 || v.temp >= 38.1) ? 1 : 0);
+  else missing.push('temperatura');
+  // qSOFA
+  let qsofa = 0; const qParts = [];
+  if (v.fr != null && v.fr >= 22) { qsofa++; qParts.push('FR ≥ 22'); }
+  if (v.sys != null && v.sys <= 100) { qsofa++; qParts.push('TA sist. ≤ 100'); }
+  if (gcs != null && gcs < 15) { qsofa++; qParts.push('Glasgow < 15'); }
+  // MEWS
+  let mews = 0;
+  if (v.sys != null) mews += v.sys <= 70 ? 3 : v.sys <= 80 ? 2 : v.sys <= 100 ? 1 : v.sys >= 200 ? 2 : 0;
+  if (v.fc != null) mews += v.fc < 40 || v.fc >= 130 ? 3 : v.fc >= 111 ? 2 : (v.fc >= 101 || (v.fc >= 41 && v.fc <= 50)) ? 1 : 0;
+  if (v.fr != null) mews += v.fr < 9 || v.fr >= 30 ? 3 : v.fr >= 21 ? 2 : v.fr >= 15 ? 1 : 0;
+  if (v.temp != null) mews += v.temp < 35 || v.temp >= 38.5 ? 2 : 0;
+  if (gcs != null) mews += gcs <= 8 ? 3 : gcs <= 12 ? 2 : gcs <= 14 ? 1 : 0;
+  // PEWS simplificado por edad (solo pediátricos)
+  let pews = null;
+  if (age != null && age < 18) {
+    pews = 0;
+    const hrLim = age < 1 ? [100, 160] : age < 5 ? [90, 140] : age < 12 ? [70, 120] : [60, 110];
+    const rrLim = age < 1 ? [30, 50] : age < 5 ? [20, 40] : age < 12 ? [16, 30] : [12, 24];
+    if (v.fc != null) pews += (v.fc < hrLim[0] - 20 || v.fc > hrLim[1] + 30) ? 3 : (v.fc < hrLim[0] || v.fc > hrLim[1]) ? 2 : 0;
+    if (v.fr != null) pews += (v.fr < rrLim[0] - 8 || v.fr > rrLim[1] + 15) ? 3 : (v.fr < rrLim[0] || v.fr > rrLim[1]) ? 2 : 0;
+    if (v.spo2 != null) pews += v.spo2 < 90 ? 3 : v.spo2 < 94 ? 2 : v.spo2 < 96 ? 1 : 0;
+    if (v.temp != null) pews += (v.temp < 35 || v.temp >= 39.5) ? 2 : (v.temp < 36 || v.temp >= 38.5) ? 1 : 0;
+    if (gcs != null && gcs < 15) pews += gcs <= 8 ? 3 : 2;
+  }
+  const level = (news >= 7 || qsofa >= 2 || mews >= 5 || (pews != null && pews >= 5)) ? 'crit'
+    : (news >= 5 || mews >= 3 || (pews != null && pews >= 3)) ? 'warn'
+    : (news >= 1 || mews >= 1 || (pews != null && pews >= 1)) ? 'warn' : 'ok';
+  const levelText = level === 'crit' ? 'ROJO · deterioro probable: avisar de inmediato'
+    : news >= 5 ? 'NARANJA · vigilancia estrecha y avisar al médico'
+    : level === 'warn' ? 'AMARILLO · vigilar tendencia y repetir signos'
+    : 'VERDE · sin datos de deterioro en esta toma';
+  return { news, newsParts, qsofa, qParts, mews, pews, gcs, missing, level, levelText, at: v.at };
+}
+function enfEscalationText(p, sc) {
+  if (!sc) return '';
+  const lv = latestVital(p.id);
+  return `Cama ${p.bed || '—'} ${p.name}: NEWS2 ${sc.news}, qSOFA ${sc.qsofa}, MEWS ${sc.mews}${sc.pews != null ? `, PEWS ${sc.pews}` : ''}. Signos: ${lv ? vitalValueText(lv) : 'sin toma'}. ${sc.level === 'crit' ? 'Solicito valoración médica urgente y vigilancia continua.' : sc.level === 'warn' ? 'Se mantiene vigilancia estrecha y se repiten signos; avisar si empeora.' : 'Continúa vigilancia habitual.'}`;
+}
+function enfSemaphoreHTML(p) {
+  const lv = latestVital(p.id);
+  if (!lv) return `<div class="semaphore warn"><strong>Semáforo de deterioro:</strong> sin signos registrados todavía. Captura una toma y Axo calculará NEWS2, qSOFA, MEWS${enfAge(p) != null && enfAge(p) < 18 ? ' y PEWS' : ''}.</div>`;
+  const sc = enfScores(p, lv);
+  const tile = (name, val, note) => `<div class="score-tile"><div class="s-name">${name}</div><div class="s-val">${val == null ? '—' : val}</div><div class="s-note">${esc(note)}</div></div>`;
+  return `<div class="semaphore ${sc.level}">
+    <div class="between"><strong>Semáforo de deterioro</strong><span class="pill ${sc.level === 'crit' ? 'overdue' : sc.level === 'warn' ? 'soon' : 'applied'}">${esc(sc.levelText.split('·')[0].trim())}</span></div>
+    <div class="small" style="margin-top:4px">${esc(sc.levelText)} · toma ${esc(fmtDateTime(toMs(sc.at)))}</div>
+    <div class="score-grid">
+      ${tile('NEWS2', sc.news, sc.newsParts.join(', ') || 'sin puntos')}
+      ${tile('qSOFA', sc.qsofa, sc.qParts.join(', ') || 'sin criterios')}
+      ${tile('MEWS', sc.mews, sc.mews >= 5 ? 'riesgo alto' : sc.mews >= 3 ? 'vigilar' : 'bajo')}
+      ${tile('PEWS', sc.pews, sc.pews == null ? 'solo pediátricos' : sc.pews >= 5 ? 'riesgo alto' : sc.pews >= 3 ? 'vigilar' : 'bajo')}
+    </div>
+    ${sc.missing.length ? `<div class="hint" style="margin-top:8px">Faltan datos para el cálculo completo: ${esc(sc.missing.join(', '))}. El puntaje puede subir al completarlos.</div>` : ''}
+    <div class="btn-group" style="margin-top:10px">
+      <button type="button" class="btn soft sm" data-action="enf-copy-escalation" data-id="${esc(p.id)}">Copiar texto de escalamiento</button>
+      <button type="button" class="btn ghost sm" data-action="enf-note" data-id="${esc(p.id)}">Nota de evolución</button>
+      <button type="button" class="btn ghost sm" data-action="enf-picto" data-id="${esc(p.id)}">Tablero pictográfico</button>
+    </div>
+  </div>`;
+}
+function enfPatientLevel(p) {
+  const lv = latestVital(p.id);
+  if (!lv) return null;
+  return enfScores(p, lv).level;
+}
+
+/* ---------- Copiloto de seguridad ---------- */
+const ENF_ALLERGY_GROUPS = [
+  { key: 'penicilina', words: ['penicilina', 'amoxicilina', 'ampicilina', 'ceftriaxona', 'cefalotina', 'cefazolina', 'cefotaxima', 'dicloxacilina'] },
+  { key: 'aines', words: ['ketorolaco', 'ibuprofeno', 'diclofenaco', 'naproxeno', 'meloxicam', 'celecoxib', 'aspirina', 'acido acetilsalicilico'] },
+  { key: 'sulfas', words: ['trimetoprim', 'sulfametoxazol', 'furosemida'] },
+  { key: 'opioides', words: ['morfina', 'tramadol', 'fentanilo', 'oxicodona'] }
+];
+const ENF_DOSE_MAX = [
+  { word: 'paracetamol', maxMg: 1000, perKg: 15, label: 'paracetamol' },
+  { word: 'ketorolaco', maxMg: 30, perKg: 0.5, label: 'ketorolaco' },
+  { word: 'metamizol', maxMg: 1000, perKg: 15, label: 'metamizol' },
+  { word: 'omeprazol', maxMg: 40, label: 'omeprazol' },
+  { word: 'ceftriaxona', maxMg: 2000, perKg: 50, label: 'ceftriaxona' },
+  { word: 'metoclopramida', maxMg: 10, perKg: 0.15, label: 'metoclopramida' },
+  { word: 'ondansetron', maxMg: 16, perKg: 0.15, label: 'ondansetrón' },
+  { word: 'enoxaparina', maxMg: 60, label: 'enoxaparina (profilaxis suele ser 40 mg)' },
+  { word: 'morfina', maxMg: 10, perKg: 0.1, label: 'morfina' },
+  { word: 'tramadol', maxMg: 100, perKg: 1, label: 'tramadol' },
+  { word: 'furosemida', maxMg: 40, perKg: 1, label: 'furosemida' },
+  { word: 'insulina', maxUi: 20, label: 'insulina rápida' },
+  { word: 'clonazepam', maxMg: 2, label: 'clonazepam' },
+  { word: 'enalapril', maxMg: 20, label: 'enalapril' },
+  { word: 'losartan', maxMg: 100, label: 'losartán' },
+  { word: 'metformina', maxMg: 1000, label: 'metformina' }
+];
+function enfParseDose(doseText, nameText) {
+  const txt = normText(`${doseText || ''} ${nameText || ''}`);
+  const m = txt.match(/(\d+(?:[.,]\d+)?)\s*(mcg|mg|g|ui|ml)\b/);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(',', '.'));
+  if (!Number.isFinite(n)) return null;
+  if (m[2] === 'g') return { mg: n * 1000 };
+  if (m[2] === 'mg') return { mg: n };
+  if (m[2] === 'mcg') return { mg: n / 1000 };
+  if (m[2] === 'ui') return { ui: n };
+  return null;
+}
+function enfBaseMed(name) { return normText(name).split(/\s+/).filter(Boolean)[0] || ''; }
+function enfSafetyCheck(t, p, opts = {}) {
+  const risks = [], infos = [];
+  if (!t || !p || t.kind === 'proc') return { risks, infos };
+  const whenMs = opts.whenMs || Date.now();
+  const medNorm = normText(t.name);
+  // Alergias
+  if (hasAllergy(p)) {
+    const alg = normText(p.allergies);
+    const tokens = alg.split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !['ninguna', 'conocida', 'alergia', 'alergias'].includes(w));
+    let hit = tokens.find((w) => medNorm.includes(w));
+    if (!hit) {
+      for (const g of ENF_ALLERGY_GROUPS) {
+        if (alg.includes(g.key) || g.words.some((w) => alg.includes(w))) {
+          const w = g.words.find((x) => medNorm.includes(x));
+          if (w) { hit = `${w} (grupo ${g.key})`; break; }
+        }
+      }
+    }
+    if (hit) risks.push(`Posible alergia: el paciente tiene registrado “${p.allergies}” y el medicamento coincide con ${hit}.`);
+  }
+  // Doble dosis / intervalo mínimo
+  const intervalH = t.repeatHours > 0 ? t.repeatHours : (SUG_BY_NAME.get(normText(t.name))?.hours || (t.prn ? 4 : 0));
+  if (intervalH > 0) {
+    const base = enfBaseMed(t.name);
+    const last = state.tasks
+      .filter((x) => x.patientId === p.id && x.id !== t.id && x.status === 'applied' && x.appliedAt && enfBaseMed(x.name) === base)
+      .sort((a, b) => toMs(b.appliedAt) - toMs(a.appliedAt))[0];
+    const lastMs = last ? toMs(last.appliedAt) : (t.lastAppliedAt ? toMs(t.lastAppliedAt) : 0);
+    if (lastMs) {
+      const elapsedH = (whenMs - lastMs) / 3600000;
+      if (elapsedH < intervalH) {
+        risks.push(`Doble dosis posible: la última aplicación de ${base} fue hace ${humanDur(elapsedH * 60)} (${fmtTime(lastMs)}) y el intervalo mínimo es de ${intervalH} h. Faltan ${humanDur((intervalH - elapsedH) * 60)}.`);
+      }
+    }
+  }
+  // Vía incorrecta
+  const routeGiven = opts.routeGiven || '';
+  if (routeGiven && t.route && normText(routeGiven) !== normText(t.route)) {
+    risks.push(`Vía distinta a la indicada: capturaste ${routeGiven} y la indicación dice ${t.route}.`);
+  }
+  // Rango de dosis
+  const rule = ENF_DOSE_MAX.find((r) => medNorm.includes(r.word));
+  const dose = enfParseDose(opts.doseGiven || t.dose, t.name);
+  if (rule && dose) {
+    const age = enfAge(p), weight = num(p.weight, NaN);
+    if (rule.maxUi && dose.ui != null && dose.ui > rule.maxUi) {
+      risks.push(`Dosis alta de ${rule.label}: ${dose.ui} UI supera el máximo conservador de ${rule.maxUi} UI por dosis. Verifica el esquema.`);
+    }
+    if (rule.maxMg && dose.mg != null) {
+      if (age != null && age < 18) {
+        if (rule.perKg && Number.isFinite(weight) && weight > 0) {
+          const maxPed = Math.min(rule.maxMg, rule.perKg * weight);
+          if (dose.mg > maxPed * 1.05) risks.push(`Dosis pediátrica fuera de rango: ${dose.mg} mg de ${rule.label} para ${weight} kg supera ~${Math.round(maxPed)} mg (${rule.perKg} mg/kg).`);
+        } else {
+          infos.push(`Sin datos suficientes para verificar rango pediátrico de ${rule.label} (falta peso o regla por kilo). Verifica manualmente.`);
+        }
+      } else if (dose.mg > rule.maxMg) {
+        risks.push(`Dosis fuera de rango adulto: ${dose.mg} mg de ${rule.label} supera el máximo conservador de ${rule.maxMg} mg por dosis.`);
+      }
+    }
+  } else if (rule && !dose) {
+    infos.push(`Sin dosis numérica capturada para verificar rango de ${rule.label}.`);
+  }
+  return { risks, infos };
+}
+function enfSafetyPreviewHTML(t, p) {
+  const { risks, infos } = enfSafetyCheck(t, p, {});
+  if (!risks.length && !infos.length) return `<div class="alert-banner info" style="margin-top:8px">${axoSVG(30)}<span>Copiloto de seguridad: sin alertas de alergia, intervalo, vía ni rango con los datos registrados.</span></div>`;
+  return `<div class="safety-box ${risks.length ? '' : 'info'}" style="margin-top:8px">
+    <strong>${risks.length ? '⚠️ Copiloto de seguridad: revisa antes de aplicar' : 'Copiloto de seguridad'}</strong>
+    ${risks.map((r) => `<div class="small" style="margin-top:5px">• ${esc(r)}</div>`).join('')}
+    ${infos.map((r) => `<div class="small" style="margin-top:5px">• ${esc(r)}</div>`).join('')}
+  </div>`;
+}
+
+
+/* ---------- Infusiones en curso ---------- */
+function enfInfusionCalc(inf, now = Date.now()) {
+  const start = toMs(inf.startedAt);
+  const rate = num(inf.rateMlH, 0);
+  const vol = num(inf.volumeMl, 0);
+  const elapsedH = Math.max(0, (now - start) / 3600000);
+  const infused = rate > 0 ? Math.min(vol, rate * elapsedH) : 0;
+  const remaining = Math.max(0, vol - infused);
+  const minsLeft = rate > 0 ? (remaining / rate) * 60 : Infinity;
+  const endsAt = rate > 0 ? start + (vol / rate) * 3600000 : null;
+  return { infused, remaining, minsLeft, endsAt, pct: vol > 0 ? Math.round((infused / vol) * 100) : 0, done: remaining <= 0 };
+}
+function enfActiveInfusions() {
+  enfEnsureState();
+  return state.infusions.filter((i) => i.status === 'active');
+}
+function enfInfusionCardHTML(inf, now = Date.now()) {
+  const p = patById(inf.patientId);
+  const c = enfInfusionCalc(inf, now);
+  const low = c.minsLeft <= 15;
+  return `<div class="card tight">
+    <div class="between"><strong>${esc(inf.solution)}</strong><span class="pill ${c.done ? 'overdue' : low ? 'soon' : 'info'}">${c.done ? 'Terminada' : 'Quedan ' + humanDur(c.minsLeft)}</span></div>
+    <div class="small muted" style="margin:3px 0 8px">Cama ${esc(p?.bed || '—')} · ${esc(p?.name || 'Paciente')} · ${esc(inf.volumeMl)} ml a ${esc(inf.rateMlH)} ml/h · inició ${fmtTime(inf.startedAt)}${c.endsAt ? ' · termina aprox. ' + fmtTime(c.endsAt) : ''}</div>
+    <div class="inf-bar"><div class="inf-fill ${low ? 'low' : ''}" style="width:${c.pct}%"></div></div>
+    <div class="between" style="margin-top:6px"><span class="small muted">Pasaron ~${Math.round(c.infused)} ml · restan ~${Math.round(c.remaining)} ml</span>
+    <span class="row"><button type="button" class="btn xs soft" data-action="enf-inf-finish" data-id="${esc(inf.id)}">Terminar y registrar</button>
+    <button type="button" class="btn xs ghost" data-action="enf-inf-del" data-id="${esc(inf.id)}">Quitar</button></span></div>
+  </div>`;
+}
+function enfInfusionsHTML() {
+  const list = enfActiveInfusions();
+  return `<section class="section">
+    <div class="section-head"><h2 class="section-title">Infusiones en curso</h2><button type="button" class="btn xs soft" data-action="enf-inf-new">+ Nueva infusión</button></div>
+    ${list.length ? `<div class="stack">${list.map((i) => enfInfusionCardHTML(i)).join('')}</div>` : `<div class="empty">Sin venoclisis o bombas registradas. Agrega una y Axo avisará antes de que se acabe la bolsa.</div>`}
+  </section>`;
+}
+function enfOpenInfusionForm() {
+  const ps = sortPatients();
+  if (!ps.length) { toast('Primero registra un paciente.', 'warn'); return; }
+  openModal({
+    title: 'Nueva infusión en curso', sub: 'Venoclisis o bomba de infusión',
+    html: `<form data-form="enf-infusion" autocomplete="off">
+      <div class="form-grid">
+        <div class="field span2"><label>Paciente</label><select name="patientId">${ps.map((p) => `<option value="${esc(p.id)}">Cama ${esc(p.bed || '—')} · ${esc(p.name)}</option>`).join('')}</select></div>
+        <div class="field span2"><label>Solución / medicamento</label><input name="solution" type="text" required maxlength="160" placeholder="p. ej. SF 0.9% 1000 ml, Hartmann, noradrenalina…"></div>
+        <div class="field"><label>Volumen total (ml)</label><input name="volumeMl" type="number" inputmode="decimal" min="1" step="1" required placeholder="1000"></div>
+        <div class="field"><label>Velocidad (ml/h)</label><input name="rateMlH" type="number" inputmode="decimal" min="0.1" step="0.1" required placeholder="125"></div>
+        <div class="field span2"><label>Hora de inicio</label><input name="startedAt" type="datetime-local" value="${toLocalInput(Date.now())}" required></div>
+      </div>
+      <div class="hint" style="margin-top:8px">La cuenta regresiva es estimada según volumen y velocidad. Axo avisa 15 min antes del término calculado.</div>
+      <div class="form-actions"><button type="button" class="btn soft" data-action="modal-close">Cancelar</button><button type="submit" class="btn primary">Iniciar seguimiento</button></div>
+    </form>`
+  });
+}
+function enfCheckInfusionAlerts(now = Date.now()) {
+  for (const inf of enfActiveInfusions()) {
+    const c = enfInfusionCalc(inf, now);
+    const key = inf.id + (c.done ? ':done' : ':low');
+    if ((c.done || c.minsLeft <= 15) && !ENF.infAlerted.has(key)) {
+      ENF.infAlerted.add(key);
+      const p = patById(inf.patientId);
+      toast(c.done ? `Infusión terminada: ${inf.solution} · Cama ${p?.bed || '—'}.` : `Infusión por terminar en ~${Math.max(1, Math.round(c.minsLeft))} min: ${inf.solution} · Cama ${p?.bed || '—'}.`, c.done ? 'danger' : 'warn', 7000);
+      if (state.settings.sound) { ensureAudio(); playBeeps(c.done ? 'overdue' : 'soon'); }
+      if (state.settings.vibrate) vibrate(c.done ? 'overdue' : 'soon');
+    }
+  }
+}
+
+/* ---------- Nota de evolución narrativa ---------- */
+function enfGenerateNote(p, now = Date.now()) {
+  const w = dayWindow(now);
+  const lv = latestVital(p.id);
+  const sc = lv ? enfScores(p, lv) : null;
+  const applied = state.tasks.filter((t) => t.patientId === p.id && t.status === 'applied' && t.appliedAt && toMs(t.appliedAt) >= w.start && toMs(t.appliedAt) <= now)
+    .sort((a, b) => toMs(a.appliedAt) - toMs(b.appliedAt));
+  const skipped = state.tasks.filter((t) => t.patientId === p.id && t.status === 'skipped' && t.scheduledAt && toMs(t.scheduledAt) >= w.start && toMs(t.scheduledAt) <= w.end);
+  const bal = fluidTotals(p.id, w.start, Math.min(now, w.end));
+  const picto = (state.pictoEvents || []).filter((e) => e.patientId === p.id && toMs(e.at) >= w.start);
+  const scales = SCALE_ORDER.map((k) => { const a = latestAssessment(p.id, k); return a ? `${SCALES[k].name} ${a.score}${SCALES[k].unit}` : null; }).filter(Boolean);
+  const L = [];
+  L.push(`NOTA DE EVOLUCIÓN DE ENFERMERÍA — ${fmtDateTime(now)}`);
+  L.push(`Paciente: ${p.name} · Cama ${p.bed || '—'} · ${p.age ? p.age + ' años' : 'edad no registrada'}${p.sex ? ' · ' + sexLabel(p.sex) : ''}.`);
+  L.push(`Diagnóstico: ${p.dx || 'no registrado'}. Alergias: ${hasAllergy(p) ? p.allergies : 'ninguna registrada'}.`);
+  if (lv) L.push(`Signos vitales de las ${fmtTime(lv.at)}: ${vitalValueText(lv)}${sc ? `. Semáforo: NEWS2 ${sc.news}, qSOFA ${sc.qsofa}, MEWS ${sc.mews}${sc.pews != null ? `, PEWS ${sc.pews}` : ''} (${sc.levelText.toLowerCase()})` : ''}.`);
+  else L.push('Signos vitales: sin toma registrada en este turno.');
+  if (scales.length) L.push(`Escalas recientes: ${scales.join(', ')}.`);
+  if (applied.length) L.push(`Medicamentos y procedimientos aplicados: ${applied.map((t) => `${t.name}${t.dose ? ' ' + t.dose : ''}${t.route ? ' ' + t.route : ''} (${fmtTime(t.appliedAt)})`).join('; ')}.`);
+  else L.push('Sin aplicaciones registradas en el turno.');
+  if (skipped.length) L.push(`Indicaciones omitidas: ${skipped.map((t) => `${t.name} (${t.skippedReason || 'sin motivo'})`).join('; ')}.`);
+  L.push(`Balance hídrico del día: ingresos ${fmtMl(bal.in)}, egresos ${fmtMl(bal.out)}, neto ${signed(bal.net)} ml.`);
+  const infs = enfActiveInfusions().filter((i) => i.patientId === p.id);
+  if (infs.length) L.push(`Infusiones en curso: ${infs.map((i) => { const c = enfInfusionCalc(i, now); return `${i.solution} a ${i.rateMlH} ml/h, restan ~${Math.round(c.remaining)} ml`; }).join('; ')}.`);
+  if (picto.length) L.push(`Comunicación del paciente (tablero pictográfico): ${picto.map((e) => `${e.label} ${fmtTime(e.at)}`).join(', ')}.`);
+  if (p.notes) L.push(`Observaciones: ${p.notes.replace(/\s+/g, ' ').trim()}`);
+  L.push(`Plan: continuar vigilancia e indicaciones programadas; revalorar signos según evolución.`);
+  L.push(`Enfermero(a): ${state.settings.nurseName || '—'}. Borrador generado por Enfermia con Axo; revisar y completar según valoración.`);
+  return L.join('\n');
+}
+function enfOpenNote(patientId) {
+  const p = patById(patientId);
+  if (!p) return;
+  const saved = (state.notes || []).filter((n) => n.patientId === p.id).sort((a, b) => toMs(b.at) - toMs(a.at));
+  openModal({
+    title: 'Nota de evolución', sub: `Cama ${p.bed || '—'} · ${p.name}`,
+    html: `${axoBubble('Te redacté un borrador con lo registrado hoy. Edítalo antes de guardarlo; quedará sellado en la bitácora.')}
+      <form data-form="enf-note" style="margin-top:10px">
+        <input type="hidden" name="patientId" value="${esc(p.id)}">
+        <div class="field"><label>Borrador de nota</label><textarea name="text" rows="14" maxlength="8000" style="min-height:300px">${esc(enfGenerateNote(p))}</textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn soft" data-action="enf-note-copy" data-id="${esc(p.id)}">Copiar borrador</button>
+          <button type="submit" class="btn primary">Guardar nota</button>
+        </div>
+      </form>
+      ${saved.length ? `<div class="section-title" style="margin-top:14px">Notas guardadas</div><div class="stack" style="margin-top:8px">${saved.slice(0, 5).map((n) => `<div class="card tight"><div class="small muted">${esc(fmtDateTime(toMs(n.at)))}</div><div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(n.text.slice(0, 500))}${n.text.length > 500 ? '…' : ''}</div></div>`).join('')}</div>` : ''}`
+  });
+}
+
+/* ---------- Protocolos del hospital en contexto ---------- */
+function enfProtocolsFor(text) {
+  enfEnsureState();
+  const n = normText(text || '');
+  return state.protocols.filter((pr) => pr.keyword && n.includes(normText(pr.keyword)));
+}
+function enfProtocolHTML(text) {
+  const list = enfProtocolsFor(text);
+  if (!list.length) return '';
+  return list.map((pr) => `<div class="alert-banner info" style="align-items:flex-start;margin-top:8px"><span>📋</span><span><strong>Protocolo local · ${esc(pr.title)}:</strong><br><span style="white-space:pre-wrap">${esc(pr.body)}</span></span></div>`).join('');
+}
+function enfOpenProtocols() {
+  enfEnsureState();
+  openModal({
+    title: 'Protocolos del hospital', sub: 'Guías locales que aparecen al abrir el medicamento o procedimiento',
+    html: `<form data-form="enf-protocol" autocomplete="off">
+        <div class="form-grid">
+          <div class="field"><label>Título</label><input name="title" type="text" required maxlength="120" placeholder="p. ej. Vancomicina en mi hospital"></div>
+          <div class="field"><label>Palabra clave</label><input name="keyword" type="text" required maxlength="80" placeholder="p. ej. vancomicina"></div>
+          <div class="field span2"><label>Texto del protocolo</label><textarea name="body" required maxlength="4000" placeholder="Dilución local, velocidad, vigilancia, a quién avisar…"></textarea></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn primary">Guardar protocolo</button></div>
+      </form>
+      <div class="stack" style="margin-top:12px">
+        ${state.protocols.length ? state.protocols.map((pr) => `<div class="card tight"><div class="between"><strong>${esc(pr.title)}</strong><button type="button" class="btn xs ghost" data-action="enf-protocol-del" data-id="${esc(pr.id)}">Eliminar</button></div>
+          <div class="small muted">Aparece cuando la indicación contiene “${esc(pr.keyword)}”.</div>
+          <div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(pr.body)}</div></div>`).join('')
+        : '<div class="empty">Aún no hay protocolos guardados.</div>'}
+      </div>`
+  });
+}
+
+/* ---------- Tablero pictográfico ---------- */
+const ENF_PICTOS = [
+  ['😖', 'Dolor'], ['🥶', 'Frío'], ['🥵', 'Calor'], ['💧', 'Sed'], ['🚻', 'Baño'], ['😰', 'Ansiedad'],
+  ['🤢', 'Náusea'], ['😮‍💨', 'Falta el aire'], ['🛏️', 'Cambiar posición'], ['💡', 'Luz'], ['🔕', 'Silencio'], ['👨‍👩‍👧', 'Familia']
+];
+function enfOpenPicto(patientId) {
+  const p = patById(patientId);
+  if (!p) return;
+  openModal({
+    title: 'Tablero pictográfico', sub: `Cama ${p.bed || '—'} · ${p.name} · toca lo que necesites`,
+    html: `${axoBubble('Muéstrale la pantalla al paciente. Al tocar una imagen queda anotado con la hora en su registro.')}
+      <div class="picto-grid" style="margin-top:12px">
+        ${ENF_PICTOS.map(([ico, label]) => `<button type="button" class="picto-btn" data-action="enf-picto-tap" data-id="${esc(p.id)}" data-label="${esc(label)}"><span class="p-ico">${ico}</span>${esc(label)}</button>`).join('')}
+      </div>`
+  });
+}
+
+/* ---------- Radar de carga y pulso del turno ---------- */
+function enfRadarHTML(now = Date.now()) {
+  const hours = 12;
+  const buckets = Array.from({ length: hours }, (_, i) => {
+    const start = startOfDay(now) + (new Date(now).getHours() + i) * 3600000;
+    return { start, label: fmtTime(start).slice(0, 2) + 'h', count: 0, weight: 0, tasks: [] };
+  });
+  for (const t of pendingTasks(now)) {
+    const ms = toMs(t.scheduledAt);
+    const idx = Math.floor((ms - buckets[0].start) / 3600000);
+    if (idx < 0 || idx >= hours) continue;
+    const p = patOf(t);
+    buckets[idx].count++;
+    buckets[idx].weight += 1 + (p && p.priority === 'grave' ? 1 : p && p.priority === 'vigilancia' ? 0.5 : 0);
+    buckets[idx].tasks.push(t);
+  }
+  const maxW = Math.max(1, ...buckets.map((b) => b.weight));
+  const peak = buckets.reduce((a, b) => (b.weight > a.weight ? b : a), buckets[0]);
+  const calm = buckets.slice(1).find((b) => b.count <= 1);
+  const advance = peak.tasks.filter((t) => t.kind === 'proc').slice(0, 3);
+  const sum = daySummary(now);
+  const w = dayWindow(now);
+  const appliedToday = state.tasks.filter((t) => t.status === 'applied' && t.appliedAt && t.scheduledAt && toMs(t.appliedAt) >= w.start);
+  const delays = appliedToday.map((t) => (toMs(t.appliedAt) - toMs(t.scheduledAt)) / 60000).filter((x) => Number.isFinite(x));
+  const avgDelay = delays.length ? Math.round(delays.reduce((a, b) => a + b, 0) / delays.length) : null;
+  const omitted = state.tasks.filter((t) => t.status === 'skipped' && t.scheduledAt && toMs(t.scheduledAt) >= w.start && toMs(t.scheduledAt) <= w.end).length;
+  return `<section class="section">
+    <div class="section-head"><h2 class="section-title">Radar de carga · próximas 12 h</h2><span class="pill ${peak.count >= 5 ? 'overdue' : peak.count >= 3 ? 'soon' : 'applied'}">Pico ${esc(peak.label)} · ${peak.count} tarea(s)</span></div>
+    <div class="card">
+      <div class="radar-bars">${buckets.map((b) => `<div class="radar-col"><span class="small bold">${b.count || ''}</span><div class="radar-bar ${b === peak && b.count >= 3 ? 'peak' : b.count <= 1 ? 'calm' : ''}" style="height:${Math.max(6, Math.round((b.weight / maxW) * 58))}px"></div><span class="radar-lab">${esc(b.label)}</span></div>`).join('')}</div>
+      <div class="small" style="margin-top:10px">${peak.count >= 3 ? `⚠️ Se prevé un pico a las <strong>${esc(fmtTime(peak.start))}</strong> con ${peak.count} indicaciones. ${advance.length ? 'Podrías adelantar tareas seguras: ' + esc(advance.map((t) => t.name).join(', ')) + '.' : 'Prepara medicamentos y material con anticipación.'}` : 'Carga repartida sin picos fuertes en las próximas horas.'}
+      ${calm ? `<br>☕ Pausa posible alrededor de las <strong>${esc(fmtTime(calm.start))}</strong> (${calm.count} tarea(s) en esa hora).` : ''}</div>
+      <div class="stat-grid" style="margin-top:12px">
+        <div class="stat ok"><div class="n">${sum.pct}%</div><div class="l">Cumplimiento</div></div>
+        <div class="stat accent"><div class="n">${avgDelay == null ? '—' : (avgDelay > 0 ? '+' : '') + avgDelay + ' min'}</div><div class="l">Respuesta prom.</div></div>
+        <div class="stat danger"><div class="n">${sum.overdue}</div><div class="l">Vencidas</div></div>
+        <div class="stat warn"><div class="n">${omitted}</div><div class="l">Omitidas hoy</div></div>
+      </div>
+      <div class="hint" style="margin-top:8px">Pulso del turno: cumplimiento, tiempo de respuesta promedio contra la hora programada y tareas omitidas de hoy.</div>
+    </div>
+  </section>`;
+}
+
+
+/* ---------- QR offline (codificador propio, modo byte, nivel M, v1–v6) ---------- */
+const ENF_QR = (() => {
+  const EXP = new Array(512), LOG = new Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+  function rsGen(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= mul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+  function rsEncode(data, deg) {
+    const gen = rsGen(deg);
+    const res = new Array(deg).fill(0);
+    for (const b of data) {
+      const factor = b ^ res.shift();
+      res.push(0);
+      for (let i = 0; i < deg; i++) res[i] ^= mul(gen[i + 1], factor);
+    }
+    return res;
+  }
+  // version: [totalCodewords, ecPorBloque, bloques, centrosAlineacion, bitsRestantes]
+  const SPEC = {
+    1: [26, 10, 1, [], 0], 2: [44, 16, 1, [6, 18], 7], 3: [70, 26, 1, [6, 22], 7],
+    4: [100, 18, 2, [6, 26], 7], 5: [134, 24, 2, [6, 30], 7], 6: [172, 16, 4, [6, 34], 7]
+  };
+  function dataCapacity(v) { const s = SPEC[v]; return s[0] - s[1] * s[2]; }
+  function encodeBytes(bytes) {
+    let version = 0;
+    for (let v = 1; v <= 6; v++) {
+      if (4 + 8 + bytes.length * 8 <= dataCapacity(v) * 8) { version = v; break; }
+    }
+    if (!version) return null;
+    const cap = dataCapacity(version);
+    const bits = [];
+    const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    push(0b0100, 4); push(bytes.length, 8);
+    for (const b of bytes) push(b, 8);
+    const term = Math.min(4, cap * 8 - bits.length);
+    for (let i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    const pads = [0xec, 0x11];
+    for (let i = 0; data.length < cap; i++) data.push(pads[i % 2]);
+    const [, ecLen, blocks] = SPEC[version];
+    const per = cap / blocks;
+    const dataBlocks = [], ecBlocks = [];
+    for (let b = 0; b < blocks; b++) {
+      const blk = data.slice(b * per, (b + 1) * per);
+      dataBlocks.push(blk);
+      ecBlocks.push(rsEncode(blk, ecLen));
+    }
+    const final = [];
+    for (let i = 0; i < per; i++) for (let b = 0; b < blocks; b++) final.push(dataBlocks[b][i]);
+    for (let i = 0; i < ecLen; i++) for (let b = 0; b < blocks; b++) final.push(ecBlocks[b][i]);
+    return { version, codewords: final };
+  }
+  function matrix(bytes) {
+    const enc = encodeBytes(bytes);
+    if (!enc) return null;
+    const v = enc.version, size = 17 + v * 4;
+    const mod = Array.from({ length: size }, () => new Array(size).fill(null));
+    const set = (r, c, val) => { if (r >= 0 && r < size && c >= 0 && c < size) mod[r][c] = val; };
+    const finder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+        const r = r0 + dr, c = c0 + dc;
+        if (r < 0 || r >= size || c < 0 || c >= size) continue;
+        const inRing = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6);
+        const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+        mod[r][c] = (inRing || inCore) ? 1 : 0;
+      }
+    };
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    for (let i = 8; i < size - 8; i++) { mod[6][i] = i % 2 === 0 ? 1 : 0; mod[i][6] = i % 2 === 0 ? 1 : 0; }
+    for (const r of SPEC[v][3]) for (const c of SPEC[v][3]) {
+      if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+        mod[r + dr][c + dc] = (Math.max(Math.abs(dr), Math.abs(dc)) !== 1) ? 1 : 0;
+      }
+    }
+    mod[size - 8][8] = 1; // módulo oscuro
+    // reservar formato
+    for (let i = 0; i < 9; i++) { if (mod[8][i] === null) mod[8][i] = 0; if (mod[i][8] === null) mod[i][8] = 0; }
+    for (let i = 0; i < 8; i++) { mod[8][size - 1 - i] = 0; mod[size - 1 - i][8] = 0; }
+    mod[size - 8][8] = 1;
+    // datos en zigzag con máscara 0
+    const bits = [];
+    for (const cw of enc.codewords) for (let i = 7; i >= 0; i--) bits.push((cw >> i) & 1);
+    for (let i = 0; i < SPEC[v][4]; i++) bits.push(0);
+    let bi = 0, upward = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col = 5;
+      for (let n = 0; n < size; n++) {
+        const row = upward ? size - 1 - n : n;
+        for (const c of [col, col - 1]) {
+          if (mod[row][c] !== null) continue;
+          let bit = bi < bits.length ? bits[bi++] : 0;
+          if ((row + c) % 2 === 0) bit ^= 1; // máscara 0
+          mod[row][c] = bit;
+        }
+      }
+      upward = !upward;
+    }
+    // información de formato: nivel M (00) + máscara 0
+    const data5 = 0b00000;
+    let rem = data5;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+    const fmt = ((data5 << 10) | (rem & 0x3ff)) ^ 0x5412;
+    const fbit = (i) => (fmt >> i) & 1;
+    const pos1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+    pos1.forEach(([r, c], i) => { mod[r][c] = fbit(14 - i); });
+    for (let i = 0; i < 7; i++) mod[size - 1 - i][8] = fbit(14 - i);
+    for (let i = 0; i < 8; i++) mod[8][size - 8 + i] = fbit(7 - i);
+    mod[size - 8][8] = 1;
+    return mod;
+  }
+  function draw(canvas, text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    const mod = matrix(bytes);
+    if (!mod) return false;
+    const size = mod.length, quiet = 4, scale = 8;
+    canvas.width = (size + quiet * 2) * scale;
+    canvas.height = (size + quiet * 2) * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+      if (mod[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+    }
+    return true;
+  }
+  return { draw, maxBytes: 100 };
+})();
+
+/* ---------- Relevo por QR sin internet ---------- */
+function enfB64Encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function enfB64Decode(b64) {
+  const s = b64.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(s + '='.repeat((4 - s.length % 4) % 4));
+  const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function enfHandoverPayload(patientId = null) {
+  const now = Date.now();
+  const ps = patientId ? [patById(patientId)].filter(Boolean) : sortPatients();
+  const data = {
+    app: 'Enfermia', kind: 'relevo', at: iso(now), by: state.settings.nurseName || '',
+    patients: ps.map((p) => ({
+      name: p.name, age: p.age, sex: p.sex, bed: p.bed, priority: p.priority, dx: p.dx,
+      allergies: p.allergies, weight: p.weight, diet: p.diet, access: p.access, notes: p.notes,
+      admitted: p.admitted,
+      vitals: vitalsOf(p.id).slice(-3),
+      tasks: state.tasks.filter((t) => t.patientId === p.id && (t.status === 'pending' || t.status === 'prn'))
+        .map((t) => ({ name: t.name, dose: t.dose, route: t.route, kind: t.kind, repeatHours: t.repeatHours, prn: t.prn, scheduledAt: t.scheduledAt, dilution: t.dilution, notes: t.notes, lastAppliedAt: t.lastAppliedAt })),
+      fluidsToday: fluidTotals(p.id, startOfDay(now), Math.min(now, endOfDay(now))),
+      infusions: enfActiveInfusions().filter((i) => i.patientId === p.id)
+        .map((i) => ({ solution: i.solution, volumeMl: i.volumeMl, rateMlH: i.rateMlH, startedAt: i.startedAt }))
+    }))
+  };
+  return JSON.stringify(data);
+}
+function enfOpenHandover(patientId = null) {
+  const payload = enfB64Encode(enfHandoverPayload(patientId));
+  const chunk = 84;
+  const total = Math.ceil(payload.length / chunk);
+  const id = Math.random().toString(36).slice(2, 7).toUpperCase();
+  ENF.qrFrames = [];
+  for (let i = 0; i < total; i++) {
+    ENF.qrFrames.push(`ENF1|${id}|${i + 1}/${total}|${payload.slice(i * chunk, (i + 1) * chunk)}`);
+  }
+  ENF.qrIdx = 0;
+  openModal({
+    title: 'Relevo por QR sin internet',
+    sub: patientId ? 'Entrega de un paciente' : 'Entrega del turno completo',
+    html: `${axoBubble(total > 1 ? `Son ${total} códigos que rotan solos. Tu compañera abre “Recibir relevo” y apunta la cámara hasta completar todas las partes.` : 'Tu compañera abre “Recibir relevo” y escanea este código.')}
+      <div class="qr-box" style="margin-top:12px"><canvas id="enfQrCanvas" width="320" height="320"></canvas></div>
+      <div class="between" style="margin-top:10px">
+        <button type="button" class="btn soft sm" data-action="enf-qr-prev">◀ Anterior</button>
+        <strong id="enfQrLabel">Parte 1 de ${total}</strong>
+        <button type="button" class="btn soft sm" data-action="enf-qr-next">Siguiente ▶</button>
+      </div>
+      <div class="hint" style="margin-top:8px">Sin servidor ni cuentas: los datos viajan solo entre los dos teléfonos. No compartas estos códigos con personas ajenas al turno.</div>
+      <div class="btn-group" style="margin-top:10px">
+        <button type="button" class="btn soft" data-action="enf-qr-copy">Copiar texto del relevo</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>`
+  });
+  enfDrawQr();
+  clearInterval(ENF.qrTimer);
+}
+function enfDrawQr() {
+  const canvas = $('#enfQrCanvas');
+  const label = $('#enfQrLabel');
+  if (!canvas || !ENF.qrFrames.length) return;
+  ENF_QR.draw(canvas, ENF.qrFrames[ENF.qrIdx]);
+  if (label) label.textContent = `Parte ${ENF.qrIdx + 1} de ${ENF.qrFrames.length}`;
+}
+function enfStopScan() {
+  clearInterval(ENF.scanTimer); ENF.scanTimer = null;
+  clearInterval(ENF.qrTimer); ENF.qrTimer = null;
+  if (ENF.scanStream) { ENF.scanStream.getTracks().forEach((t) => t.stop()); ENF.scanStream = null; }
+}
+function enfOpenReceive() {
+  ENF.scanParts = {};
+  const hasDetector = 'BarcodeDetector' in window;
+  openModal({
+    title: 'Recibir relevo por QR', sub: 'Escanea las partes o pega el texto',
+    html: `${axoBubble(hasDetector ? 'Apunta la cámara a los códigos de tu compañera. Voy juntando las partes automáticamente.' : 'Este navegador no trae lector de QR integrado. Puedes pegar el texto del relevo como respaldo.')}
+      ${hasDetector ? '<video id="enfScanVideo" playsinline muted style="width:100%;border-radius:14px;margin-top:12px;background:#000;aspect-ratio:4/3;object-fit:cover"></video><div class="hint" id="enfScanStatus" style="margin-top:8px">Iniciando cámara…</div>' : ''}
+      <form data-form="enf-receive" style="margin-top:12px">
+        <div class="field"><label>O pega aquí el texto del relevo</label><textarea name="payload" rows="4" placeholder="ENF1|… (una o varias partes, una por línea)"></textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn soft" data-action="modal-close">Cancelar</button>
+          <button type="submit" class="btn primary">Importar relevo</button>
+        </div>
+      </form>`
+  });
+  if (hasDetector) enfStartScan();
+}
+async function enfStartScan() {
+  const status = $('#enfScanStatus');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    ENF.scanStream = stream;
+    const video = $('#enfScanVideo');
+    if (!video) { enfStopScan(); return; }
+    video.srcObject = stream;
+    await video.play();
+    const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+    if (status) status.textContent = 'Buscando códigos… mantén el teléfono firme.';
+    ENF.scanTimer = setInterval(async () => {
+      try {
+        const codes = await detector.detect(video);
+        for (const code of codes) {
+          const done = enfCollectPart(code.rawValue || '');
+          if (done) return;
+        }
+      } catch (e) { /* sigue intentando */ }
+    }, 350);
+  } catch (e) {
+    if (status) status.textContent = 'No se pudo abrir la cámara (permiso denegado o no disponible). Pega el texto del relevo abajo.';
+  }
+}
+function enfCollectPart(text) {
+  const m = /^ENF1\|([A-Z0-9]+)\|(\d+)\/(\d+)\|([A-Za-z0-9\-_]+)$/.exec(String(text).trim());
+  if (!m) return false;
+  const [, id, idx, total, chunk] = m;
+  if (!ENF.scanParts[id]) ENF.scanParts[id] = { total: Number(total), parts: {} };
+  ENF.scanParts[id].parts[Number(idx)] = chunk;
+  const got = Object.keys(ENF.scanParts[id].parts).length;
+  const status = $('#enfScanStatus');
+  if (status) status.textContent = `Partes recibidas: ${got} de ${total}. Sigue apuntando…`;
+  if (navigator.vibrate && state.settings.vibrate) navigator.vibrate(60);
+  if (got >= Number(total)) {
+    const payload = Array.from({ length: Number(total) }, (_, i) => ENF.scanParts[id].parts[i + 1]).join('');
+    enfStopScan();
+    enfImportHandover(payload);
+    return true;
+  }
+  return false;
+}
+function enfImportHandover(payloadB64) {
+  let data;
+  try { data = JSON.parse(enfB64Decode(payloadB64)); }
+  catch (e) { toast('El relevo no se pudo leer: texto incompleto o dañado.', 'danger', 6000); return; }
+  if (!data || data.app !== 'Enfermia' || !Array.isArray(data.patients)) {
+    toast('Ese código no es un relevo de Enfermia.', 'danger', 6000); return;
+  }
+  confirmModal({
+    title: 'Importar relevo', danger: false, confirmLabel: 'Importar pacientes',
+    text: `Relevo de ${data.by || 'compañera/o'} (${fmtDateTime(toMs(data.at))}) con ${data.patients.length} paciente(s): ${data.patients.map((p) => 'Cama ' + (p.bed || '—') + ' ' + p.name).join(', ')}. Se agregarán a tus pacientes actuales sin borrar los que ya tienes.`,
+    onConfirm: () => {
+      enfEnsureState();
+      let added = 0;
+      for (const rp of data.patients) {
+        const p = {
+          id: uid('pat'), name: str(rp.name || 'Sin nombre', 120), age: str(rp.age, 4),
+          sex: ['F', 'M', 'Otro', ''].includes(rp.sex) ? rp.sex : '', bed: str(rp.bed, 40),
+          admitted: validIso(rp.admitted) ? rp.admitted : iso(),
+          priority: ['grave', 'vigilancia', 'estable'].includes(rp.priority) ? rp.priority : 'estable',
+          dx: str(rp.dx, 500), allergies: str(rp.allergies, 500), notes: str(rp.notes, 3000),
+          weight: rp.weight == null ? '' : str(rp.weight, 10), diet: str(rp.diet, 200),
+          access: str(rp.access, 200), createdAt: iso()
+        };
+        state.patients.push(p); added++;
+        for (const v of (rp.vitals || []).slice(-3)) {
+          const nv = { id: uid('vit'), patientId: p.id, at: validIso(v.at) ? v.at : iso() };
+          for (const k of VITAL_KEYS) nv[k] = numOrNull(v[k]);
+          state.vitals.push(nv);
+        }
+        for (const t of (rp.tasks || [])) {
+          state.tasks.push({
+            id: uid('task'), patientId: p.id, name: str(t.name || 'Indicación', 200), dose: str(t.dose, 80),
+            route: str(t.route, 60), kind: t.kind === 'proc' ? 'proc' : 'med',
+            repeatHours: Math.min(72, Math.max(0, Math.round(num(t.repeatHours, 0)))),
+            prn: !!t.prn, scheduledAt: t.prn ? null : (validIso(t.scheduledAt) ? t.scheduledAt : iso()),
+            status: t.prn ? 'prn' : 'pending', dilution: str(t.dilution, 600), notes: str(t.notes, 1500),
+            createdAt: iso(), appliedAt: null, appliedScheduledFor: null, appliedBy: '', appliedNote: '',
+            skippedReason: '', lastAppliedAt: validIso(t.lastAppliedAt) ? t.lastAppliedAt : null,
+            parentId: null, nextId: null, templateId: null
+          });
+        }
+        for (const inf of (rp.infusions || [])) {
+          state.infusions.push({
+            id: uid('inf'), patientId: p.id, solution: str(inf.solution, 160),
+            volumeMl: num(inf.volumeMl, 0), rateMlH: num(inf.rateMlH, 0),
+            startedAt: validIso(inf.startedAt) ? inf.startedAt : iso(), status: 'active'
+          });
+        }
+      }
+      enfAudit('relevo-recibido', `Relevo importado por QR: ${added} paciente(s) de ${data.by || 'compañera/o'}.`);
+      saveState(true); closeModal(); ui.view = 'patients'; render(true); checkAlerts();
+      toast(`Relevo importado: ${added} paciente(s) agregados. Revisa alergias e indicaciones antes de aplicar.`, 'ok', 6500);
+    }
+  });
+}
+
+
+/* ---------- Manos libres y podcast de relevo ---------- */
+function enfSpeak(text) {
+  if (!('speechSynthesis' in window)) { toast('Este navegador no puede leer en voz alta (speechSynthesis no disponible).', 'warn', 6000); return false; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-MX';
+  u.rate = 0.98;
+  const voice = speechSynthesis.getVoices().find((v) => /^es[-_]/i.test(v.lang));
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+  return true;
+}
+function enfPodcast() {
+  const text = buildSBAR()
+    .replace(/[=\-]{3,}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/SpO₂/g, 'saturación')
+    .replace(/SBAR/g, 'ese be a erre');
+  if (enfSpeak('Podcast de relevo. ' + text)) {
+    toast('Leyendo el relevo en voz alta. Toca “Detener voz” para parar.', 'info', 5000);
+  }
+}
+function enfVoiceCommand() {
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Rec) {
+    openModal({
+      title: 'Manos libres por voz',
+      html: `${axoBubble('Este navegador no trae reconocimiento de voz. Prueba en Chrome de Android; mientras tanto puedes usar los botones grandes del modo guantes.', 'alert')}
+        <div class="form-actions"><button type="button" class="btn primary" data-action="modal-close">Entendido</button></div>`
+    });
+    return;
+  }
+  openModal({
+    title: 'Manos libres por voz', sub: 'Di un comando, por ejemplo: “aplicar paracetamol cama 3”',
+    html: `${axoBubble('Te escucho. Di el medicamento y la cama; antes de aplicar te pediré confirmación.')}
+      <div class="card tight" style="margin-top:12px;text-align:center"><div style="font-size:2.4rem">🎙️</div><div class="small muted" id="enfVoiceStatus">Escuchando…</div></div>
+      <div class="hint" style="margin-top:8px">Comandos: “aplicar [medicamento] cama [número]”, “podcast de relevo”, “código de paro”, “infusiones”.</div>
+      <div class="form-actions"><button type="button" class="btn soft" data-action="modal-close">Cancelar</button></div>`
+  });
+  try {
+    const rec = new Rec();
+    ENF.recog = rec;
+    rec.lang = 'es-MX';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (ev) => {
+      const said = ev.results[0][0].transcript || '';
+      const st = $('#enfVoiceStatus');
+      if (st) st.textContent = 'Escuché: “' + said + '”';
+      setTimeout(() => enfHandleVoice(said), 450);
+    };
+    rec.onerror = () => { const st = $('#enfVoiceStatus'); if (st) st.textContent = 'No te escuché bien. Cierra y vuelve a intentarlo cerca del micrófono.'; };
+    rec.start();
+  } catch (e) {
+    toast('No se pudo iniciar el micrófono. Revisa el permiso de voz del navegador.', 'warn', 6000);
+  }
+}
+function enfHandleVoice(saidRaw) {
+  const said = normText(saidRaw);
+  if (/podcast|relevo.*(lee|escuchar)|lee.*relevo/.test(said)) { closeModal(); enfPodcast(); return; }
+  if (/codigo|paro/.test(said)) { closeModal(); enfOpenCode(); return; }
+  if (/infusion/.test(said)) { closeModal(); go('tools'); return; }
+  const m = said.match(/aplicar\s+(.+?)\s+cama\s+([a-z0-9]+)/);
+  if (!m) {
+    toast(`No entendí el comando “${saidRaw}”. Prueba: “aplicar paracetamol cama 3”.`, 'warn', 6500);
+    closeModal();
+    return;
+  }
+  const medWord = m[1].trim().split(/\s+/)[0];
+  const bed = m[2].trim();
+  const p = state.patients.find((x) => normText(x.bed) === bed);
+  if (!p) { toast(`No encontré un paciente en la cama ${bed}.`, 'warn', 6000); closeModal(); return; }
+  const candidates = state.tasks.filter((t) => t.patientId === p.id && (t.status === 'pending' || t.status === 'prn') && normText(t.name).includes(medWord));
+  if (!candidates.length) { toast(`No hay indicación pendiente de ${medWord} para la cama ${bed}.`, 'warn', 6000); closeModal(); return; }
+  candidates.sort((a, b) => toMs(a.scheduledAt || 0) - toMs(b.scheduledAt || 0));
+  const t = candidates[0];
+  const { risks } = enfSafetyCheck(t, p, {});
+  confirmModal({
+    title: 'Confirmar por voz', danger: risks.length > 0, confirmLabel: 'Sí, aplicar',
+    text: `Aplicar ${t.name}${t.dose ? ' ' + t.dose : ''}${t.route ? ' ' + t.route : ''} a ${p.name} (cama ${p.bed || '—'}) ahora.${risks.length ? '\n\n⚠️ Copiloto de seguridad:\n• ' + risks.join('\n• ') : ''}`,
+    onConfirm: () => {
+      const by = state.settings.nurseName || 'Enfermería';
+      const note = risks.length ? 'Aplicado por voz confirmando alerta del copiloto.' : 'Aplicado por comando de voz.';
+      const ok = t.prn ? applyPrnTemplate(t, Date.now(), by, note) : applyTaskNow(t, Date.now(), by, note);
+      if (ok) {
+        enfAudit('aplicacion-voz', `${t.name} aplicado por voz a cama ${p.bed || '—'} ${p.name}.${risks.length ? ' Con alerta confirmada: ' + risks.join(' ') : ''}`, p.id);
+        saveState(); render(false); checkAlerts();
+        toast(`Aplicado: ${t.name} · Cama ${p.bed || '—'}.`, 'ok', 4500);
+        enfSpeak(`Aplicado ${t.name}, cama ${p.bed || ''}.`);
+      } else toast('No se pudo aplicar (cambió de estado).', 'warn');
+    }
+  });
+}
+
+/* ---------- Cronómetro de código / paro ---------- */
+function enfOpenCode() {
+  if (!ENF.code) ENF.code = { running: false, startedAt: null, elapsed: 0, shocks: 0, adrenaline: [], events: [], metro: null, voice: false };
+  const c = ENF.code;
+  openModal({
+    title: 'Cronómetro de código / paro', sub: 'Compresiones a 110/min · adrenalina cada 3–5 min',
+    html: `<div class="card code-flash" id="enfCodeCard">
+        <div class="code-clock" id="enfCodeClock">${enfCodeFmt(c.elapsed)}</div>
+        <div class="small muted" style="text-align:center" id="enfCodeSub">${c.running ? 'Compresiones en curso…' : 'Listo para iniciar'}</div>
+        <div class="stat-grid" style="margin-top:12px">
+          <div class="stat danger"><div class="n" id="enfCodeAdrN">${c.adrenaline.length}</div><div class="l">Adrenalina</div></div>
+          <div class="stat warn"><div class="n" id="enfCodeAdrT">${enfAdrCountdown(c)}</div><div class="l">Siguiente dosis</div></div>
+          <div class="stat accent"><div class="n" id="enfCodeShockN">${c.shocks}</div><div class="l">Descargas</div></div>
+          <div class="stat ok"><div class="n">110</div><div class="l">Comp./min</div></div>
+        </div>
+      </div>
+      <div class="btn-group" style="margin-top:12px">
+        <button type="button" class="btn primary" data-action="enf-code-toggle" id="enfCodeToggle">${c.running ? 'Pausar' : 'Iniciar compresiones'}</button>
+        <button type="button" class="btn danger" data-action="enf-code-adrenaline">Adrenalina 1 mg</button>
+      </div>
+      <div class="btn-group" style="margin-top:8px">
+        <button type="button" class="btn soft" data-action="enf-code-shock">Descarga ⚡</button>
+        <button type="button" class="btn soft" data-action="enf-code-event" data-label="Acceso IV/IO">Acceso IV/IO</button>
+        <button type="button" class="btn soft" data-action="enf-code-event" data-label="Vía aérea avanzada">Vía aérea</button>
+      </div>
+      <div class="btn-group" style="margin-top:8px">
+        <button type="button" class="btn ok" data-action="enf-code-event" data-label="ROSC (retorno de circulación)">ROSC</button>
+        <button type="button" class="btn ghost" data-action="enf-code-voice">${c.voice ? 'Voz: sí' : 'Voz: no'}</button>
+        <button type="button" class="btn ghost" data-action="enf-code-reset">Reiniciar</button>
+      </div>
+      <div class="section-title" style="margin-top:14px">Registro del evento</div>
+      <div class="card tight" style="margin-top:8px"><div class="list" id="enfCodeLog">${enfCodeLogHTML(c)}</div></div>
+      <div class="btn-group" style="margin-top:10px">
+        <button type="button" class="btn soft" data-action="enf-code-export">Exportar registro</button>
+        <button type="button" class="btn ghost" data-action="modal-close">Cerrar</button>
+      </div>
+      <div class="hint" style="margin-top:8px">Apoyo de registro y ritmo; sigue el protocolo de reanimación y las indicaciones del equipo médico.</div>`
+  });
+}
+function enfCodeFmt(ms) {
+  const s = Math.floor(ms / 1000);
+  return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+}
+function enfAdrCountdown(c) {
+  if (!c.adrenaline.length) return '—';
+  const last = c.adrenaline[c.adrenaline.length - 1];
+  const elapsed = enfCodeElapsed(c);
+  const remain = (last + 3 * 60000) - elapsed;
+  if (remain <= 0) return '¡Ahora!';
+  return enfCodeFmt(remain);
+}
+function enfCodeElapsed(c) {
+  return c.elapsed + (c.running && c.startedAt ? Date.now() - c.startedAt : 0);
+}
+function enfCodeLogHTML(c) {
+  if (!c.events.length) return '<div class="empty" style="border:0;background:transparent">Sin eventos registrados todavía.</div>';
+  return c.events.map((e) => `<div class="history-row"><div class="h-time">${enfCodeFmt(e.at)}</div><div class="h-main">${esc(e.label)}</div></div>`).join('');
+}
+function enfCodeRefresh() {
+  const c = ENF.code;
+  if (!c) return;
+  const clock = $('#enfCodeClock');
+  if (clock) clock.textContent = enfCodeFmt(enfCodeElapsed(c));
+  const adrT = $('#enfCodeAdrT');
+  if (adrT) adrT.textContent = enfAdrCountdown(c);
+  const log = $('#enfCodeLog');
+  if (log) log.innerHTML = enfCodeLogHTML(c);
+  const adrN = $('#enfCodeAdrN'); if (adrN) adrN.textContent = String(c.adrenaline.length);
+  const shockN = $('#enfCodeShockN'); if (shockN) shockN.textContent = String(c.shocks);
+}
+function enfCodeEvent(label) {
+  const c = ENF.code;
+  if (!c) return;
+  c.events.push({ at: enfCodeElapsed(c), label });
+  enfCodeRefresh();
+}
+function enfCodeToggle() {
+  const c = ENF.code;
+  if (!c) return;
+  if (c.running) {
+    c.elapsed = enfCodeElapsed(c);
+    c.running = false; c.startedAt = null;
+    clearInterval(c.metro); c.metro = null;
+    enfCodeEvent('Pausa de compresiones / revaloración');
+  } else {
+    c.running = true; c.startedAt = Date.now();
+    enfCodeEvent(c.elapsed ? 'Se reanudan compresiones' : 'Inicio de compresiones (110/min)');
+    clearInterval(c.metro);
+    c.metro = setInterval(() => {
+      const card = $('#enfCodeCard');
+      if (card) { card.classList.add('beat'); setTimeout(() => card.classList.remove('beat'), 130); }
+      if (navigator.vibrate && state.settings.vibrate) navigator.vibrate(35);
+      if (state.settings.sound) { ensureAudio(); playBeeps('soon'); }
+    }, Math.round(60000 / 110));
+    if (c.voice) enfSpeak('Compresiones iniciadas. Ciento diez por minuto.');
+  }
+  const btn = $('#enfCodeToggle');
+  if (btn) btn.textContent = c.running ? 'Pausar' : 'Iniciar compresiones';
+  const sub = $('#enfCodeSub');
+  if (sub) sub.textContent = c.running ? 'Compresiones en curso…' : 'En pausa';
+  enfCodeRefresh();
+}
+function enfCodeExport() {
+  const c = ENF.code;
+  if (!c) return;
+  const lines = [
+    'REGISTRO DE CÓDIGO / PARO — Enfermia',
+    `Fecha: ${fmtDateTime(Date.now())} · Enfermero(a): ${state.settings.nurseName || '—'}`,
+    `Duración registrada: ${enfCodeFmt(enfCodeElapsed(c))} · Adrenalina: ${c.adrenaline.length} dosis · Descargas: ${c.shocks}`,
+    '',
+    ...c.events.map((e) => `${enfCodeFmt(e.at)}  ${e.label}`)
+  ];
+  const text = lines.join('\n');
+  enfEnsureState();
+  state.codeLogs.push({ id: uid('code'), at: iso(), durationMs: enfCodeElapsed(c), adrenaline: c.adrenaline.length, shocks: c.shocks, text });
+  enfAudit('codigo-paro', `Registro de paro exportado: ${enfCodeFmt(enfCodeElapsed(c))}, ${c.adrenaline.length} adrenalina, ${c.shocks} descargas.`);
+  saveState();
+  try {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'registro-paro-enfermia.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Registro exportado y guardado en la app.', 'ok');
+  } catch (e) {
+    copyText(text).then((ok) => toast(ok ? 'Registro copiado al portapapeles.' : 'No se pudo exportar.', ok ? 'ok' : 'danger'));
+  }
+}
+
+/* ---------- Simulador de turno (práctica, datos separados) ---------- */
+function enfSimStart() {
+  ENF.sim = {
+    startedAt: Date.now(), tick: 0, score: 0, log: [], finished: false,
+    patients: [
+      { id: 'sim1', name: 'Don Refugio (simulado)', bed: 'S1', dx: 'Diabetes tipo 2, en ayuno', vitals: { sys: 128, dia: 78, fc: 88, fr: 18, temp: 36.8, spo2: 97, glu: 92, pain: 2 }, trend: 'hipo', stable: false },
+      { id: 'sim2', name: 'Lupita (simulada)', bed: 'S2', dx: 'Neumonía en tratamiento', vitals: { sys: 118, dia: 72, fc: 102, fr: 24, temp: 38.4, spo2: 93, glu: 130, pain: 4 }, trend: 'deterioro', stable: false },
+      { id: 'sim3', name: 'Elías (simulado)', bed: 'S3', dx: 'Postoperatorio, venoclisis', vitals: { sys: 122, dia: 76, fc: 84, fr: 17, temp: 37.1, spo2: 98, glu: 110, pain: 5 }, trend: 'via', stable: false }
+    ]
+  };
+  clearInterval(ENF.simTimer);
+  ENF.simTimer = setInterval(enfSimTick, 20000);
+  enfSimLog('Inicia el turno simulado. Los pacientes evolucionan solos cada 20 segundos (tiempo acelerado).');
+  render(true);
+}
+function enfSimLog(text) {
+  if (ENF.sim) ENF.sim.log.unshift({ at: Date.now(), text });
+}
+function enfSimTick() {
+  const sim = ENF.sim;
+  if (!sim || sim.finished) return;
+  sim.tick++;
+  for (const p of sim.patients) {
+    if (p.stable) continue;
+    const v = p.vitals;
+    if (p.trend === 'hipo') { v.glu = Math.max(38, v.glu - 14); v.fc += 4; if (v.glu < 70) enfSimLog(`⚠️ ${p.name}: glucemia ${v.glu} mg/dL, sudoroso y tembloroso.`); }
+    if (p.trend === 'deterioro') { v.fr += 2; v.spo2 = Math.max(84, v.spo2 - 2); v.fc += 5; v.temp = Math.round((v.temp + 0.2) * 10) / 10; v.sys -= 4; if (v.spo2 <= 90) enfSimLog(`⚠️ ${p.name}: SpO₂ ${v.spo2}%, FR ${v.fr}. Se está deteriorando.`); }
+    if (p.trend === 'via') { v.pain = Math.min(10, v.pain + 1); if (sim.tick === 2) enfSimLog(`⚠️ ${p.name}: la venoclisis dejó de gotear y hay dolor en el sitio de punción.`); }
+  }
+  if (ui.view === 'sim') render(false);
+}
+function enfSimAction(patientId, action) {
+  const sim = ENF.sim;
+  if (!sim || sim.finished) return;
+  const p = sim.patients.find((x) => x.id === patientId);
+  if (!p) return;
+  const v = p.vitals;
+  const good = (pts, msg) => { sim.score += pts; enfSimLog(`✅ ${msg} (+${pts})`); };
+  const bad = (pts, msg) => { sim.score -= pts; enfSimLog(`❌ ${msg} (−${pts})`); };
+  if (action === 'glucosa') {
+    if (p.trend === 'hipo' && v.glu < 70) { v.glu = 118; v.fc = 84; p.stable = true; good(30, `${p.name}: diste glucosa y revaloraste. Glucemia recuperada a 118.`); }
+    else if (p.trend === 'hipo') good(10, `${p.name}: revisaste glucemia a tiempo (${v.glu}). Sigue vigilando.`);
+    else bad(5, `${p.name}: glucosa sin indicación en este paciente.`);
+  } else if (action === 'oxigeno') {
+    if (p.trend === 'deterioro') { v.spo2 = Math.min(97, v.spo2 + 4); v.fr = Math.max(18, v.fr - 3); good(20, `${p.name}: oxígeno y posición semi-Fowler. SpO₂ sube a ${v.spo2}%.`); }
+    else bad(5, `${p.name}: oxígeno sin necesidad aparente.`);
+  } else if (action === 'avisar') {
+    if (p.trend === 'deterioro' && (v.spo2 <= 92 || v.fr >= 28)) { p.stable = true; v.spo2 = Math.min(96, v.spo2 + 3); good(30, `${p.name}: avisaste al médico con datos (NEWS2 alto). Se indica manejo y se estabiliza.`); }
+    else if (p.trend === 'hipo' && v.glu < 54) { p.stable = true; v.glu = 105; good(25, `${p.name}: aviso oportuno por hipoglucemia grave.`); }
+    else good(5, `${p.name}: aviso registrado; el médico pide seguir vigilando.`);
+  } else if (action === 'via') {
+    if (p.trend === 'via') { p.stable = true; v.pain = 2; good(25, `${p.name}: valoraste la vía, detectaste infiltración, retiraste y recanalizaste.`); }
+    else bad(5, `${p.name}: manipular la vía sin problema detectado no era la prioridad.`);
+  } else if (action === 'signos') {
+    good(10, `${p.name}: revaloraste signos completos: ${vitalValueText(v)}.`);
+  }
+  render(false);
+}
+function enfSimFinish() {
+  const sim = ENF.sim;
+  if (!sim) return;
+  sim.finished = true;
+  clearInterval(ENF.simTimer);
+  const unstable = sim.patients.filter((p) => !p.stable).length;
+  sim.score -= unstable * 15;
+  enfSimLog(`Fin del turno simulado. Puntaje final: ${sim.score}. Pacientes estabilizados: ${sim.patients.length - unstable}/${sim.patients.length}.`);
+  render(false);
+}
+function viewSim() {
+  const sim = ENF.sim;
+  if (!sim) {
+    return `<div><h1 class="page-title">Simulador de turno</h1><p class="small muted" style="margin-top:4px">Práctica sin riesgo, separado de tus datos reales.</p></div>
+      ${axoBubble('Tres pacientes sintéticos que evolucionan solos: una hipoglucemia, un deterioro respiratorio y una vía obstruida. Decide y te evalúo al final.')}
+      <button type="button" class="btn primary block" data-action="enf-sim-start">Iniciar turno simulado</button>
+      <button type="button" class="btn ghost block" data-nav="home">Volver</button>`;
+  }
+  return `<div class="between"><h1 class="page-title">Simulador de turno</h1><span class="pill accent">Puntaje ${sim.score}</span></div>
+    ${axoBubble(sim.finished ? 'Turno terminado. Revisa el registro y vuelve a intentarlo cuando quieras.' : 'El tiempo corre acelerado: cada 20 segundos los pacientes cambian. Revalora y actúa.')}
+    <div class="stack">
+      ${sim.patients.map((p) => {
+        const fake = { id: p.id, age: '60' };
+        const sc = enfScores(fake, p.vitals);
+        return `<div class="card">
+          <div class="between"><strong>Cama ${esc(p.bed)} · ${esc(p.name)}</strong><span class="pill ${p.stable ? 'applied' : sc.level === 'crit' ? 'overdue' : sc.level === 'warn' ? 'soon' : 'neutral'}">${p.stable ? 'Estable' : 'NEWS2 ' + sc.news}</span></div>
+          <div class="small muted">${esc(p.dx)}</div>
+          <div class="small" style="margin:6px 0">${esc(vitalValueText(p.vitals))}</div>
+          ${sim.finished || p.stable ? '' : `<div class="btn-group">
+            <button type="button" class="btn soft sm" data-action="enf-sim-act" data-id="${p.id}" data-act="signos">Revalorar signos</button>
+            <button type="button" class="btn soft sm" data-action="enf-sim-act" data-id="${p.id}" data-act="glucosa">Dar glucosa</button>
+            <button type="button" class="btn soft sm" data-action="enf-sim-act" data-id="${p.id}" data-act="oxigeno">Oxígeno + semi-Fowler</button>
+            <button type="button" class="btn soft sm" data-action="enf-sim-act" data-id="${p.id}" data-act="via">Revisar vía</button>
+            <button type="button" class="btn primary sm" data-action="enf-sim-act" data-id="${p.id}" data-act="avisar">Avisar al médico</button>
+          </div>`}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="card"><div class="section-title">Registro de la simulación</div>
+      <div class="stack" style="margin-top:8px">${sim.log.slice(0, 14).map((l) => `<div class="small">${esc(fmtTime(l.at))} · ${esc(l.text)}</div>`).join('') || '<div class="small muted">Sin eventos todavía.</div>'}</div>
+    </div>
+    ${sim.finished
+      ? `<button type="button" class="btn primary block" data-action="enf-sim-start">Jugar otro turno</button>`
+      : `<button type="button" class="btn danger block" data-action="enf-sim-finish">Terminar turno y evaluar</button>`}
+    <button type="button" class="btn ghost block" data-nav="home">Salir del simulador</button>`;
+}
+
+/* ---------- Herramientas y bitácora ---------- */
+function viewTools() {
+  enfEnsureState();
+  return `<div><h1 class="page-title">Herramientas de Axo</h1><p class="small muted" style="margin-top:4px">Todo funciona sin internet, en este teléfono.</p></div>
+    ${axoBubble('¿Qué necesitas? Relevo por QR, manos libres, infusiones, código de paro o practicar en el simulador.')}
+    <div class="tools-grid">
+      <button type="button" class="tool-btn" data-action="enf-handover"><span class="t-ico">📷</span>Relevo por QR</button>
+      <button type="button" class="tool-btn" data-action="enf-receive"><span class="t-ico">📥</span>Recibir relevo</button>
+      <button type="button" class="tool-btn" data-action="enf-voice"><span class="t-ico">🎙️</span>Manos libres</button>
+      <button type="button" class="tool-btn" data-action="enf-podcast"><span class="t-ico">🎧</span>Podcast de relevo</button>
+      <button type="button" class="tool-btn" data-action="enf-stop-voice"><span class="t-ico">🔇</span>Detener voz</button>
+      <button type="button" class="tool-btn" data-action="enf-code"><span class="t-ico">❤️‍🩹</span>Código / paro</button>
+      <button type="button" class="tool-btn" data-action="enf-sim"><span class="t-ico">🎓</span>Simulador</button>
+      <button type="button" class="tool-btn" data-action="enf-protocols"><span class="t-ico">📋</span>Protocolos</button>
+      <button type="button" class="tool-btn" data-action="enf-audit"><span class="t-ico">🔒</span>Bitácora</button>
+    </div>
+    ${enfInfusionsHTML()}
+    ${enfRadarHTML()}`;
+}
+function enfOpenAudit() {
+  enfEnsureState();
+  const rows = state.audit.slice(-30).reverse();
+  openModal({
+    title: 'Bitácora encadenada', sub: 'Cada registro lleva el sello (hash) del anterior',
+    html: `${axoBubble('Si alguien edita un registro guardado, la verificación lo detecta porque el sello deja de coincidir.')}
+      <div class="btn-group" style="margin-top:12px">
+        <button type="button" class="btn primary" data-action="enf-audit-verify">Verificar cadena</button>
+        <button type="button" class="btn soft" data-action="modal-close">Cerrar</button>
+      </div>
+      <div class="hint" id="enfAuditResult" style="margin-top:8px">${state.audit.length} registro(s) sellados en este dispositivo.</div>
+      <div class="stack" style="margin-top:12px">
+        ${rows.length ? rows.map((e) => `<div class="card tight"><div class="small muted">${esc(fmtDateTime(toMs(e.at)))} · ${esc(e.type)}</div>
+          <div class="small" style="margin-top:3px">${esc(e.text)}</div>
+          <div class="tiny muted" style="margin-top:4px;word-break:break-all">Sello: ${esc(String(e.hash).slice(0, 24))}…</div></div>`).join('')
+        : '<div class="empty">Aún no hay registros sellados. Se crean al aplicar, guardar notas, importar relevos y más.</div>'}
+      </div>`
+  });
+}
+
+
+/* ---------- Integración con la app existente ---------- */
+const _enfRender = render;
+render = function (scrollTop = false) {
+  if (ui.view === 'tools' || ui.view === 'sim') {
+    const view = $('#view');
+    if (!view) return;
+    const y = window.scrollY;
+    view.innerHTML = ui.view === 'tools' ? viewTools() : viewSim();
+    updateNavActive();
+    updateNavBadge();
+    if (scrollTop) window.scrollTo(0, 0); else window.scrollTo(0, y);
+    return;
+  }
+  _enfRender(scrollTop);
+};
+
+const _enfViewHome = viewHome;
+viewHome = function () {
+  let html = _enfViewHome();
+  html = html.replace('</section>', `<div class="greet-axo">${axoSVG(64)}</div></section>`);
+  const tools = `<section class="section">
+      <div class="section-head"><h2 class="section-title">Herramientas de Axo</h2><button type="button" class="btn xs ghost" data-action="enf-tools">Ver todas</button></div>
+      <div class="tools-grid">
+        <button type="button" class="tool-btn" data-action="enf-handover"><span class="t-ico">📷</span>Relevo QR</button>
+        <button type="button" class="tool-btn" data-action="enf-voice"><span class="t-ico">🎙️</span>Manos libres</button>
+        <button type="button" class="tool-btn" data-action="enf-code"><span class="t-ico">❤️‍🩹</span>Código / paro</button>
+      </div>
+    </section>`;
+  html = html.replace('<section class="card summary-card"', tools + enfRadarHTML() + enfInfusionsHTML() + '<section class="card summary-card"');
+  return html;
+};
+
+const _enfBedCard = bedCardHTML;
+bedCardHTML = function (p, now) {
+  const level = enfPatientLevel(p);
+  let html = _enfBedCard(p, now);
+  if (level) html = html.replace('class="bed-card ', `class="bed-card sem-${level} `);
+  return html;
+};
+const _enfPatientCard = patientCardHTML;
+patientCardHTML = function (p, now) {
+  const level = enfPatientLevel(p);
+  let html = _enfPatientCard(p, now);
+  if (level) html = html.replace('class="patient-card ', `class="patient-card sem-${level} `);
+  const lv = latestVital(p.id);
+  if (lv) {
+    const sc = enfScores(p, lv);
+    html = html.replace('</button>', `<div class="small muted" style="margin-top:4px">NEWS2 ${sc.news} · qSOFA ${sc.qsofa} · MEWS ${sc.mews}${sc.pews != null ? ' · PEWS ' + sc.pews : ''}</div></button>`);
+  }
+  return html;
+};
+
+const _enfViewPatient = viewPatient;
+viewPatient = function (id) {
+  let html = _enfViewPatient(id);
+  const p = patById(id);
+  if (!p) return html;
+  const extra = `<div class="section">${enfSemaphoreHTML(p)}
+    <div class="btn-group">
+      <button type="button" class="btn soft sm" data-action="enf-handover-patient" data-id="${esc(p.id)}">📷 Relevo QR de este paciente</button>
+      <button type="button" class="btn soft sm" data-action="enf-inf-new-patient" data-id="${esc(p.id)}">💧 Nueva infusión</button>
+      <button type="button" class="btn soft sm" data-action="enf-note" data-id="${esc(p.id)}">📝 Nota de evolución</button>
+      <button type="button" class="btn soft sm" data-action="enf-picto" data-id="${esc(p.id)}">🖼️ Tablero pictográfico</button>
+    </div></div>`;
+  html = html.replace('<div class="tabs"', extra + '<div class="tabs"');
+  return html;
+};
+
+const _enfDetailVitals = detailVitalsHTML;
+detailVitalsHTML = function (p, now) {
+  let html = _enfDetailVitals(p, now);
+  html = html.replace('<div class="section">', `<div class="section">${enfSemaphoreHTML(p)}</div><div class="section">`);
+  return html;
+};
+
+const _enfViewSbar = viewSbar;
+viewSbar = function () {
+  let html = _enfViewSbar();
+  html = html.replace('<pre class="sbar-box"',
+    `<div class="btn-group">
+      <button type="button" class="btn soft" data-action="enf-podcast">🎧 Podcast de relevo</button>
+      <button type="button" class="btn soft" data-action="enf-stop-voice">🔇 Detener voz</button>
+      <button type="button" class="btn soft" data-action="enf-handover">📷 Relevo por QR</button>
+      <button type="button" class="btn soft" data-action="enf-receive">📥 Recibir relevo</button>
+    </div><pre class="sbar-box"`);
+  return html;
+};
+
+const _enfBuildSBAR = buildSBAR;
+buildSBAR = function (nowMs = Date.now()) {
+  let text = _enfBuildSBAR(nowMs);
+  const lines = ['', 'SEMÁFORO DE DETERIORO E INFUSIONES (Enfermia)'];
+  for (const p of sortPatients()) {
+    const lv = latestVital(p.id);
+    if (lv) lines.push(`  - ${enfEscalationText(p, enfScores(p, lv))}`);
+  }
+  const infs = enfActiveInfusions();
+  if (infs.length) {
+    lines.push('Infusiones en curso:');
+    for (const inf of infs) {
+      const p = patById(inf.patientId);
+      const c = enfInfusionCalc(inf, nowMs);
+      lines.push(`  - Cama ${p?.bed || '—'} ${p?.name || ''}: ${inf.solution}, ${inf.rateMlH} ml/h, restan ~${Math.round(c.remaining)} ml (termina aprox. ${c.endsAt ? fmtTime(c.endsAt) : '—'}).`);
+    }
+  } else lines.push('Infusiones en curso: ninguna registrada.');
+  text = text.replace('Reporte generado automáticamente por Enfermia', lines.join('\n') + '\n\nReporte generado automáticamente por Enfermia');
+  return text;
+};
+
+const _enfViewSettings = viewSettings;
+viewSettings = function () {
+  let html = _enfViewSettings();
+  const s = state.settings;
+  const extra = `<div class="card stack" style="gap:2px">
+    <div class="section-title" style="margin-bottom:6px">Enfermia · modos especiales</div>
+    <div class="toggle-row">
+      <div class="tr-main"><span class="tr-title">Modo nocturno rojo</span><span class="tr-desc">Luz roja de baja luminancia para rondas nocturnas</span></div>
+      <label class="switch"><input type="checkbox" data-setting="redNight" ${s.redNight ? 'checked' : ''} aria-label="Modo nocturno rojo"><span></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="tr-main"><span class="tr-title">Modo guantes</span><span class="tr-desc">Botones y textos gigantes para usar con guantes</span></div>
+      <label class="switch"><input type="checkbox" data-setting="gloves" ${s.gloves ? 'checked' : ''} aria-label="Modo guantes"><span></span></label>
+    </div>
+    <div class="btn-group" style="margin-top:10px">
+      <button type="button" class="btn soft" data-action="enf-tools">Herramientas de Axo</button>
+      <button type="button" class="btn soft" data-action="enf-protocols">Protocolos del hospital</button>
+      <button type="button" class="btn soft" data-action="enf-audit">Bitácora encadenada</button>
+      <button type="button" class="btn soft" data-action="enf-sim">Simulador de turno</button>
+    </div>
+  </div>`;
+  html = html.replace('<div class="card stack" style="gap:6px">\n    <div class="section-title">Acerca de</div>', extra + '<div class="card stack" style="gap:6px">\n    <div class="section-title">Acerca de</div>');
+  return html;
+};
+
+const _enfHandleSetting = handleSettingChange;
+handleSettingChange = function (el) {
+  const key = el.dataset.setting;
+  if (key === 'redNight' || key === 'gloves') {
+    state.settings[key] = !!el.checked;
+    saveState();
+    if (key === 'redNight' && !el.checked) applyAppearance();
+    else enfApplyModes();
+    toast(key === 'redNight' ? (el.checked ? 'Modo nocturno rojo activado.' : 'Modo nocturno rojo desactivado.') : (el.checked ? 'Modo guantes activado: controles gigantes.' : 'Modo guantes desactivado.'), 'info');
+    return;
+  }
+  _enfHandleSetting(el);
+};
+
+const _enfApplyAppearance = applyAppearance;
+applyAppearance = function () {
+  _enfApplyAppearance();
+  enfApplyModes();
+};
+
+/* Copiloto en el modal de aplicar */
+const _enfOpenApply = openApplyModal;
+openApplyModal = function (id) {
+  _enfOpenApply(id);
+  const t = state.tasks.find((x) => x.id === id);
+  const p = t ? patOf(t) : null;
+  const form = $('#applyForm');
+  if (!t || !p || !form) return;
+  const routeOpts = ROUTES.map((r) => `<option value="${esc(r)}" ${r === t.route ? 'selected' : ''}>${esc(r)}</option>`).join('');
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `${enfProtocolHTML(t.name)}
+    <div class="form-grid" style="margin-top:10px">
+      <div class="field"><label>Vía que vas a usar (copiloto)</label><select name="routeGiven"><option value="">La indicada${t.route ? ' (' + esc(t.route) + ')' : ''}</option>${routeOpts}</select></div>
+      <div class="field"><label>Dosis que vas a dar</label><input name="doseGiven" type="text" maxlength="80" value="${esc(t.dose || '')}" placeholder="p. ej. 1 g"></div>
+    </div>
+    <div id="enfSafetyPreview">${enfSafetyPreviewHTML(t, p)}</div>`;
+  form.insertBefore(wrap, form.querySelector('.form-actions'));
+  const refresh = () => {
+    const routeGiven = form.querySelector('[name="routeGiven"]')?.value || '';
+    const doseGiven = form.querySelector('[name="doseGiven"]')?.value || '';
+    const box = $('#enfSafetyPreview');
+    if (!box) return;
+    const { risks, infos } = enfSafetyCheck(t, p, { routeGiven, doseGiven });
+    box.innerHTML = (!risks.length && !infos.length)
+      ? `<div class="alert-banner info" style="margin-top:8px">${axoSVG(30)}<span>Copiloto de seguridad: sin alertas con los datos capturados.</span></div>`
+      : `<div class="safety-box ${risks.length ? '' : 'info'}" style="margin-top:8px"><strong>${risks.length ? '⚠️ Copiloto de seguridad: revisa antes de aplicar' : 'Copiloto de seguridad'}</strong>${risks.map((r) => `<div class="small" style="margin-top:5px">• ${esc(r)}</div>`).join('')}${infos.map((r) => `<div class="small" style="margin-top:5px">• ${esc(r)}</div>`).join('')}</div>`;
+  };
+  form.addEventListener('change', refresh);
+  form.addEventListener('input', refresh);
+};
+
+const _enfOpenTaskSheet = openTaskSheet;
+openTaskSheet = function (t) {
+  _enfOpenTaskSheet(t);
+  const body = document.querySelector('.modal-body');
+  if (body) {
+    const div = document.createElement('div');
+    div.innerHTML = enfProtocolHTML(t.name);
+    if (div.innerHTML) body.insertBefore(div, body.lastElementChild);
+  }
+};
+
+/* Confirmación con motivo cuando el copiloto detecta riesgo */
+let enfPendingApply = null;
+function enfDoApply(t, atMs, by, note, risks) {
+  const isPrn = !!t.prn;
+  const ok = isPrn ? applyPrnTemplate(t, atMs, by, note) : (t.status === 'pending' ? applyTaskNow(t, atMs, by, note) : false);
+  if (!ok) { toast('No se pudo registrar la aplicación (la indicación cambió de estado).', 'warn'); closeModal(); render(false); return; }
+  const p = patOf(t);
+  enfAudit('aplicacion', `${t.name}${t.dose ? ' ' + t.dose : ''}${t.route ? ' ' + t.route : ''} aplicado a cama ${p?.bed || '—'} ${p?.name || ''} por ${by}.${risks && risks.length ? ' Alerta del copiloto confirmada: ' + risks.join(' ') : ''}${note ? ' Nota: ' + note : ''}`, p ? p.id : null);
+  saveState(); closeModal(); render(false); checkAlerts();
+  toast(`${isPrn ? 'Aplicación PRN registrada' : 'Aplicación registrada'}: ${t.name}${p ? ' · Cama ' + (p.bed || '—') : ''} a las ${fmtTime(atMs)}.`, 'ok', 4000);
+}
+const _enfSubmitApply = submitApply;
+submitApply = function (fd) {
+  const t = state.tasks.find((x) => x.id === String(fd.get('id') || ''));
+  if (!t) { _enfSubmitApply(fd); return; }
+  const p = patOf(t);
+  const atMs = fromLocalInput(fd.get('at'));
+  if (!p || !Number.isFinite(atMs)) { _enfSubmitApply(fd); return; }
+  if (atMs > Date.now() + 90000) { toast('La hora de aplicación no puede estar en el futuro.', 'warn'); return; }
+  const { risks, infos } = enfSafetyCheck(t, p, {
+    whenMs: atMs,
+    routeGiven: String(fd.get('routeGiven') || ''),
+    doseGiven: String(fd.get('doseGiven') || '')
+  });
+  if (!risks.length) {
+    const by = String(fd.get('by') || '').trim().slice(0, 80) || state.settings.nurseName || 'Enfermería';
+    const note = String(fd.get('note') || '').trim().slice(0, 600);
+    if (atMs > Date.now() + 90000) { toast('La hora de aplicación no puede estar en el futuro.', 'warn'); return; }
+    enfDoApply(t, atMs, by, note, []);
+    return;
+  }
+  enfPendingApply = {
+    id: t.id, atMs,
+    by: String(fd.get('by') || '').trim().slice(0, 80) || state.settings.nurseName || 'Enfermería',
+    note: String(fd.get('note') || '').trim().slice(0, 600),
+    risks
+  };
+  openModal({
+    title: '⚠️ Copiloto de seguridad', sub: `${t.name} · Cama ${p.bed || '—'} ${p.name}`,
+    html: `${axoBubble('Detecté un riesgo antes de aplicar. Revisa con calma; si de todos modos procede, escribe el motivo y quedará en la bitácora.', 'alert')}
+      <div class="safety-box" style="margin-top:12px">
+        ${risks.map((r) => `<div class="small" style="margin-top:4px">• ${esc(r)}</div>`).join('')}
+        ${infos.map((r) => `<div class="small" style="margin-top:4px">• ${esc(r)}</div>`).join('')}
+      </div>
+      <form data-form="enf-apply-confirm" style="margin-top:12px">
+        <div class="field"><label>Motivo para aplicar de todos modos *</label>
+        <textarea name="motive" required maxlength="600" placeholder="p. ej. verificado con el médico, dosis ajustada, alergia descartada…"></textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn soft" data-action="modal-close">Cancelar, no aplicar</button>
+          <button type="submit" class="btn danger">Confirmar con motivo</button>
+        </div>
+      </form>`
+  });
+};
+const _enfSubmitMulti = submitMulti;
+submitMulti = function (fd) {
+  const ids = fd.getAll('ids').map(String).filter(Boolean);
+  const blocked = [];
+  const safeIds = [];
+  for (const id of ids) {
+    const t = state.tasks.find((x) => x.id === id);
+    const p = t ? patOf(t) : null;
+    if (t && p) {
+      const { risks } = enfSafetyCheck(t, p, {});
+      if (risks.length) { blocked.push(`${t.name} (cama ${p.bed || '—'}): ${risks[0]}`); continue; }
+    }
+    safeIds.push(id);
+  }
+  if (blocked.length) {
+    toast(`Copiloto: no apliqué ${blocked.length} por riesgo. ${blocked[0]} Ábrelas una por una para confirmar con motivo.`, 'danger', 9000);
+  }
+  if (!safeIds.length) { closeModal(); render(false); return; }
+  const fd2 = new FormData();
+  safeIds.forEach((id) => fd2.append('ids', id));
+  fd2.set('by', String(fd.get('by') || ''));
+  _enfSubmitMulti(fd2);
+  enfAudit('aplicacion-lote', `Aplicación por lote de ${safeIds.length} indicación(es) sin alertas del copiloto.${blocked.length ? ' Bloqueadas por riesgo: ' + blocked.join(' | ') : ''}`);
+};
+
+/* Acciones nuevas */
+const _enfHandleAction = handleAction;
+handleAction = function (action, el) {
+  const id = el.dataset.id || '';
+  switch (action) {
+    case 'modal-close': enfStopScan(); _enfHandleAction(action, el); return;
+    case 'enf-tools': ui.view = 'tools'; closeModal(); render(true); return;
+    case 'enf-sim': ui.view = 'sim'; closeModal(); render(true); return;
+    case 'enf-handover': enfOpenHandover(null); return;
+    case 'enf-handover-patient': enfOpenHandover(id); return;
+    case 'enf-receive': enfOpenReceive(); return;
+    case 'enf-qr-prev': ENF.qrIdx = (ENF.qrIdx - 1 + ENF.qrFrames.length) % ENF.qrFrames.length; enfDrawQr(); return;
+    case 'enf-qr-next': ENF.qrIdx = (ENF.qrIdx + 1) % ENF.qrFrames.length; enfDrawQr(); return;
+    case 'enf-qr-copy': copyText(ENF.qrFrames.join('\n')).then((ok) => toast(ok ? 'Texto del relevo copiado. Pégalo en “Recibir relevo” del otro teléfono.' : 'No se pudo copiar.', ok ? 'ok' : 'danger', 6000)); return;
+    case 'enf-voice': enfVoiceCommand(); return;
+    case 'enf-podcast': enfPodcast(); return;
+    case 'enf-stop-voice': if ('speechSynthesis' in window) speechSynthesis.cancel(); toast('Voz detenida.', 'info'); return;
+    case 'enf-code': enfOpenCode(); return;
+    case 'enf-code-toggle': enfCodeToggle(); return;
+    case 'enf-code-adrenaline': {
+      const c = ENF.code; if (!c) return;
+      c.adrenaline.push(enfCodeElapsed(c));
+      enfCodeEvent(`Adrenalina 1 mg IV/IO (dosis ${c.adrenaline.length})`);
+      if (c.voice) enfSpeak('Adrenalina registrada. Siguiente en tres a cinco minutos.');
+      return;
+    }
+    case 'enf-code-shock': { const c = ENF.code; if (!c) return; c.shocks++; enfCodeEvent(`Descarga ${c.shocks} administrada`); return; }
+    case 'enf-code-event': enfCodeEvent(el.dataset.label || 'Evento'); return;
+    case 'enf-code-voice': { const c = ENF.code; if (c) { c.voice = !c.voice; el.textContent = c.voice ? 'Voz: sí' : 'Voz: no'; } return; }
+    case 'enf-code-reset': confirmModal({ title: 'Reiniciar cronómetro', danger: true, confirmLabel: 'Reiniciar', text: 'Se borrará el registro actual del paro en pantalla (los exportados se conservan).', onConfirm: () => { if (ENF.code && ENF.code.metro) clearInterval(ENF.code.metro); ENF.code = null; enfOpenCode(); } }); return;
+    case 'enf-code-export': enfCodeExport(); return;
+    case 'enf-inf-new': enfOpenInfusionForm(); return;
+    case 'enf-inf-new-patient': enfOpenInfusionForm(); { const sel = document.querySelector('form[data-form="enf-infusion"] [name="patientId"]'); if (sel) sel.value = id; } return;
+    case 'enf-inf-finish': {
+      enfEnsureState();
+      const inf = state.infusions.find((i) => i.id === id);
+      if (!inf) return;
+      const c = enfInfusionCalc(inf);
+      inf.status = 'finished'; inf.finishedAt = iso();
+      state.fluids.push({ id: uid('fl'), patientId: inf.patientId, at: iso(), type: 'in', category: 'Solución IV', amount: Math.round(c.infused), note: `Infusión terminada: ${inf.solution}` });
+      enfAudit('infusion', `Infusión terminada: ${inf.solution} (~${Math.round(c.infused)} ml) en cama ${patById(inf.patientId)?.bed || '—'}.`, inf.patientId);
+      saveState(); render(false);
+      toast(`Infusión registrada en balance: ~${Math.round(c.infused)} ml de ${inf.solution}.`, 'ok', 5000);
+      return;
+    }
+    case 'enf-inf-del': enfEnsureState(); state.infusions = state.infusions.filter((i) => i.id !== id); saveState(); render(false); toast('Infusión retirada del tablero.', 'info'); return;
+    case 'enf-note': enfOpenNote(id); return;
+    case 'enf-note-copy': { const p = patById(id); if (p) copyText(enfGenerateNote(p)).then((ok) => toast(ok ? 'Nota copiada.' : 'No se pudo copiar.', ok ? 'ok' : 'danger')); return; }
+    case 'enf-copy-escalation': { const p = patById(id); const lv = p && latestVital(p.id); if (p && lv) copyText(enfEscalationText(p, enfScores(p, lv))).then((ok) => toast(ok ? 'Texto de escalamiento copiado.' : 'No se pudo copiar.', ok ? 'ok' : 'danger')); return; }
+    case 'enf-picto': enfOpenPicto(id); return;
+    case 'enf-picto-tap': {
+      const p = patById(id);
+      const label = el.dataset.label || '';
+      enfEnsureState();
+      state.pictoEvents.push({ id: uid('pic'), patientId: id, at: iso(), label });
+      enfAudit('pictograma', `Paciente cama ${p?.bed || '—'} comunicó: ${label}.`, id);
+      saveState();
+      toast(`Anotado: ${label} · Cama ${p?.bed || '—'} ${fmtTime(Date.now())}.`, 'ok', 4500);
+      if (navigator.vibrate && state.settings.vibrate) navigator.vibrate(80);
+      return;
+    }
+    case 'enf-protocols': enfOpenProtocols(); return;
+    case 'enf-protocol-del': enfEnsureState(); state.protocols = state.protocols.filter((x) => x.id !== id); saveState(); enfOpenProtocols(); toast('Protocolo eliminado.', 'info'); return;
+    case 'enf-audit': enfOpenAudit(); return;
+    case 'enf-audit-verify': enfVerifyAudit().then((r) => { const box = $('#enfAuditResult'); if (box) box.textContent = (r.ok ? '✅ ' : '⚠️ ') + r.msg; toast(r.msg, r.ok ? 'ok' : 'danger', 7000); }); return;
+    case 'enf-sim-start': enfSimStart(); return;
+    case 'enf-sim-finish': enfSimFinish(); return;
+    case 'enf-sim-act': enfSimAction(id, el.dataset.act); return;
+    default: _enfHandleAction(action, el); return;
+  }
+};
+
+/* Formularios nuevos */
+const _enfHandleForm = handleFormSubmit;
+handleFormSubmit = function (form) {
+  const kind = form.dataset.form;
+  const fd = new FormData(form);
+  if (kind === 'enf-infusion') {
+    const patientId = String(fd.get('patientId') || '');
+    const volumeMl = num(fd.get('volumeMl'), NaN);
+    const rateMlH = num(fd.get('rateMlH'), NaN);
+    const startedMs = fromLocalInput(fd.get('startedAt'));
+    if (!patById(patientId) || !(volumeMl > 0) || !(rateMlH > 0) || !Number.isFinite(startedMs)) {
+      toast('Revisa paciente, volumen, velocidad y hora de inicio.', 'warn'); return;
+    }
+    enfEnsureState();
+    state.infusions.push({
+      id: uid('inf'), patientId, solution: String(fd.get('solution') || '').trim().slice(0, 160),
+      volumeMl, rateMlH, startedAt: iso(startedMs), status: 'active'
+    });
+    enfAudit('infusion', `Nueva infusión: ${String(fd.get('solution') || '')} ${volumeMl} ml a ${rateMlH} ml/h en cama ${patById(patientId)?.bed || '—'}.`, patientId);
+    saveState(); closeModal(); render(false);
+    toast('Infusión en seguimiento. Axo avisará antes de que termine.', 'ok', 5000);
+    return;
+  }
+  if (kind === 'enf-note') {
+    const patientId = String(fd.get('patientId') || '');
+    const text = String(fd.get('text') || '').trim();
+    if (!patById(patientId) || !text) { toast('La nota está vacía.', 'warn'); return; }
+    enfEnsureState();
+    state.notes.push({ id: uid('note'), patientId, at: iso(), text: text.slice(0, 8000) });
+    enfAudit('nota', `Nota de evolución guardada para cama ${patById(patientId)?.bed || '—'}: ${text.slice(0, 180)}…`, patientId);
+    saveState(); closeModal(); render(false);
+    toast('Nota guardada y sellada en la bitácora.', 'ok', 5000);
+    return;
+  }
+  if (kind === 'enf-protocol') {
+    enfEnsureState();
+    state.protocols.push({
+      id: uid('pro'), title: String(fd.get('title') || '').trim().slice(0, 120),
+      keyword: String(fd.get('keyword') || '').trim().slice(0, 80),
+      body: String(fd.get('body') || '').trim().slice(0, 4000), at: iso()
+    });
+    saveState(); enfOpenProtocols();
+    toast('Protocolo guardado. Aparecerá al abrir esa indicación.', 'ok', 5000);
+    return;
+  }
+  if (kind === 'enf-receive') {
+    const raw = String(fd.get('payload') || '').trim();
+    if (!raw) { toast('Pega el texto del relevo o escanea los códigos.', 'warn'); return; }
+    const lines = raw.split(/\s+/).filter(Boolean);
+    let done = false;
+    for (const line of lines) { if (enfCollectPart(line)) { done = true; break; } }
+    if (!done) toast('Aún faltan partes del relevo o el texto no es válido. Revisa que estén todas las líneas ENF1|…', 'warn', 7000);
+    return;
+  }
+  if (kind === 'enf-apply-confirm') {
+    const motive = String(fd.get('motive') || '').trim();
+    if (!motive) { toast('Escribe el motivo para confirmar.', 'warn'); return; }
+    const pend = enfPendingApply;
+    enfPendingApply = null;
+    if (!pend) { closeModal(); return; }
+    const t = state.tasks.find((x) => x.id === pend.id);
+    if (!t) { toast('La indicación ya no existe.', 'danger'); closeModal(); return; }
+    enfDoApply(t, pend.atMs, pend.by, (pend.note ? pend.note + ' · ' : '') + 'Motivo ante alerta del copiloto: ' + motive, pend.risks);
+    return;
+  }
+  _enfHandleForm(form);
+};
+
+/* Alertas de infusión y reloj del código dentro del ciclo existente */
+const _enfCheckAlerts = checkAlerts;
+checkAlerts = function (nowMs = Date.now()) {
+  _enfCheckAlerts(nowMs);
+  enfCheckInfusionAlerts(nowMs);
+};
+const _enfTick = tick;
+tick = function () {
+  _enfTick();
+  if (ENF.code && ENF.code.running) enfCodeRefresh();
+  const mKey = Math.floor(Date.now() / 60000);
+  if (ENF.lastMin !== mKey) {
+    const first = ENF.lastMin === undefined;
+    ENF.lastMin = mKey;
+    if (!first && ui.view === 'tools' && !document.querySelector('#modalRoot .modal-sheet')) render(false);
+  }
+};
+
+/* Axo firma los avisos importantes */
+const _enfToast = toast;
+toast = function (msg, type = '', ms = 3200) {
+  _enfToast(type === 'danger' ? '🐙 Axo · ' + msg : msg, type, ms);
+};
+
+const _enfCloseModal = closeModal;
+closeModal = function () {
+  enfStopScan();
+  if (ENF.code && ENF.code.running) enfCodeToggle();
+  if (ENF.recog) { try { ENF.recog.abort(); } catch (e) { /* sin micrófono activo */ } ENF.recog = null; }
+  _enfCloseModal();
+};
+
+/* Arranque del módulo: init() corre en DOMContentLoaded, después de este
+   script, así que aquí el estado puede ser null todavía. Los envoltorios
+   ya quedan instalados y enfEnsureState se llama en cada uso. */
+if (state) {
+  enfEnsureState();
+  enfApplyModes();
+  if (state.settings && state.settings.onboarded) render(false);
+}
 
 </script>
 <script>
