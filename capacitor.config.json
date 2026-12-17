@@ -1,0 +1,12 @@
+{
+  "appId": "com.kevsam19.turnopro",
+  "appName": "Turno Pro",
+  "webDir": "www",
+  "backgroundColor": "#0a1730",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

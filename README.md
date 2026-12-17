@@ -5,3 +5,12 @@ App móvil de un solo archivo HTML (sin dependencias, funciona sin conexión) pa
 Los datos se guardan solo en el navegador del dispositivo (localStorage).
 
 Publicada con GitHub Pages: https://kevsam19.github.io/turno-pro/
+
+## APK para Android
+Cada cambio en `main` compila automáticamente el APK con GitHub Actions (Capacitor + Android SDK) y lo publica firmado en la release [`apk-latest`](https://github.com/KevSam19/turno-pro/releases/tag/apk-latest):
+
+- Descarga directa: https://github.com/KevSam19/turno-pro/releases/download/apk-latest/TurnoPro.apk
+- Proyecto Android: carpeta `android/` (Capacitor 7, `com.kevsam19.turnopro`, Android 6.0+).
+- La firma usa los secretos del repositorio (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). El keystore de respaldo está en la carpeta `android-signing/` del chat (no se sube al repo).
+- Los datos siguen siendo locales de cada teléfono; para respaldarlos usa Ajustes → Exportar respaldo.
+
