@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b6bcb">
-<meta name="description" content="Turno Pro: asistente clínico de enfermería móvil, offline y local. Indicaciones, signos vitales, balance hídrico, escalas, calculadoras y entrega de turno SBAR.">
+<meta name="description" content="Turno Pro: asistente clínico de enfermería móvil, offline y local. Indicaciones, signos vitales, balance hídrico, escalas, calculadoras y entrega SBAR.">
 <title>Turno Pro · Asistente Clínico de Enfermería</title>
 <style>
 :root{
@@ -401,6 +401,203 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--accent);width:18px
 .bed-foot{flex-wrap:wrap;row-gap:4px}
 #importFile{display:none}
 
+/* ============================== Renovación visual ============================== */
+:root{
+  --radius:20px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 26px -8px rgba(15,23,42,.12);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.08);
+  --bg:#eef2f9;--surface:#ffffff;--surface-2:#e8eef7;--text:#0b1526;--muted:#5a6b84;--border:#dce4f0;
+  --hero-a:#132a4f;--hero-b:#081527;
+}
+html[data-theme="dark"]{
+  --bg:#070d1a;--surface:#0f1829;--surface-2:#172238;--text:#eaf1fb;--muted:#93a4bd;--border:#223150;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px -8px rgba(0,0,0,.5);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --hero-a:#14213c;--hero-b:#070d1a;
+}
+html[data-theme="warm"]{
+  --bg:#100c08;--surface:#1b1510;--surface-2:#261e15;--text:#f3e8d8;--muted:#b7a68f;--border:#3a2d20;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px -8px rgba(0,0,0,.45);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --hero-a:#2e1f11;--hero-b:#120b06;
+}
+::selection{background:var(--accent-soft)}
+body{background-color:var(--bg);background-image:radial-gradient(75% 42% at 100% -6%,var(--accent-soft),transparent 70%),radial-gradient(55% 34% at -12% 10%,rgba(124,92,255,.08),transparent 70%);background-repeat:no-repeat;background-attachment:fixed}
+
+/* Barra superior */
+.topbar{padding:calc(11px + env(safe-area-inset-top,0px)) 16px 11px;background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#000));box-shadow:0 6px 16px -4px var(--accent)}
+.brand strong{font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
+.icon-btn{width:42px;height:42px;border-radius:14px;border-color:transparent;box-shadow:var(--shadow-sm)}
+.icon-btn.accent{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 18px -6px var(--accent)}
+
+/* Diseño general */
+.view{padding:14px 16px calc(108px + env(safe-area-inset-bottom,0px));gap:16px}
+.page-title{font-size:1.4rem;font-weight:850;letter-spacing:-.03em;line-height:1.15}
+.card{border-radius:var(--radius);padding:16px;border-color:color-mix(in srgb,var(--border) 82%,transparent);box-shadow:var(--shadow)}
+.card.tight{padding:4px 14px}
+.empty{border-radius:18px;padding:24px 16px}
+.section{gap:10px}
+.section-head{gap:10px}
+.section-title{font-size:.72rem;font-weight:800;letter-spacing:.1em}
+.section-title::before{content:"";display:inline-block;width:4px;height:11px;border-radius:2px;background:var(--accent);margin-right:7px;vertical-align:-1px}
+.muted{color:var(--muted)}
+
+/* Hero de saludo */
+.greet-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:18px 18px 16px;border-radius:26px;color:#fff;background:radial-gradient(120% 150% at 92% -20%,var(--accent) 0%,transparent 58%),linear-gradient(135deg,var(--hero-a),var(--hero-b));box-shadow:0 18px 38px -16px color-mix(in srgb,var(--hero-b) 80%,transparent),0 2px 4px rgba(0,0,0,.08)}
+.greet-card.night{background:radial-gradient(120% 150% at 92% -20%,color-mix(in srgb,#6d8bff 55%,var(--accent)) 0%,transparent 58%),radial-gradient(70% 90% at -10% 120%,rgba(124,92,255,.32),transparent 70%),linear-gradient(135deg,var(--hero-a),var(--hero-b))}
+.greet-orb{position:absolute;right:-22px;bottom:-30px;width:148px;height:148px;color:#fff;opacity:.09;pointer-events:none;transform:rotate(-8deg)}
+.greet-orb svg{width:100%;height:100%;display:block}
+.greet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.greet-kicker{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.greet-title{font-size:1.55rem;font-weight:850;letter-spacing:-.03em;line-height:1.12;margin-top:5px;color:#fff;text-wrap:balance}
+.clock{font-size:1.85rem;font-weight:800;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums;color:#fff;flex:none}
+.clock small{display:block;font-size:.6rem;font-weight:700;color:rgba(255,255,255,.58);text-align:right;letter-spacing:.14em;margin-top:5px}
+.greet-chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.74rem;font-weight:700;color:#fff;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16)}
+.hero-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.hero-chip.danger{background:rgba(255,92,104,.3);border-color:rgba(255,150,158,.42)}
+.hero-chip.ok{background:rgba(70,220,140,.22);border-color:rgba(130,240,175,.36)}
+
+/* Resumen */
+.summary-card{padding:16px}
+.summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.summary-grid{gap:14px}
+.ring-wrap{width:96px;height:96px}
+.ring-wrap .ring-label{font-size:1.35rem}
+.ring-wrap .ring-label small{font-size:.58rem}
+.stat-grid{gap:8px}
+.stat{background:var(--surface-2);border-color:transparent;border-radius:15px;padding:10px 12px}
+.stat .n{font-size:1.3rem;font-weight:850}
+.stat .l{font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;margin-top:1px}
+.stat.ok .n{color:var(--ok)}
+
+/* Tarjeta de prioridad */
+.prio-card{border:1px solid color-mix(in srgb,var(--border) 82%,transparent);border-left:1px solid color-mix(in srgb,var(--border) 82%,transparent);border-radius:22px;padding:16px;box-shadow:var(--shadow);overflow:hidden}
+.prio-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent)}
+.prio-card.critical{border-left-color:color-mix(in srgb,var(--border) 82%,transparent);background:linear-gradient(150deg,var(--surface) 40%,var(--danger-soft))}
+.prio-card.critical::before{background:linear-gradient(90deg,var(--danger),color-mix(in srgb,var(--danger) 40%,transparent))}
+.prio-card.soon::before{background:linear-gradient(90deg,var(--warn),color-mix(in srgb,var(--warn) 40%,transparent))}
+.prio-card.upcoming::before{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 40%,transparent))}
+.prio-head{margin-bottom:8px}
+.prio-patient{font-size:.82rem}
+.med-title{font-size:1.22rem;letter-spacing:-.02em;line-height:1.18}
+.countdown{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.8rem}
+.countdown.overdue{border-color:color-mix(in srgb,var(--danger) 35%,transparent);background:var(--danger-soft)}
+.countdown.soon{border-color:color-mix(in srgb,var(--warn) 35%,transparent);background:var(--warn-soft)}
+.countdown.upcoming{border-color:color-mix(in srgb,var(--accent) 30%,transparent);background:var(--accent-soft)}
+.prio-card .btn.primary{flex:2 1 140px}
+
+/* Mapa de camas */
+.bed-grid{gap:10px}
+.bed-card{border-radius:18px;min-height:122px;padding:12px 12px 12px 15px;gap:4px;border-color:color-mix(in srgb,var(--border) 82%,transparent);box-shadow:var(--shadow)}
+.bed-card::before{width:5px}
+.bed-card.grave{background:linear-gradient(150deg,var(--surface) 48%,var(--danger-soft))}
+.bed-no{align-self:flex-start;font-size:.62rem;font-weight:800;letter-spacing:.1em;background:var(--surface-2);padding:2px 8px;border-radius:999px;margin-bottom:3px}
+.bed-name{font-size:.95rem;font-weight:750}
+.bed-foot{padding-top:6px}
+
+/* Listas, filas y píldoras */
+.pill{font-size:.68rem;padding:2px 9px}
+.list-row{gap:11px;padding:11px 2px}
+.list-row .task-name{font-weight:650}
+.chips{gap:7px;padding:2px 2px 4px}
+.chip{background:var(--surface);border-color:color-mix(in srgb,var(--border) 85%,transparent);min-height:36px;padding:6px 13px}
+.chip.active{border-color:transparent;box-shadow:0 6px 14px -6px var(--accent)}
+
+/* Botones */
+.btn{border-radius:14px;min-height:46px;font-weight:700}
+.btn.primary{background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 80%,#000));box-shadow:0 8px 18px -8px var(--accent)}
+.btn.soft{background:var(--surface-2);border-color:transparent}
+.btn.ghost{border-color:color-mix(in srgb,var(--border) 80%,transparent)}
+.btn.xs{border-radius:999px;min-height:32px;padding:4px 11px;font-size:.74rem;font-weight:700;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+.btn.xs.ghost{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.btn.xs.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:0 6px 12px -6px var(--accent)}
+.btn.xs.soft{background:var(--surface-2);color:var(--text)}
+.btn-group{gap:8px}
+
+/* Formularios */
+input[type="text"],input[type="number"],input[type="time"],input[type="date"],input[type="datetime-local"],input[type="search"],select,textarea{background:var(--surface-2);border-color:transparent;border-radius:13px;min-height:46px;font-size:.94rem}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23808ea3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+.field label{font-weight:750}
+.searchbar input{padding-left:40px;border-radius:16px;min-height:48px}
+.form-grid{gap:11px}
+.hint{font-size:.74rem}
+.seg{border-radius:15px;padding:4px;background:var(--surface-2);border-color:transparent}
+.seg button{border-radius:11px;min-height:38px;font-weight:700}
+.seg button.active{color:var(--accent);box-shadow:var(--shadow-sm)}
+.switch span{background:var(--border)}
+.swatch{width:36px;height:36px;border-width:3px}
+.theme-opt{border-radius:16px;min-height:70px;padding:10px 4px;font-size:.72rem}
+.theme-opt .th-dot{width:30px;height:30px;border-radius:10px}
+
+/* Ficha del paciente */
+.tabs{border-radius:16px;padding:4px;background:var(--surface-2);border-color:transparent;top:calc(70px + env(safe-area-inset-top,0px))}
+.tabs button{border-radius:11px;min-height:40px;font-weight:700}
+.tabs button.active{color:var(--accent);box-shadow:var(--shadow-sm)}
+.detail-name{font-size:1.4rem;letter-spacing:-.03em}
+.patient-card{border-radius:20px;padding:14px 14px 14px 17px}
+.vital-tile{border-radius:15px;background:var(--surface-2);border-color:transparent;padding:10px 12px}
+.vital-tile.abn-warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.vital-tile.abn-crit{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.chart-box{border-radius:16px;padding:8px 4px 4px}
+.scale-btn{border-radius:15px;padding:12px;min-height:66px}
+.balance-tile{border-radius:15px;background:var(--surface-2);border-color:transparent;padding:10px 12px}
+
+/* Calculadoras */
+.calc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;padding:9px 4px;border-radius:17px;border:1px solid color-mix(in srgb,var(--border) 82%,transparent);background:var(--surface);color:var(--muted);font-size:.72rem;font-weight:750;line-height:1.15;text-align:center;box-shadow:var(--shadow-sm);transition:transform .08s ease,background .15s ease,color .15s ease;-webkit-tap-highlight-color:transparent}
+.calc-tabs button:active{transform:scale(.96)}
+.calc-tabs .ct-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);flex:none}
+.calc-tabs .ct-ico svg{width:17px;height:17px}
+.calc-tabs button.active{background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 78%,#000));border-color:transparent;color:var(--accent-ink);box-shadow:0 10px 20px -10px var(--accent)}
+.calc-tabs button.active .ct-ico{background:color-mix(in srgb,var(--accent-ink) 20%,transparent);color:var(--accent-ink)}
+.calc-card{padding:16px}
+.calc-head{display:flex;align-items:center;gap:11px}
+.calc-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent)}
+.calc-ico svg{width:21px;height:21px}
+.calc-title{font-size:1.04rem;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.calc-desc{font-size:.74rem;color:var(--muted);margin-top:2px;line-height:1.3}
+.calc-result{margin-top:14px;border-radius:17px;padding:14px;gap:7px;background:linear-gradient(160deg,var(--accent-soft),var(--surface-2));border:1px solid color-mix(in srgb,var(--accent) 16%,transparent)}
+.calc-result:empty{display:none}
+.calc-result .cr-big{font-size:1.6rem;font-weight:850;letter-spacing:-.025em;line-height:1.1}
+.calc-result .cr-row{font-size:.87rem}
+.calc-result .cr-row strong{font-size:1.02rem;font-weight:800}
+.calc-result .cr-verdict{align-self:flex-start;font-size:.74rem;font-weight:750;padding:3px 10px;border-radius:999px;line-height:1.4}
+.calc-result .cr-verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.calc-result .cr-verdict.warn{background:var(--warn-soft);color:var(--warn)}
+.calc-result .cr-verdict.danger{background:var(--danger-soft);color:var(--danger)}
+.calc-result .cr-empty{font-size:.85rem;color:var(--muted);line-height:1.45}
+.calc-note{font-size:.73rem;margin-top:10px}
+.calc-disclaimer{border-radius:14px;padding:10px 12px;font-size:.73rem}
+
+/* SBAR */
+.sbar-box{border-radius:16px;padding:14px;font-size:.78rem;line-height:1.55}
+
+/* Navegación inferior flotante */
+.bottomnav{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:596px;padding:6px;gap:2px;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);border-radius:26px;background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 16px 36px -12px rgba(8,18,38,.35),0 2px 6px rgba(8,18,38,.08)}
+.nav-btn{border-radius:19px;min-height:54px;font-size:.65rem;font-weight:700;gap:3px;padding:6px 2px 5px}
+.nav-btn svg{width:23px;height:23px}
+.nav-btn.active{background:var(--accent-soft);color:var(--accent)}
+.nav-btn .nav-badge{top:5px;right:calc(50% - 22px);box-shadow:0 0 0 2px var(--surface)}
+
+/* Hojas modales y toasts */
+.modal-backdrop{background:rgba(4,10,22,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-sheet{border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 50px rgba(0,0,0,.32)}
+.modal-grip{background:var(--border);margin:2px auto 12px}
+.modal-title{font-size:1.1rem;font-weight:850;letter-spacing:-.02em}
+.modal-close{background:var(--surface-2);border-color:transparent}
+@media (min-width:640px){.modal-sheet{border-radius:28px;padding-bottom:20px}}
+.toasts{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.toast{border-radius:16px;padding:11px 14px;box-shadow:0 14px 34px -10px rgba(0,0,0,.4)}
+
+/* Ajustes y ayuda */
+.toggle-row{padding:11px 0}
+.back-btn{min-height:40px}
+.back-row{margin-bottom:-4px}
+
 </style>
 </head>
 <body>
@@ -446,7 +643,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--accent);width:18px
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
       <span>Calc</span>
     </button>
-    <button type="button" class="nav-btn" data-nav="sbar" aria-label="Entrega de turno">
+    <button type="button" class="nav-btn" data-nav="sbar" aria-label="Entrega SBAR">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a2 2 0 0 1 2 2v16l-6-3-6 3V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h4"/></svg>
       <span>Entrega</span>
     </button>
@@ -528,9 +725,6 @@ const PRIORITY = {
 };
 const prioWeight = (p) => (PRIORITY[p] ? PRIORITY[p].weight : 9);
 const prioLabel = (p) => (PRIORITY[p] ? PRIORITY[p].label : 'Estable');
-
-const SHIFT_LABELS = { matutino: 'Matutino', vespertino: 'Vespertino', nocturno: 'Nocturno', jornada: 'Jornada acumulada' };
-const SHIFT_HOURS = { matutino: '07:00–15:00', vespertino: '15:00–23:00', nocturno: '23:00–07:00', jornada: 'Todo el día' };
 
 const VITALS = {
   sys: { label: 'TA sistólica', short: 'Sistólica', unit: 'mmHg', low: 90, high: 140, critLow: 80, critHigh: 180 },
@@ -724,7 +918,7 @@ function defaultSettings() {
   return {
     theme: 'auto', accent: '#0b6bcb', scale: 'normal',
     sound: true, vibrate: true, nurseName: '',
-    shiftMode: 'auto', earlyMin: 10, graceMin: 5
+    earlyMin: 10, graceMin: 5
   };
 }
 function emptyState() {
@@ -738,7 +932,6 @@ function normalizeSettings(raw) {
     scale: ['normal', 'lg', 'xl'].includes(s.scale) ? s.scale : d.scale,
     sound: s.sound !== false, vibrate: s.vibrate !== false,
     nurseName: String(s.nurseName || '').slice(0, 80),
-    shiftMode: ['auto', 'matutino', 'vespertino', 'nocturno', 'jornada'].includes(s.shiftMode) ? s.shiftMode : 'auto',
     earlyMin: clamp(Number.isFinite(num(s.earlyMin)) ? Math.round(num(s.earlyMin)) : d.earlyMin, 0, 120),
     graceMin: clamp(Number.isFinite(num(s.graceMin)) ? Math.round(num(s.graceMin)) : d.graceMin, 0, 60)
   };
@@ -958,29 +1151,12 @@ function makeDemo() {
   return S;
 }
 
-/* ------------------------------ Turnos y horarios ------------------------------ */
-function shiftInfo(nowMs = Date.now()) {
-  const now = new Date(nowMs);
-  const h = now.getHours();
-  const mode = state.settings.shiftMode || 'auto';
-  let key = mode;
-  if (mode === 'auto') key = (h >= 7 && h < 15) ? 'matutino' : (h >= 15 && h < 23) ? 'vespertino' : 'nocturno';
-  if (key === 'jornada') return { key, label: SHIFT_LABELS[key], start: startOfDay(nowMs), end: endOfDay(nowMs) };
-  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-  const dayMs = day.getTime();
-  let start, end;
-  if (key === 'matutino') { start = atHour(dayMs, 7); end = atHour(dayMs, 15) - 1; }
-  else if (key === 'vespertino') { start = atHour(dayMs, 15); end = atHour(dayMs, 23) - 1; }
-  else {
-    if (h >= 7 && h < 23) { start = atHour(dayMs, 23); end = atHour(dayMs + 86400000, 7) - 1; }
-    else if (h >= 23) { start = atHour(dayMs, 23); end = atHour(dayMs + 86400000, 7) - 1; }
-    else { start = atHour(dayMs - 86400000, 23); end = atHour(dayMs, 7) - 1; }
-  }
-  return { key, label: SHIFT_LABELS[key], start, end };
+/* ------------------------------ Ventana del día ------------------------------ */
+function dayWindow(nowMs = Date.now()) {
+  return { start: startOfDay(nowMs), end: endOfDay(nowMs) };
 }
 function agendaWindow(nowMs = Date.now()) {
-  const sh = shiftInfo(nowMs);
-  return { start: Math.min(startOfDay(nowMs), sh.start), end: Math.max(endOfDay(nowMs), sh.end), shift: sh };
+  return dayWindow(nowMs);
 }
 
 /* ------------------------------ Consultas de dominio ------------------------------ */
@@ -1045,17 +1221,16 @@ function sortedPending(nowMs = Date.now()) {
 function appliedInWindow(start, end) {
   return state.tasks.filter((t) => t.status === 'applied' && t.appliedAt && toMs(t.appliedAt) >= start && toMs(t.appliedAt) <= end);
 }
-function shiftSummary(nowMs = Date.now()) {
-  const sh = shiftInfo(nowMs);
+function daySummary(nowMs = Date.now()) {
+  const w = dayWindow(nowMs);
   const pend = pendingTasks(nowMs);
-  const inShift = (t) => { const d = toMs(t.scheduledAt); return d >= sh.start && d <= sh.end; };
-  const dueInShift = state.tasks.filter((t) => !t.prn && t.status !== 'prn' && t.scheduledAt && inShift(t) && toMs(t.scheduledAt) <= nowMs);
-  const appliedDue = dueInShift.filter((t) => t.status === 'applied').length;
-  const pct = dueInShift.length ? Math.round((appliedDue / dueInShift.length) * 100) : 100;
+  const dueToday = state.tasks.filter((t) => !t.prn && t.status !== 'prn' && t.scheduledAt && toMs(t.scheduledAt) >= w.start && toMs(t.scheduledAt) <= w.end && toMs(t.scheduledAt) <= nowMs);
+  const appliedDue = dueToday.filter((t) => t.status === 'applied').length;
+  const pct = dueToday.length ? Math.round((appliedDue / dueToday.length) * 100) : 100;
   const overdue = pend.filter((t) => taskPhase(t, nowMs) === 'overdue').length;
   const soon = pend.filter((t) => { const ph = taskPhase(t, nowMs); return ph === 'soon' || ph === 'due'; }).length;
-  const appliedShift = state.tasks.filter((t) => t.status === 'applied' && t.appliedAt && toMs(t.appliedAt) >= sh.start && toMs(t.appliedAt) <= nowMs).length;
-  return { shift: sh, pct, activePatients: state.patients.length, pending: pend.length, upcoming: soon, overdue, appliedShift, dueTotal: dueInShift.length, appliedDue };
+  const appliedToday = state.tasks.filter((t) => t.status === 'applied' && t.appliedAt && toMs(t.appliedAt) >= w.start && toMs(t.appliedAt) <= nowMs).length;
+  return { pct, activePatients: state.patients.length, pending: pend.length, upcoming: soon, overdue, appliedToday, dueTotal: dueToday.length, appliedDue };
 }
 function sameSlotTasks(task, nowMs = Date.now()) {
   const target = toMs(task.scheduledAt);
@@ -1207,15 +1382,21 @@ const ICONS = {
   clock: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
   back: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
-  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>'
+  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9z"/><path d="M17 3.5v3M15.5 5h3"/></svg>'
 };
 
 function sexLabel(s) { return s === 'F' ? 'Femenino' : s === 'M' ? 'Masculino' : s === 'Otro' ? 'Otro' : ''; }
-function greetingText() {
-  const h = new Date().getHours();
-  const g = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+function greetingText(nowMs = Date.now()) {
+  const h = new Date(nowMs).getHours();
+  const g = (h >= 5 && h < 12) ? 'Buenos días' : (h >= 12) ? 'Buenas tardes' : 'Buenas noches';
   const name = (state.settings.nurseName || '').trim();
   return `${g}, ${name || 'colega'}`;
+}
+function dayPart(nowMs = Date.now()) {
+  const h = new Date(nowMs).getHours();
+  return (h >= 5 && h < 12) ? 'morning' : (h >= 12 && h < 19) ? 'afternoon' : 'night';
 }
 
 /* ------------------------------ Home ------------------------------ */
@@ -1291,8 +1472,7 @@ function taskRowHTML(t, now, opts = {}) {
 
 function viewHome() {
   const now = Date.now();
-  const sh = shiftInfo(now);
-  const sum = shiftSummary(now);
+  const sum = daySummary(now);
   const pend = sortedPending(now);
   const top = pend[0] || null;
   const nextList = pend.slice(1, 7);
@@ -1300,39 +1480,47 @@ function viewHome() {
   const ringColor = sum.pct >= 80 ? 'var(--ok)' : sum.pct >= 50 ? 'var(--warn)' : 'var(--danger)';
   const circ = 2 * Math.PI * 38;
   const off = circ * (1 - sum.pct / 100);
+  const part = dayPart(now);
   return `
-  <section class="card greet-card">
+  <section class="greet-card ${part}" aria-label="Saludo">
+    <div class="greet-orb" aria-hidden="true">${part === 'night' ? ICONS.moon : ICONS.sun}</div>
     <div class="greet-top">
       <div class="grow">
-        <h1 class="greet-title">${esc(greetingText())}</h1>
-        <div class="greet-sub">${esc(fmtDayLong(now))} · Turno ${esc(sh.label)} (${esc(SHIFT_HOURS[sh.key])})</div>
+        <div class="greet-kicker">${esc(fmtDayLong(now))}</div>
+        <h1 class="greet-title">${esc(greetingText(now))}</h1>
       </div>
       <div class="clock"><span data-live-clock>${fmtClock(now)}</span><small>HORA LOCAL</small></div>
     </div>
+    <div class="greet-chips">
+      <span class="hero-chip">${pend.length} pendiente${pend.length === 1 ? '' : 's'}</span>
+      ${sum.overdue ? `<span class="hero-chip danger">${sum.overdue} vencida${sum.overdue === 1 ? '' : 's'}</span>` : `<span class="hero-chip ok">Sin vencidas</span>`}
+      <span class="hero-chip">${sum.activePatients} paciente${sum.activePatients === 1 ? '' : 's'}</span>
+    </div>
   </section>
 
-  <section class="card" aria-label="Resumen del turno">
+  <section class="card summary-card" aria-label="Resumen de hoy">
+    <div class="summary-head"><h2 class="section-title">Resumen de hoy</h2><span class="pill accent">${sum.appliedToday} aplicada${sum.appliedToday === 1 ? '' : 's'} hoy</span></div>
     <div class="summary-grid">
-      <div class="ring-wrap" role="img" aria-label="Cumplimiento del turno ${sum.pct} por ciento">
-        <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+      <div class="ring-wrap" role="img" aria-label="Cumplimiento de hoy ${sum.pct} por ciento">
+        <svg width="96" height="96" viewBox="0 0 92 92" aria-hidden="true">
           <circle cx="46" cy="46" r="38" fill="none" stroke="var(--surface-2)" stroke-width="9"/>
           <circle cx="46" cy="46" r="38" fill="none" stroke="${ringColor}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
         </svg>
         <div class="ring-label">${sum.pct}%<small>Cumpl.</small></div>
       </div>
       <div class="stat-grid">
-        <div class="stat"><div class="n">${sum.activePatients}</div><div class="l">Pacientes activos</div></div>
         <div class="stat accent"><div class="n">${sum.pending}</div><div class="l">Pendientes</div></div>
-        <div class="stat warn"><div class="n">${sum.upcoming}</div><div class="l">Próximas a vencer</div></div>
+        <div class="stat warn"><div class="n">${sum.upcoming}</div><div class="l">Por vencer</div></div>
         <div class="stat danger"><div class="n">${sum.overdue}</div><div class="l">Vencidas</div></div>
+        <div class="stat ok"><div class="n">${sum.activePatients}</div><div class="l">Pacientes</div></div>
       </div>
     </div>
-    <div class="hint" style="margin-top:10px">Cumplimiento del turno: ${sum.appliedDue} de ${sum.dueTotal} indicaciones ya programadas. ${sum.appliedShift} aplicación(es) registradas en este turno.</div>
+    <div class="hint" style="margin-top:12px">Cumplimiento de hoy: ${sum.appliedDue} de ${sum.dueTotal} indicaciones ya programadas. ${sum.appliedToday} aplicación(es) registradas hoy.</div>
   </section>
 
   <section class="section">
     <div class="section-head"><h2 class="section-title">Prioridad inmediata</h2>${top ? `<span class="small muted">${pend.length} pendiente${pend.length > 1 ? 's' : ''}</span>` : ''}</div>
-    ${top ? priorityCardHTML(top, now) : `<div class="empty">Sin indicaciones pendientes. ${state.patients.length ? 'Buen trabajo, turno al día.' : 'Crea tu primer paciente para comenzar.'}</div>`}
+    ${top ? priorityCardHTML(top, now) : `<div class="empty">Sin indicaciones pendientes. ${state.patients.length ? 'Todo al día.' : 'Crea tu primer paciente para comenzar.'}</div>`}
   </section>
 
   <section class="section">
@@ -1349,10 +1537,7 @@ function viewHome() {
 
 /* ------------------------------ Agenda ------------------------------ */
 function agendaWindowText(win) {
-  const a = win.start, b = win.end;
-  const same = sameDay(a, b);
-  const left = same ? '' : fmtShort(a) + ' ';
-  return `${left}${fmtTime(a)} – ${same ? '' : fmtShort(b) + ' '}${fmtTime(b)} · Turno ${win.shift.label}`;
+  return `Hoy · ${fmtTime(win.start)} a ${fmtTime(win.end)}`;
 }
 
 function viewAgenda() {
@@ -1397,7 +1582,7 @@ function viewAgenda() {
   const ps = sortPatients();
   return `
   <div>
-    <h1 style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em">Agenda del turno</h1>
+    <h1 class="page-title">Agenda de hoy</h1>
     <p class="small muted" style="margin-top:3px">${esc(agendaWindowText(win))}</p>
   </div>
   <div class="filters">
@@ -1409,7 +1594,7 @@ function viewAgenda() {
     </div>
     <div class="form-grid">
       <div class="field"><label>Paciente / cama</label><select data-agenda="patient"><option value="all">Todos los pacientes</option>${ps.map((p) => `<option value="${esc(p.id)}" ${ag.patient === p.id ? 'selected' : ''}>Cama ${esc(p.bed || '—')} · ${esc(p.name)}</option>`).join('')}</select></div>
-      <div class="field"><label>Franja horaria</label><select data-agenda="range"><option value="all" ${ag.range === 'all' ? 'selected' : ''}>Todo el turno</option><option value="n0" ${ag.range === 'n0' ? 'selected' : ''}>00:00–06:00</option><option value="n1" ${ag.range === 'n1' ? 'selected' : ''}>06:00–12:00</option><option value="n2" ${ag.range === 'n2' ? 'selected' : ''}>12:00–18:00</option><option value="n3" ${ag.range === 'n3' ? 'selected' : ''}>18:00–00:00</option></select></div>
+      <div class="field"><label>Franja horaria</label><select data-agenda="range"><option value="all" ${ag.range === 'all' ? 'selected' : ''}>Todo el día</option><option value="n0" ${ag.range === 'n0' ? 'selected' : ''}>00:00–06:00</option><option value="n1" ${ag.range === 'n1' ? 'selected' : ''}>06:00–12:00</option><option value="n2" ${ag.range === 'n2' ? 'selected' : ''}>12:00–18:00</option><option value="n3" ${ag.range === 'n3' ? 'selected' : ''}>18:00–00:00</option></select></div>
     </div>
   </div>
   ${rows.length ? `<div class="card tight"><div class="list">${rows.join('')}</div></div>` : `<div class="empty">No hay indicaciones para estos filtros.${counts.all === 0 ? ' Programa una nueva indicación con el botón + de arriba.' : ''}</div>`}
@@ -1448,7 +1633,7 @@ function viewPatients() {
   const prios = [['all', 'Todos'], ['grave', 'Grave'], ['vigilancia', 'Vigilancia'], ['estable', 'Estable']];
   return `
   <div class="between">
-    <h1 style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em">Pacientes</h1>
+    <h1 class="page-title">Pacientes</h1>
     <button type="button" class="btn primary sm" data-action="new-patient">+ Nuevo paciente</button>
   </div>
   <div class="searchbar">
@@ -1808,18 +1993,15 @@ function balanceBlockHTML(title, t) {
 }
 
 function detailFluidsHTML(p, now) {
-  const sh = shiftInfo(now);
-  const tShift = fluidTotals(p.id, sh.start, Math.min(now, sh.end));
   const tDay = fluidTotals(p.id, startOfDay(now), endOfDay(now));
   const all = state.fluids.filter((f) => f.patientId === p.id).sort((a, b) => toMs(b.at) - toMs(a.at));
   const list = all.filter((f) => ui.fluidFilter === 'all' || f.type === ui.fluidFilter);
   const inCatOpts = IN_CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   return `
   <div class="section">
-    <div class="section-head"><h2 class="section-title">Balance hídrico</h2><span class="small muted">Turno ${esc(sh.label)}</span></div>
+    <div class="section-head"><h2 class="section-title">Balance hídrico</h2><span class="small muted">Hoy</span></div>
     <div class="card stack" style="gap:12px">
-      ${balanceBlockHTML(`Turno actual (${fmtTime(sh.start)} – ${fmtTime(sh.end)})`, tShift)}
-      ${balanceBlockHTML('Día de hoy', tDay)}
+      ${balanceBlockHTML(`Día de hoy (${fmtTime(startOfDay(now))} – ${fmtTime(endOfDay(now))})`, tDay)}
       <div class="hint">Balance = ingresos − egresos. Las pérdidas insensibles son estimadas; ajústalas según criterio clínico.</div>
     </div>
   </div>
@@ -1912,25 +2094,47 @@ function detailScalesHTML(p, now) {
 'use strict';
 
 /* ------------------------------ Calculadoras ------------------------------ */
+const CALC_ICONS = {
+  goteo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg>',
+  peso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12v4.2M9.2 7.6a5.6 5.6 0 0 1 5.6 0"/></svg>',
+  dilucion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+  superficie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4"/><path d="M4 14v6h6M20 10V4h-6"/></svg>',
+  imc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8 8 0 1 1 16 0"/><path d="M12 17.5l4.2-4.8"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  diuresis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/><path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/><path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/></svg>',
+  bomba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>',
+  creat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6.3L4.6 16a2.2 2.2 0 0 0 2 3.2h10.8a2.2 2.2 0 0 0 2-3.2L16 9.3V3"/><path d="M7 3h10M7.3 14.5h9.4"/></svg>',
+  quemados: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.6 3.1 5 5 5 9.6A5 5 0 0 1 7 12.4c0-1.7.8-3.1 1.9-4.1.2 1.5 1 2.2 1.8 2.5C10.7 8.4 10.9 5.5 12 3z"/></svg>'
+};
+
+function calcHead(key, title, desc) {
+  return `<div class="calc-head"><span class="calc-ico" aria-hidden="true">${CALC_ICONS[key]}</span><div><div class="calc-title">${esc(title)}</div><div class="calc-desc">${esc(desc)}</div></div></div>`;
+}
+
+const CALC_TABS = [
+  ['goteo', 'Goteo IV'], ['peso', 'Dosis/peso'], ['dilucion', 'Dilución'], ['superficie', 'Superficie'],
+  ['imc', 'IMC'], ['diuresis', 'Diuresis'], ['bomba', 'Bomba IV'], ['creat', 'Creatinina'], ['quemados', 'Quemados']
+];
+
 function viewCalc() {
-  const tabs = [['goteo', 'Goteo IV'], ['peso', 'Dosis/peso'], ['dilucion', 'Dilución'], ['superficie', 'Superficie']];
-  const t = ui.calcTab;
+  const valid = CALC_TABS.some(([k]) => k === ui.calcTab) ? ui.calcTab : 'goteo';
+  ui.calcTab = valid;
+  const map = { goteo: calcGoteoHTML, peso: calcPesoHTML, dilucion: calcDilucionHTML, superficie: calcSuperficieHTML, imc: calcImcHTML, diuresis: calcDiuresisHTML, bomba: calcBombaHTML, creat: calcCreatHTML, quemados: calcQuemadosHTML };
   return `
   <div>
-    <h1 style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em">Calculadoras clínicas</h1>
-    <p class="small muted" style="margin-top:3px">Apoyo rápido para goteo, dosis, dilución y líquidos.</p>
+    <h1 class="page-title">Calculadoras clínicas</h1>
+    <p class="small muted" style="margin-top:4px">Nueve herramientas de apoyo: goteo, dosis, dilución, líquidos, IMC, diuresis, bomba IV, creatinina y quemaduras.</p>
   </div>
-  <div class="seg" role="tablist" aria-label="Calculadoras">
-    ${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${t === k}" class="${t === k ? 'active' : ''}" data-calc-tab="${k}">${l}</button>`).join('')}
+  <div class="calc-tabs" role="tablist" aria-label="Calculadoras">
+    ${CALC_TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${valid === k}" class="calc-tab${valid === k ? ' active' : ''}" data-calc-tab="${k}"><span class="ct-ico" aria-hidden="true">${CALC_ICONS[k]}</span><span>${l}</span></button>`).join('')}
   </div>
-  ${t === 'goteo' ? calcGoteoHTML() : t === 'peso' ? calcPesoHTML() : t === 'dilucion' ? calcDilucionHTML() : calcSuperficieHTML()}
+  ${map[valid]()}
   <div class="calc-disclaimer">Herramientas de apoyo al cálculo. Verifica siempre la indicación médica, la presentación del fármaco, la dilución y la velocidad antes de administrar. Los resultados no sustituyen el juicio clínico ni las políticas de tu institución.</div>`;
 }
 
 function calcGoteoHTML() {
-  return `<div class="card">
-    <div class="section-title" style="margin-bottom:8px">Goteo intravenoso</div>
-    <div class="form-grid">
+  return `<div class="card calc-card">
+    ${calcHead('goteo', 'Goteo intravenoso', 'Volumen, tiempo y factor → ml/h y gotas/min')}
+    <div class="form-grid" style="margin-top:12px">
       <div class="field"><label for="gVol">Volumen (ml)</label><input id="gVol" type="number" inputmode="decimal" min="0" step="1" placeholder="500"></div>
       <div class="field"><label for="gTime">Tiempo</label>
         <div class="row" style="gap:6px">
@@ -1953,9 +2157,9 @@ function calcGoteoHTML() {
   </div>`;
 }
 function calcPesoHTML() {
-  return `<div class="card">
-    <div class="section-title" style="margin-bottom:8px">Dosis por peso</div>
-    <div class="form-grid">
+  return `<div class="card calc-card">
+    ${calcHead('peso', 'Dosis por peso', 'Dosis (mg/kg) → mg totales y volumen a administrar')}
+    <div class="form-grid" style="margin-top:12px">
       <div class="field"><label for="pWeight">Peso (kg)</label><input id="pWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
       <div class="field"><label for="pDose">Dosis (mg/kg)</label><input id="pDose" type="number" inputmode="decimal" min="0" step="0.01" placeholder="15"></div>
       <div class="field span2"><label for="pConc">Concentración (mg/ml) — opcional</label><input id="pConc" type="number" inputmode="decimal" min="0" step="0.01" placeholder="p. ej. 100"></div>
@@ -1965,9 +2169,9 @@ function calcPesoHTML() {
   </div>`;
 }
 function calcDilucionHTML() {
-  return `<div class="card">
-    <div class="section-title" style="margin-bottom:8px">Dilución y volumen a extraer</div>
-    <div class="form-grid">
+  return `<div class="card calc-card">
+    ${calcHead('dilucion', 'Dilución y volumen a extraer', 'Dosis indicada y presentación → ml a extraer')}
+    <div class="form-grid" style="margin-top:12px">
       <div class="field span2"><label for="dDose">Dosis indicada (mg)</label><input id="dDose" type="number" inputmode="decimal" min="0" step="0.01" placeholder="p. ej. 500"></div>
       <div class="field"><label for="dMg">Presentación (mg)</label><input id="dMg" type="number" inputmode="decimal" min="0" step="0.01" placeholder="p. ej. 1000"></div>
       <div class="field"><label for="dMl">Diluido en (ml)</label><input id="dMl" type="number" inputmode="decimal" min="0" step="0.1" placeholder="p. ej. 10"></div>
@@ -1977,18 +2181,80 @@ function calcDilucionHTML() {
   </div>`;
 }
 function calcSuperficieHTML() {
-  return `<div class="card">
-    <div class="section-title" style="margin-bottom:8px">Superficie corporal y líquidos de mantenimiento</div>
-    <div class="form-grid">
-      <div class="field"><label for="sWeight">Peso (kg)</label><input id="sWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
-      <div class="field"><label for="sHeight">Talla (cm)</label><input id="sHeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="165"></div>
+  return `<div class="card calc-card">
+    ${calcHead('superficie', 'Superficie corporal y líquidos', 'Mosteller y mantenimiento de Holliday-Segar')}
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="sWeight">Peso (kg)</label><input id="sWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="20"></div>
+      <div class="field"><label for="sHeight">Talla (cm)</label><input id="sHeight" type="number" inputmode="decimal" min="0" step="0.5" placeholder="120"></div>
     </div>
     <div class="calc-result" id="calcResult"></div>
-    <div class="calc-note">Superficie corporal: fórmula de Mosteller (√(talla × peso ÷ 3600)). Líquidos de mantenimiento: Holliday-Segar, esquema pediátrico (4-2-1). En adultos valora necesidades reales, pérdidas y comorbilidades.</div>
+    <div class="calc-note">Superficie corporal (m²) = √[(peso × talla) ÷ 3600]. Líquidos de mantenimiento (Holliday-Segar): 100 ml/kg/día hasta 10 kg; 1000 ml + 50 ml/kg por cada kg arriba de 10 hasta 20 kg; 1500 ml + 20 ml/kg por cada kg arriba de 20. Referencia pediátrica; en adultos ajustar al contexto clínico.</div>
+  </div>`;
+}
+function calcImcHTML() {
+  return `<div class="card calc-card">
+    ${calcHead('imc', 'Índice de masa corporal', 'Peso y talla → IMC y rango de peso saludable')}
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="imcWeight">Peso (kg)</label><input id="imcWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
+      <div class="field"><label for="imcHeight">Talla (cm)</label><input id="imcHeight" type="number" inputmode="decimal" min="0" step="0.5" placeholder="165"></div>
+    </div>
+    <div class="calc-result" id="calcResult"></div>
+    <div class="calc-note">IMC = peso ÷ talla² (m). Clasificación OMS en adultos: &lt; 18.5 bajo peso · 18.5–24.9 normal · 25–29.9 sobrepeso · 30–34.9 obesidad I · 35–39.9 obesidad II · ≥ 40 obesidad III. No se interpreta igual en embarazo, adultos mayores ni deportistas de alto rendimiento.</div>
+  </div>`;
+}
+function calcDiuresisHTML() {
+  return `<div class="card calc-card">
+    ${calcHead('diuresis', 'Diuresis', 'Volumen urinario, peso y tiempo → ml/kg/h')}
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="diuVol">Volumen urinario (ml)</label><input id="diuVol" type="number" inputmode="decimal" min="0" step="1" placeholder="300"></div>
+      <div class="field"><label for="diuTime">Tiempo (h)</label><input id="diuTime" type="number" inputmode="decimal" min="0" step="0.5" placeholder="6"></div>
+      <div class="field span2"><label for="diuWeight">Peso (kg)</label><input id="diuWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
+    </div>
+    <div class="calc-result" id="calcResult"></div>
+    <div class="calc-note">Gasto urinario = volumen ÷ tiempo. Se divide entre el peso (kg) para obtener ml/kg/h: &lt; 0.1 anuria · 0.1–0.49 oliguria · 0.5–2 adecuada · &gt; 2 poliuria. Interpreta según edad, diuréticos, contraste, volemia y contexto clínico.</div>
+  </div>`;
+}
+function calcBombaHTML() {
+  return `<div class="card calc-card">
+    ${calcHead('bomba', 'Bomba de infusión', 'Dosis (mcg/kg/min) → velocidad en ml/h')}
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="bomDose">Dosis (mcg/kg/min)</label><input id="bomDose" type="number" inputmode="decimal" min="0" step="0.01" placeholder="p. ej. 0.05"></div>
+      <div class="field"><label for="bomWeight">Peso (kg)</label><input id="bomWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
+      <div class="field"><label for="bomMg">Fármaco en la mezcla (mg)</label><input id="bomMg" type="number" inputmode="decimal" min="0" step="0.01" placeholder="p. ej. 4"></div>
+      <div class="field"><label for="bomMl">Volumen total (ml)</label><input id="bomMl" type="number" inputmode="decimal" min="0" step="0.1" placeholder="p. ej. 50"></div>
+    </div>
+    <div class="calc-result" id="calcResult"></div>
+    <div class="calc-note">ml/h = (dosis × peso × 60) ÷ concentración (mcg/ml). Concentración (mcg/ml) = mg del fármaco ÷ ml totales × 1000. Útil para aminas y sedantes (noradrenalina, dopamina, dobutamina, insulina). Verifica que la presentación y la indicación usen la misma unidad (mcg o mg) y revisa el protocolo local.</div>
+  </div>`;
+}
+function calcCreatHTML() {
+  return `<div class="card calc-card">
+    ${calcHead('creat', 'Aclaramiento de creatinina', 'Cockcroft-Gault → función renal estimada')}
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="cgAge">Edad (años)</label><input id="cgAge" type="number" inputmode="numeric" min="0" step="1" placeholder="65"></div>
+      <div class="field"><label for="cgSex">Sexo</label><select id="cgSex"><option value="M">Masculino</option><option value="F">Femenino</option></select></div>
+      <div class="field"><label for="cgWeight">Peso (kg)</label><input id="cgWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
+      <div class="field"><label for="cgCr">Creatinina sérica (mg/dL)</label><input id="cgCr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1.0"></div>
+    </div>
+    <div class="calc-result" id="calcResult"></div>
+    <div class="calc-note">Cockcroft-Gault: [(140 − edad) × peso] ÷ (72 × creatinina sérica); × 0.85 en mujeres. Estima el aclaramiento de creatinina en ml/min. Usa el peso real o ajustado según contextura; no es fiable en lesión renal aguda, embarazo ni extremos de peso. Sirve de apoyo para revisar el ajuste de dosis de fármacos.</div>
+  </div>`;
+}
+function calcQuemadosHTML() {
+  return `<div class="card calc-card">
+    ${calcHead('quemados', 'Quemaduras · Parkland', 'Peso y % de superficie quemada → líquidos en 24 h')}
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="qWeight">Peso (kg)</label><input id="qWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="70"></div>
+      <div class="field"><label for="qTbsa">Superficie quemada (% SCQ)</label><input id="qTbsa" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="p. ej. 20"></div>
+    </div>
+    <div class="calc-result" id="calcResult"></div>
+    <div class="calc-note">Parkland en adultos: 4 ml de Ringer lactato × kg × % SCQ en 24 h; la mitad en las primeras 8 h y la otra mitad en las siguientes 16 h, contadas desde la hora de la quemadura (no desde el ingreso). Ajusta en niños, obesos, TEC o quemadura eléctrica y según diuresis y hemodinamia. Regla de los 9 (adulto): cabeza 9 %, cada brazo 9 %, cada pierna 18 %, tronco anterior 18 %, tronco posterior 18 %, genitales 1 %.</div>
   </div>`;
 }
 
-function calcPlaceholder(text) { return `<div class="cr-row"><span class="muted">${esc(text)}</span></div>`; }
+function calcPlaceholder(text) {
+  return `<div class="cr-empty">${esc(text)}</div>`;
+}
 
 function runCalc() {
   const box = $('#calcResult');
@@ -2004,7 +2270,7 @@ function runCalc() {
     const gmin = (vol * factor) / (hours * 60);
     const gRound = Math.round(gmin);
     box.innerHTML = `
-      <div class="cr-row"><span>Velocidad de infusión</span><strong>${round1(mlh)} ml/h</strong></div>
+      <div class="cr-big">${round1(mlh)} ml/h</div>
       <div class="cr-row"><span>Goteo${factor === 60 ? ' (microgotero)' : ''}</span><strong>${gRound} gota${gRound === 1 ? '' : 's'}/min</strong></div>
       <div class="hint">${round2(gmin)} gotas/min exactas · factor ${factor} gotas/ml · tiempo ${humanDur(hours * 60)} · volumen ${vol} ml${factor === 60 ? ' · en microgotero ml/h ≈ gotas/min' : ''}</div>`;
   } else if (tab === 'peso') {
@@ -2027,36 +2293,93 @@ function runCalc() {
       <div class="cr-row"><span>Dosis indicada</span><strong>${dose} mg</strong></div>
       <div class="cr-row"><span>Cálculo</span><span>${dose} mg ÷ ${round2(conc)} mg/ml</span></div>
       <div class="hint">Presentación: ${mg} mg en ${ml} ml.</div>`;
-  } else {
+  } else if (tab === 'superficie') {
     const w = num($('#sWeight')?.value), h = num($('#sHeight')?.value);
     if (!(w > 0) || !(h > 0)) { box.innerHTML = calcPlaceholder('Ingresa peso y talla para calcular.'); return; }
     const bsa = Math.sqrt((w * h) / 3600);
-    let maint = w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : 1500 + 20 * (w - 20);
+    const maint = w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : 1500 + 20 * (w - 20);
     box.innerHTML = `
+      <div class="cr-big">${round2(bsa)} m²</div>
       <div class="cr-row"><span>Superficie corporal (Mosteller)</span><strong>${round2(bsa)} m²</strong></div>
       <div class="cr-row"><span>Líquidos de mantenimiento</span><strong>${round1(maint)} ml/día</strong></div>
       <div class="cr-row"><span>Equivalentes</span><strong>${round1(maint / 24)} ml/h</strong></div>
       <div class="hint">Holliday-Segar: ${w <= 10 ? '100 ml/kg/día' : w <= 20 ? '1000 ml + 50 ml/kg por cada kg arriba de 10' : '1500 ml + 20 ml/kg por cada kg arriba de 20'}. Referencia pediátrica; en adultos ajustar al contexto clínico.</div>`;
+  } else if (tab === 'imc') {
+    const w = num($('#imcWeight')?.value), hcm = num($('#imcHeight')?.value);
+    if (!(w > 0) || !(hcm >= 50) || hcm > 250 || w > 500) { box.innerHTML = calcPlaceholder('Ingresa peso (kg) y talla (cm) válidos.'); return; }
+    const hm = hcm / 100;
+    const bmi = w / (hm * hm);
+    const cls = bmi < 18.5 ? { level: 'warn', label: 'Bajo peso' } : bmi < 25 ? { level: 'ok', label: 'Peso normal' } : bmi < 30 ? { level: 'warn', label: 'Sobrepeso' } : bmi < 35 ? { level: 'danger', label: 'Obesidad grado I' } : bmi < 40 ? { level: 'danger', label: 'Obesidad grado II' } : { level: 'danger', label: 'Obesidad grado III' };
+    const lo = 18.5 * hm * hm, hi = 24.9 * hm * hm;
+    box.innerHTML = `
+      <div class="cr-big">${round1(bmi)} kg/m²</div>
+      <div class="cr-verdict ${cls.level}">${cls.label}</div>
+      <div class="cr-row"><span>Peso saludable para tu talla</span><strong>${round1(lo)} – ${round1(hi)} kg</strong></div>
+      <div class="hint">IMC = ${w} kg ÷ (${round2(hm)} m)² = ${round1(bmi)} kg/m².</div>`;
+  } else if (tab === 'diuresis') {
+    const w = num($('#diuWeight')?.value), vol = num($('#diuVol')?.value), hrs = num($('#diuTime')?.value);
+    if (!(w > 0) || !(vol > 0) || !(hrs > 0)) { box.innerHTML = calcPlaceholder('Ingresa volumen urinario, tiempo y peso para calcular.'); return; }
+    const rate = vol / hrs, perKg = rate / w;
+    const cls = perKg < 0.1 ? { level: 'danger', label: 'Anuria / sin diuresis' } : perKg < 0.5 ? { level: 'danger', label: 'Oliguria (< 0.5 ml/kg/h)' } : perKg <= 2 ? { level: 'ok', label: 'Diuresis adecuada (0.5–2 ml/kg/h)' } : { level: 'warn', label: 'Diuresis elevada / poliuria (> 2 ml/kg/h)' };
+    box.innerHTML = `
+      <div class="cr-big">${round2(perKg)} ml/kg/h</div>
+      <div class="cr-verdict ${cls.level}">${cls.label}</div>
+      <div class="cr-row"><span>Gasto urinario</span><strong>${round1(rate)} ml/h</strong></div>
+      <div class="cr-row"><span>Volumen y tiempo</span><strong>${vol} ml en ${hrs} h</strong></div>
+      <div class="cr-row"><span>Cálculo</span><span>${round1(rate)} ml/h ÷ ${w} kg</span></div>`;
+  } else if (tab === 'bomba') {
+    const dose = num($('#bomDose')?.value), w = num($('#bomWeight')?.value), mg = num($('#bomMg')?.value), ml = num($('#bomMl')?.value);
+    if (!(dose > 0) || !(w > 0) || !(mg > 0) || !(ml > 0)) { box.innerHTML = calcPlaceholder('Ingresa dosis (mcg/kg/min), peso, mg del fármaco y volumen total.'); return; }
+    const conc = mg / ml;
+    const mcgMin = dose * w, mgH = mcgMin * 60 / 1000, rate = mgH / conc;
+    box.innerHTML = `
+      <div class="cr-big">${round2(rate)} ml/h</div>
+      <div class="cr-row"><span>Dosis administrada</span><strong>${round2(mcgMin)} mcg/min</strong></div>
+      <div class="cr-row"><span>Equivalente</span><strong>${round2(mgH)} mg/h</strong></div>
+      <div class="cr-row"><span>Concentración</span><strong>${round2(conc)} mg/ml</strong></div>
+      <div class="cr-row"><span>Cálculo</span><span>${dose} mcg/kg/min × ${w} kg × 60 ÷ ${round1(conc * 1000)} mcg/ml</span></div>
+      <div class="hint">Programa la bomba a ${round2(rate)} ml/h. Verifica que la presentación y la indicación usen la misma unidad.</div>`;
+  } else if (tab === 'creat') {
+    const age = num($('#cgAge')?.value), w = num($('#cgWeight')?.value), cr = num($('#cgCr')?.value);
+    const fem = $('#cgSex')?.value === 'F';
+    if (!(age > 0) || age > 120 || !(w > 0) || !(cr > 0)) { box.innerHTML = calcPlaceholder('Ingresa edad, peso y creatinina sérica válidos.'); return; }
+    const crcl = ((140 - age) * w) / (72 * cr) * (fem ? 0.85 : 1);
+    const cls = crcl >= 90 ? { level: 'ok', label: 'Función renal normal o elevada (≥ 90)' } : crcl >= 60 ? { level: 'ok', label: 'Descenso leve (60–89)' } : crcl >= 30 ? { level: 'warn', label: 'Descenso moderado (30–59)' } : crcl >= 15 ? { level: 'danger', label: 'Descenso grave (15–29)' } : { level: 'danger', label: 'Falla renal (< 15)' };
+    box.innerHTML = `
+      <div class="cr-big">${round1(crcl)} ml/min</div>
+      <div class="cr-verdict ${cls.level}">${cls.label}</div>
+      <div class="cr-row"><span>Cálculo</span><span>(140 − ${age}) × ${w} ÷ (72 × ${cr})${fem ? ' × 0.85' : ''}</span></div>
+      <div class="cr-row"><span>Datos</span><strong>${age} años · ${w} kg · Cr ${cr} mg/dL</strong></div>
+      <div class="hint">Aclaremos estimado de creatinina. Revisa el ajuste de dosis de fármacos de eliminación renal y confirma con el médico tratante.</div>`;
+  } else if (tab === 'quemados') {
+    const w = num($('#qWeight')?.value), tbsa = num($('#qTbsa')?.value);
+    if (!(w > 0) || !(tbsa > 0) || tbsa > 100) { box.innerHTML = calcPlaceholder('Ingresa peso y % de superficie quemada (1–100).'); return; }
+    const total = 4 * w * tbsa, half = total / 2;
+    box.innerHTML = `
+      <div class="cr-big">${Math.round(total)} ml en 24 h</div>
+      <div class="cr-row"><span>Primeras 8 h (desde la quemadura)</span><strong>${Math.round(half)} ml · ${round1(half / 8)} ml/h</strong></div>
+      <div class="cr-row"><span>Siguientes 16 h</span><strong>${Math.round(half)} ml · ${round1(half / 16)} ml/h</strong></div>
+      <div class="cr-row"><span>Fórmula</span><span>4 ml × ${w} kg × ${tbsa} %</span></div>
+      <div class="hint">Ringer lactato según Parkland. Ajusta el volumen y la velocidad según diuresis, hemodinamia y protocolo local.</div>`;
   }
 }
 
-/* ------------------------------ SBAR / entrega de turno ------------------------------ */
+/* ------------------------------ SBAR / entrega ------------------------------ */
 function buildSBAR(nowMs = Date.now()) {
-  const sh = shiftInfo(nowMs);
+  const w = dayWindow(nowMs);
   const ps = sortPatients();
-  const sum = shiftSummary(nowMs);
+  const sum = daySummary(nowMs);
   const L = [];
-  L.push('ENTREGA DE TURNO · SBAR');
+  L.push('ENTREGA SBAR');
   L.push('='.repeat(46));
-  L.push(`Turno: ${sh.label} (${fmtDateTime(sh.start)} – ${fmtDateTime(sh.end)})`);
   L.push(`Enfermero(a): ${state.settings.nurseName || 'No especificado'}`);
   L.push(`Generado: ${fmtDateTime(nowMs)}`);
   L.push('');
   L.push('S · SITUACIÓN');
   const prioTxt = ['grave', 'vigilancia', 'estable'].map((k) => `${ps.filter((p) => p.priority === k).length} ${prioLabel(k).toLowerCase()}`).join(', ');
   L.push(`Pacientes activos: ${ps.length}${ps.length ? ` (${prioTxt})` : ''}`);
-  L.push(`Indicaciones: ${sum.appliedShift} aplicadas en el turno · ${sum.pending} pendientes · ${sum.overdue} vencidas · ${sum.upcoming} próximas por vencer`);
-  L.push(`Cumplimiento del turno: ${sum.pct}% (${sum.appliedDue}/${sum.dueTotal} indicaciones ya programadas)`);
+  L.push(`Indicaciones: ${sum.appliedToday} aplicadas hoy · ${sum.pending} pendientes · ${sum.overdue} vencidas · ${sum.upcoming} próximas por vencer`);
+  L.push(`Cumplimiento de hoy: ${sum.pct}% (${sum.appliedDue}/${sum.dueTotal} indicaciones ya programadas)`);
   const overdueAll = sortedPending(nowMs).filter((t) => taskPhase(t, nowMs) === 'overdue');
   if (overdueAll.length) {
     L.push('Vencidas sin aplicar:');
@@ -2071,7 +2394,7 @@ function buildSBAR(nowMs = Date.now()) {
   for (const p of ps) {
     const lv = latestVital(p.id);
     const vf = lv ? vitalFlags(lv) : [];
-    const bal = fluidTotals(p.id, sh.start, Math.min(nowMs, sh.end));
+    const bal = fluidTotals(p.id, w.start, Math.min(nowMs, w.end));
     const pend = state.tasks.filter((t) => t.patientId === p.id && t.status === 'pending' && !t.prn && t.scheduledAt).sort((a, b) => toMs(a.scheduledAt) - toMs(b.scheduledAt));
     const over = pend.filter((t) => taskPhase(t, nowMs) === 'overdue');
     const prns = state.tasks.filter((t) => t.patientId === p.id && t.prn && t.status === 'prn');
@@ -2088,7 +2411,7 @@ function buildSBAR(nowMs = Date.now()) {
       const flagsTxt = vf.length ? ` — ALTERADOS: ${vf.map((f) => `${VITALS[f.key].short} ${f.value} (${f.label.toLowerCase()})`).join('; ')}` : ' — sin alteraciones';
       L.push(`  Últimos signos (${fmtDateTime(toMs(lv.at))}): ${vitalValueText(lv)}${flagsTxt}`);
     } else L.push('  Signos vitales: sin registros');
-    L.push(`  Balance del turno: ingresos ${fmtMl(bal.in)} · egresos ${fmtMl(bal.out)} · neto ${signed(bal.net)} ml`);
+    L.push(`  Balance de hoy: ingresos ${fmtMl(bal.in)} · egresos ${fmtMl(bal.out)} · neto ${signed(bal.net)} ml`);
     if (scales.length) L.push(`  Escalas recientes: ${scales.join(' · ')}`);
     L.push(`  Indicaciones: ${pend.length} pendiente${pend.length === 1 ? '' : 's'} (${over.length} vencida${over.length === 1 ? '' : 's'}) · ${prns.length} PRN`);
     if (pend.length) {
@@ -2132,11 +2455,10 @@ function buildSBAR(nowMs = Date.now()) {
 
 function viewSbar() {
   const now = Date.now();
-  const sh = shiftInfo(now);
   return `
   <div>
-    <h1 style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em">Entrega de turno · SBAR</h1>
-    <p class="small muted" style="margin-top:3px">Turno ${esc(sh.label)} · ${esc(fmtDateTime(now))}</p>
+    <h1 class="page-title">Entrega SBAR</h1>
+    <p class="small muted" style="margin-top:4px">Reporte de cambio de guardia generado ${esc(fmtDateTime(now))}</p>
   </div>
   <div class="btn-group">
     <button type="button" class="btn primary" data-action="sbar-copy">Copiar</button>
@@ -2157,14 +2479,13 @@ function openPrint(innerHtml) {
 }
 
 function patientPrintHTML(p, nowMs = Date.now()) {
-  const sh = shiftInfo(nowMs);
+  const w = dayWindow(nowMs);
   const lv = latestVital(p.id);
   const vlist = vitalsOf(p.id).slice(-14).reverse();
-  const tShift = fluidTotals(p.id, sh.start, Math.min(nowMs, sh.end));
   const tDay = fluidTotals(p.id, startOfDay(nowMs), endOfDay(nowMs));
   const pend = state.tasks.filter((t) => t.patientId === p.id && t.status === 'pending' && !t.prn && t.scheduledAt).sort((a, b) => toMs(a.scheduledAt) - toMs(b.scheduledAt));
   const prns = state.tasks.filter((t) => t.patientId === p.id && t.prn && t.status === 'prn');
-  const applied = state.tasks.filter((t) => t.patientId === p.id && t.status === 'applied' && t.appliedAt && toMs(t.appliedAt) >= sh.start).sort((a, b) => toMs(b.appliedAt) - toMs(a.appliedAt)).slice(0, 14);
+  const applied = state.tasks.filter((t) => t.patientId === p.id && t.status === 'applied' && t.appliedAt && toMs(t.appliedAt) >= w.start && toMs(t.appliedAt) <= w.end).sort((a, b) => toMs(b.appliedAt) - toMs(a.appliedAt)).slice(0, 14);
   const scales = SCALE_ORDER.map((k) => ({ k, a: latestAssessment(p.id, k) })).filter((x) => x.a);
   const vCell = (v, key, text) => { const f = key ? vitalFlag(key, v[key]) : null; return f ? `<strong>${esc(text)} *</strong>` : esc(text); };
 
@@ -2201,7 +2522,7 @@ function patientPrintHTML(p, nowMs = Date.now()) {
   <div class="pr-meta">
     <strong>Diagnóstico:</strong> ${esc(p.dx || '—')}<br>
     <strong>Ingreso:</strong> ${esc(fmtShort(toMs(p.admitted)))} · <strong>Peso:</strong> ${p.weight ? esc(p.weight) + ' kg' : '—'} · <strong>Dieta:</strong> ${esc(p.diet || '—')}<br>
-    <strong>Acceso vascular:</strong> ${esc(p.access || '—')} · <strong>Turno:</strong> ${esc(sh.label)} (${fmtTime(sh.start)} – ${fmtTime(sh.end)})
+    <strong>Acceso vascular:</strong> ${esc(p.access || '—')} · <strong>Elaborado:</strong> ${esc(fmtDateTime(nowMs))}
   </div>
   ${p.notes ? `<h2>Notas de evolución / estado actual</h2><div class="pr-meta">${esc(p.notes)}</div>` : ''}
   <h2>Signos vitales</h2>
@@ -2209,7 +2530,6 @@ function patientPrintHTML(p, nowMs = Date.now()) {
   ${vlist.length ? `<table><thead><tr><th>Fecha y hora</th><th>TA (mmHg)</th><th>FC (lpm)</th><th>FR (rpm)</th><th>Temp. (°C)</th><th>SpO₂ (%)</th><th>Glucemia</th><th>EVA</th></tr></thead><tbody>${vitRows}</tbody></table><div style="font-size:7.5pt;color:#555;margin-top:3px">* Valor fuera de los rangos de referencia orientativos. Se muestran las últimas ${vlist.length} tomas.</div>` : ''}
   <h2>Balance hídrico</h2>
   <table><thead><tr><th>Periodo</th><th>Ingresos</th><th>Egresos</th><th>Balance neto</th></tr></thead><tbody>
-    <tr><td>Turno actual (${fmtTime(sh.start)} – ${fmtTime(sh.end)})</td><td>${esc(fmtMl(tShift.in))}</td><td>${esc(fmtMl(tShift.out))}</td><td>${esc(signed(tShift.net))} ml</td></tr>
     <tr><td>Día de hoy</td><td>${esc(fmtMl(tDay.in))}</td><td>${esc(fmtMl(tDay.out))}</td><td>${esc(signed(tDay.net))} ml</td></tr>
   </tbody></table>
   <h2>Plan de indicaciones</h2>
@@ -2217,7 +2537,7 @@ function patientPrintHTML(p, nowMs = Date.now()) {
   <h2>Escalas y valoraciones</h2>
   ${scaleRows ? `<table><thead><tr><th>Escala</th><th>Puntaje</th><th>Interpretación</th><th>Fecha / desglose</th></tr></thead><tbody>${scaleRows}</tbody></table>` : '<div class="pr-meta">Sin valoraciones registradas.</div>'}
   <div class="pr-sign"><div>Enfermero(a) responsable</div><div>Fecha y hora de elaboración</div></div>
-  <div class="pr-foot">Generado con Turno Pro el ${esc(fmtDateTime(nowMs))} · Documento de apoyo para la entrega de turno; no sustituye el expediente clínico oficial. Verificar datos con el paciente y la indicación médica vigente.</div>`;
+  <div class="pr-foot">Generado con Turno Pro el ${esc(fmtDateTime(nowMs))} · Documento de apoyo para el cambio de guardia; no sustituye el expediente clínico oficial. Verificar datos con el paciente y la indicación médica vigente.</div>`;
 }
 
 'use strict';
@@ -2230,16 +2550,12 @@ function viewSettings() {
     <button type="button" class="back-btn" data-action="settings-back">${ICONS.back} Volver</button>
     <span class="small muted">Se guarda automáticamente</span>
   </div>
-  <h1 style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em">Ajustes</h1>
+  <h1 class="page-title">Ajustes</h1>
 
   <div class="card stack" style="gap:10px">
-    <div class="section-title">Perfil y turno</div>
+    <div class="section-title">Perfil</div>
     <div class="field"><label for="setNurse">Nombre del enfermero/a</label><input id="setNurse" type="text" data-setting="nurseName" value="${esc(s.nurseName)}" maxlength="80" placeholder="p. ej. Enf. Daniela Torres" autocomplete="name"></div>
-    <div class="field"><label for="setShift">Turno</label>
-      <select id="setShift" data-setting="shiftMode">
-        ${[['auto', 'Automático (según la hora)'], ['matutino', 'Matutino · 07:00–15:00'], ['vespertino', 'Vespertino · 15:00–23:00'], ['nocturno', 'Nocturno · 23:00–07:00'], ['jornada', 'Jornada acumulada (todo el día)']].map(([v, l]) => `<option value="${v}" ${s.shiftMode === v ? 'selected' : ''}>${l}</option>`).join('')}
-      </select>
-    </div>
+    <div class="hint">El saludo de inicio cambia con la hora: “Buenos días” de 5:00 a 11:59, “Buenas tardes” de 12:00 a 23:59 y “Buenas noches” de 00:00 a 4:59.</div>
   </div>
 
   <div class="card stack" style="gap:12px">
@@ -2263,7 +2579,7 @@ function viewSettings() {
         ${[['normal', 'Normal'], ['lg', 'Grande'], ['xl', 'Muy grande']].map(([v, l]) => `<button type="button" class="${s.scale === v ? 'active' : ''}" data-scale-opt="${v}" aria-pressed="${s.scale === v}">${l}</button>`).join('')}
       </div>
     </div>
-    <div class="hint">El tema “Noche cálida” usa tonos ámbar y poco azul para reducir el deslumbramiento en turnos nocturnos. “Automático” sigue el tema claro/oscuro del sistema.</div>
+    <div class="hint">El tema “Noche cálida” usa tonos ámbar y poco azul para reducir el deslumbramiento de noche. “Automático” sigue el tema claro/oscuro del sistema.</div>
   </div>
 
   <div class="card stack" style="gap:2px">
@@ -2673,14 +2989,14 @@ function handleAction(action, el) {
     case 'sbar-share': {
       const text = $('#sbarText') ? $('#sbarText').textContent : buildSBAR();
       if (navigator.share) {
-        navigator.share({ title: 'Entrega de turno · SBAR', text }).catch(() => {});
+        navigator.share({ title: 'Entrega SBAR', text }).catch(() => {});
       } else {
         copyText(text).then((ok) => toast(ok ? 'Tu navegador no permite compartir directo; el reporte se copió al portapapeles.' : 'No se pudo compartir ni copiar el reporte.', ok ? 'ok' : 'danger', 4500));
       }
       break;
     }
     case 'sbar-print':
-      openPrint(`<h1>Entrega de turno · SBAR</h1><div class="pr-sub">Turno ${esc(shiftInfo(now).label)} · Generado ${esc(fmtDateTime(now))} · ${esc(state.settings.nurseName || 'Enfermero(a) no especificado')}</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:9pt;line-height:1.45;margin:0">${esc(buildSBAR(now))}</pre>`);
+      openPrint(`<h1>Entrega SBAR</h1><div class="pr-sub">Generado ${esc(fmtDateTime(now))} · ${esc(state.settings.nurseName || 'Enfermero(a) no especificado')}</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:9pt;line-height:1.45;margin:0">${esc(buildSBAR(now))}</pre>`);
       break;
     case 'export':
       exportBackup();
@@ -2777,7 +3093,7 @@ function openPatientForm(p = null) {
   const admittedVal = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   openModal({
     title: p ? 'Editar paciente' : 'Nuevo paciente',
-    sub: p ? 'Actualiza los datos clínicos del paciente' : 'Registra los datos básicos para el turno',
+    sub: p ? 'Actualiza los datos clínicos del paciente' : 'Registra los datos básicos del paciente',
     html: `<form data-form="patient" id="patientForm" autocomplete="off">
       <input type="hidden" name="id" value="${esc(p ? p.id : '')}">
       <div class="form-grid">
@@ -3115,8 +3431,6 @@ function handleSettingChange(el) {
     el.value = String(s.graceMin);
   } else if (key === 'nurseName') {
     s.nurseName = String(el.value || '').slice(0, 80);
-  } else if (key === 'shiftMode') {
-    if (['auto', 'matutino', 'vespertino', 'nocturno', 'jornada'].includes(el.value)) s.shiftMode = el.value;
   }
   saveState();
   if (key === 'earlyMin' || key === 'graceMin') checkAlerts();
@@ -3429,7 +3743,7 @@ function handleFormSubmit(form) {
 'use strict';
 
 /* ------------------------------ Eventos globales ------------------------------ */
-const CALC_IDS = ['gVol', 'gTime', 'gUnit', 'gFactor', 'gCustom', 'pWeight', 'pDose', 'pConc', 'dDose', 'dMg', 'dMl', 'sWeight', 'sHeight'];
+const CALC_IDS = ['gVol', 'gTime', 'gUnit', 'gFactor', 'gCustom', 'pWeight', 'pDose', 'pConc', 'dDose', 'dMg', 'dMl', 'sWeight', 'sHeight', 'imcWeight', 'imcHeight', 'diuWeight', 'diuVol', 'diuTime', 'bomDose', 'bomWeight', 'bomMg', 'bomMl', 'cgAge', 'cgWeight', 'cgSex', 'cgCr', 'qWeight', 'qTbsa'];
 
 function setPressed(selector, attr, value) {
   $$(selector).forEach((b) => {
